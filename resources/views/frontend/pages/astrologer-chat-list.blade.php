@@ -551,6 +551,7 @@ $randomAstrologer = DB::table('astrologers')
     document.addEventListener("DOMContentLoaded", function() {
         if (!localStorage.getItem("hidemyModal")) {
             var modalElement = document.getElementById('intake');
+            if (!modalElement) return;
             var myModal = new bootstrap.Modal(modalElement);
             myModal.show();
 
@@ -559,7 +560,7 @@ $randomAstrologer = DB::table('astrologers')
             //   myModal.hide();
             // });
 
-            document.getElementById('closeModalBtn').addEventListener('click', function() {
+            document.getElementById('closeModalBtn')?.addEventListener('click', function() {
                 myModal.hide();
             });
         }

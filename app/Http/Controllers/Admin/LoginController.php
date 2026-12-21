@@ -100,7 +100,7 @@ class LoginController extends Controller
                 }
                 return response()->json([
                     'success' => "Login Success",
-                    'first' => $first,
+                    'first' => url($first),
                 ]);
             } else {
                 return redirect()->back()->with('error', 'Login Fail', 'Please try again.');
