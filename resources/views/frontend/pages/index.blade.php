@@ -1129,7 +1129,7 @@ $(document).ready(function() {
                                     <img class="video-thumbnail img-fluid" style="height:160px" src="{{ Str::startsWith($video->coverImage, ['http://','https://']) ? $video->coverImage : '/' . $video->coverImage }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="Customer image" onclick="openImage('{{ $video->coverImage }}')" />
 
                                     <img style="cursor: pointer;" class="position-absolute youtube-icon"
-                                        src="{{ asset('public/frontend/homeimage/youtube.svg') }}" alt="">
+                                        src="{{ asset('public/frontend/homeimage/play-button.svg') }}" alt="">
                                     <div class="video-title text-center mt-2"><span>{{ $video->videoTitle }}</span></div>
                                 </div>
                             </a>
@@ -1148,7 +1148,7 @@ $(document).ready(function() {
                                     <img class="video-thumbnail img-fluid" style="height:160px"  src="{{ Str::startsWith($video->coverImage, ['http://','https://']) ? $video->coverImage : '/' . $video->coverImage }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="Customer image" onclick="openImage('{{ $video->coverImage }}')" />
 
                                     <img style="cursor: pointer;" class="position-absolute youtube-icon"
-                                        src="{{ asset('public/frontend/homeimage/youtube.svg') }}" alt="">
+                                        src="{{ asset('public/frontend/homeimage/play-button.svg') }}" alt="">
                                     <div class="video-title text-center mt-2"><span>{{ $video->videoTitle }}</span></div>
                                 </div>
                             </a>

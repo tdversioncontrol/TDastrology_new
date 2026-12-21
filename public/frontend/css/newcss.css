@@ -290,9 +290,15 @@
   }
 
   #calculator .youtube-icon {
-    top: 205px;
-    height: 35px;
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35));
+    top: 40%;
+    width: 50px !important;
+    height: 50px;
+    filter: drop-shadow(0 4px 10px rgba(31, 29, 46, .3));
+    transition: transform .25s;
+  }
+
+  #calculator .video-link:hover .youtube-icon {
+    transform: translate(-50%, -50%) scale(1.15);
   }
 
   #calculator .video-card .video-title {
@@ -320,10 +326,6 @@
 
     #calculator .video-card img.video-thumbnail {
       height: 200px !important;
-    }
-
-    #calculator .youtube-icon {
-      top: 168px;
     }
 
     #calculator::before,
