@@ -1,12 +1,9 @@
 name: Deploy to live site
 
 # Run by hand from the Actions tab. Leave "preview" ticked to list the files
-# that would change without touching the live site. A real deploy backs up first.
-# Pushing a change to these files on Sahil only backs up and previews.
+# that would change without touching the live site.
+# Deploys from main only. It does not back up the live site.
 on:
-  push:
-    branches: [Sahil]
-    paths: [".github/**"]
   workflow_dispatch:
     inputs:
       preview:
@@ -22,7 +19,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -84,15 +81,6 @@ jobs:
           ssh live "test -f '$LIVE_PATH/vendor/autoload.php'" || stop "Connected, but found no vendor folder in $LIVE_PATH."
           ssh live "command -v rsync > /dev/null" || stop "Connected, but the server has no rsync."
           echo "::notice title=Connection::Connected and found the live site."
-
-      - name: Back up the live site and database
-        if: github.event_name == 'push' || !inputs.preview
-        run: |
-          if result=$(ssh live "bash -s -- '$LIVE_PATH'" < .github/scripts/backup.sh); then
-            echo "::notice title=Backup::$result"
-          else
-            echo "::error title=Backup::${result:-BACKUP FAILED}"; exit 1
-          fi
 
       # Never deletes live files.
       - name: Copy the code
