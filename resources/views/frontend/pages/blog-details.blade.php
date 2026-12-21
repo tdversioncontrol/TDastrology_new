@@ -12,8 +12,8 @@
                 <!-- Breadcrumbs (Manual implementation) -->
                 <nav aria-label="breadcrumb" class="mb-4">
                     <ol class="breadcrumb bg-transparent p-0" style="font-size: 14px;">
-                        <li class="breadcrumb-item"><a href="/" style="color: var(--primary-color, #400e2f);">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('front.getBlog') }}" style="color: var(--primary-color, #400e2f);">Blog</a></li>
+                        <li class="breadcrumb-item"><a href="/" style="color: var(--primary-color, #980b32);">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.getBlog') }}" style="color: var(--primary-color, #980b32);">Blog</a></li>
                         <li class="breadcrumb-item active text-muted" aria-current="page">{{ Str::limit($blog->title, 20) }}</li>
                     </ol>
                 </nav>
@@ -63,9 +63,9 @@
 
             <div class="sticky-top" style="top: 100px; z-index: 10;">
                 <div class="bg-white shadow-sm border rounded p-5 mb-4" style="border-radius: 15px !important;">
-                    <h4 class="mb-4 font-weight-bold position-relative pb-2" style="color: var(--primary-color, #400e2f);">
+                    <h4 class="mb-4 font-weight-bold position-relative pb-2" style="color: var(--primary-color, #980b32);">
                         Explore More
-                        <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background-color: var(--primary-color, #400e2f);"></span>
+                        <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background-color: var(--primary-color, #980b32);"></span>
                     </h4>
 
                     @foreach ($latestBlogs as $index => $latest)
@@ -112,7 +112,7 @@
         transition: color 0.3s ease;
     }
     .transition-color:hover {
-        color: var(--primary-color, #400e2f) !important;
+        color: var(--primary-color, #980b32) !important;
     }
     .blog-content p {
         margin-bottom: 1.5rem;

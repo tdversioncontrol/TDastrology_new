@@ -545,8 +545,8 @@
                     text: "Do you want to proceed with the order?",
                     icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
+                    confirmButtonColor: '#c4103f',
+                    cancelButtonColor: '#6c757d',
                     confirmButtonText: 'Yes, order now!'
                 }).then((result) => {
                     if (result.isConfirmed) {

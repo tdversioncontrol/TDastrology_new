@@ -434,8 +434,8 @@
                     'background': ''
                 });
                 $(this).css({
-                    'box-shadow': '0px 3px 6px #EE4E5E33',
-                    'background': '#FFF5F6'
+                    'box-shadow': '0px 3px 6px #c4103f33',
+                    'background': '#fff5e8'
                 });
 
 

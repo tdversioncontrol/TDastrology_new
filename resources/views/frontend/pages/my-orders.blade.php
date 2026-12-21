@@ -1,8 +1,8 @@
 @extends('frontend.layout.master')
 <style>
     .btn-cancel{
-        background: gold !important;
-        box-shadow: 0 2px 3px #ffd70080 !important;
+        background: #ffb431 !important;
+        box-shadow: 0 2px 3px #ffb43180 !important;
         font-size: 15px !important;
         font-weight: 500 !important;
         border-radius: 40px !important;
@@ -19,7 +19,7 @@
     border-radius: 30px;
     font-size: 15px;
     padding: 8px 30px;
-    box-shadow: 0 3px 6px #ee4e5e29;
+    box-shadow: 0 3px 6px #c4103f29;
     font-weight: 500;
 }
     .product-image {
@@ -182,8 +182,8 @@ $(document).ready(function() {
             title: 'Are you sure you want to cancel the order?',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
+            confirmButtonColor: '#c4103f',
+            cancelButtonColor: '#6c757d',
             confirmButtonText: 'Yes, cancel it!'
         }).then((result) => {
             if (result.isConfirmed) {

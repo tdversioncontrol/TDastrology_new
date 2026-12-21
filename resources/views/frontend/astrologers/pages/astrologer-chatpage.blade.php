@@ -102,7 +102,7 @@
     .message-user-right-text {
         position: relative;
         padding: 15px 25px;
-        background-color: #c5e2e8;
+        background-color: #ffe3c2;
         border-radius: 15px;
         color: #000000;
         width: 250px;
@@ -116,11 +116,11 @@
         border-right: 0px solid transparent;
         border-top: 15px solid transparent;
         border-left: 15px solid transparent;
-        border-bottom: 15px solid #c5e2e8;
+        border-bottom: 15px solid #ffe3c2;
     }
 
     .bg-msg {
-        background: #207678c4 !important;
+        background: #980b32c4 !important;
     }
 
     #test {
@@ -129,7 +129,7 @@
         height: 38px;
         border-radius: 50%;
         border: none;
-        background-color: #207678;
+        background-color: #980b32;
         color: #ffffff;
         cursor: pointer;
     }
@@ -230,7 +230,7 @@
         /* Prevent wrapping of tabs */
         -webkit-overflow-scrolling: touch;
         /* Smooth scrolling on touch devices */
-        border-bottom: 1px solid #c2185b !important;
+        border-bottom: 1px solid #c4103f !important;
         /* Add border to the container */
     }
 
@@ -260,7 +260,7 @@
     }
 
     #kundaliTab li a.active {
-        border-color: #c2185b #c2185b #FFFFFF !important;
+        border-color: #c4103f #c4103f #FFFFFF !important;
         /* Active tab border color */
         color: #5E5E5E;
         /* Active tab text color */
@@ -296,7 +296,7 @@
     .nav-tabs>li>a {
         background: white !important;
         /* Tab background color */
-        border-bottom: 1px solid #c2185b !important;
+        border-bottom: 1px solid #c4103f !important;
         /* Tab bottom border */
     }
 

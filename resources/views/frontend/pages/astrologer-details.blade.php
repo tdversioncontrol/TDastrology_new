@@ -1301,8 +1301,8 @@ initializeAutocomplete('BirthPlace1', 'latitude1', 'longitude1');
                     'background': ''
                 });
                 $(this).css({
-                    'box-shadow': '0px 3px 6px #E7F1FF',
-                    'background': '#E7F1FF'
+                    'box-shadow': '0px 3px 6px #fff3e2',
+                    'background': '#fff3e2'
                 });
 
                 var selectedGiftId = $(this).data('gift-id');

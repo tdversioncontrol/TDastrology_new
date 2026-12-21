@@ -116,7 +116,7 @@
     .message-user-right-text {
         position: relative;
         padding: 15px 25px;
-        background-color: #c5e2e8;
+        background-color: #ffe3c2;
         border-radius: 15px;
         color: #000000;
         width: 250px;
@@ -130,11 +130,11 @@
         border-right: 0px solid transparent;
         border-top: 15px solid transparent;
         border-left: 15px solid transparent;
-        border-bottom: 15px solid #c5e2e8;
+        border-bottom: 15px solid #ffe3c2;
     }
 
     .bg-msg {
-    background: #207678c4 !important;
+    background: #980b32c4 !important;
     }
 
        #test{
@@ -143,7 +143,7 @@
         height: 38px;
         border-radius: 50%;
         border: none;
-        background-color: #207678;
+        background-color: #980b32;
         color: #ffffff;
         cursor: pointer;
     }
@@ -257,7 +257,7 @@
 
 /* Button hover enhancements */
 .btn-chat:hover {
-    background-color: #007bff;
+    background-color: #c4103f;
     color: white;
     transition: background-color 0.3s ease;
 }
@@ -382,7 +382,7 @@
                                                         </button>
                                                         <button type="submit"
                                                             class="btn btn-block btn-chat px-4 px-md-5 mb-2"
-                                                            id="intakeBtn" style="transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#ffd700e0';"onmouseout="this.style.backgroundColor='';" >Continue Chat</button>
+                                                            id="intakeBtn" style="transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#ffb431e0';"onmouseout="this.style.backgroundColor='';" >Continue Chat</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -535,7 +535,7 @@
           data-toggle="modal"
           data-target="#intake"
           style="transition: background-color 0.3s;"
-          onmouseover="this.style.backgroundColor='#ffd700e0';"
+          onmouseover="this.style.backgroundColor='#ffb431e0';"
           onmouseout="this.style.backgroundColor='';"
         >
           Top Up Now

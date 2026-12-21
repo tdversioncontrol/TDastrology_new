@@ -3,11 +3,11 @@
     .profile-card {
         display: flex;
         align-items: center;
-        background: #E7F1FF;
+        background: #fff3e2;
         padding: 10px;
         border-radius: 10px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        border: 1px solid #65a9fd;
+        border: 1px solid #f3a45c;
     }
 
     .initial {

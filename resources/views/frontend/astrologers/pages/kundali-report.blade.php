@@ -13,7 +13,7 @@
 
     #kundaliTab {
         padding: 0 15px;
-        border-bottom: 1px solid #65A9FD !important;
+        border-bottom: 1px solid #f3a45c !important;
         width:100%;
     }
 
@@ -37,7 +37,7 @@
     }
 
     #kundaliTab li a.active {
-        border-color: #65A9FD #65A9FD #FFFFFF !important;
+        border-color: #f3a45c #f3a45c #FFFFFF !important;
         color: #5E5E5E;
     }
 
@@ -67,7 +67,7 @@
 
     .nav-tabs>li>a {
         background: white !important;
-        border-bottom: 1px solid #65A9FD !important;
+        border-bottom: 1px solid #f3a45c !important;
     }
 </style>
 @section('content')

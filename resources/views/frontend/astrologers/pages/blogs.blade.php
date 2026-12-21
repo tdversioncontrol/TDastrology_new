@@ -18,7 +18,7 @@
 
 .read-more
         {
-            color :blue;
+            color :#c4103f;
         }
 
 </style>

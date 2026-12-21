@@ -13,7 +13,7 @@
 
     #kundaliTab {
         padding: 0 15px;
-        border-bottom: 1px solid #c2185b !important;
+        border-bottom: 1px solid #c4103f !important;
         width: 100%;
     }
 
@@ -37,7 +37,7 @@
     }
 
     #kundaliTab li a.active {
-        border-color: #c2185b #c2185b #FFFFFF !important;
+        border-color: #c4103f #c4103f #FFFFFF !important;
         color: #5E5E5E;
     }
 
@@ -67,7 +67,7 @@
 
     .nav-tabs>li>a {
         background: white !important;
-        border-bottom: 1px solid #c2185b !important;
+        border-bottom: 1px solid #c4103f !important;
     }
 </style>
 @section('content')
@@ -1080,16 +1080,16 @@
         }
 
         .dasha-breadcrumb-item.active {
-            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            background: linear-gradient(135deg, #c4103f 0%, #980b32 100%);
             color: white !important;
             font-weight: 600;
-            border: 1px solid #495057;
+            border: 1px solid #c4103f;
             box-shadow: 0 3px 8px rgba(73, 80, 87, 0.3);
         }
 
         .dasha-breadcrumb-item.active:hover {
-            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
-            border-color: #343a40;
+            background: linear-gradient(135deg, #980b32 0%, #7a0827 100%);
+            border-color: #980b32;
         }
 
         .dasha-breadcrumb-item i {
@@ -1140,16 +1140,16 @@
         }
 
         .yogini-breadcrumb-item.active {
-            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            background: linear-gradient(135deg, #c4103f 0%, #980b32 100%);
             color: white !important;
             font-weight: 600;
-            border: 1px solid #495057;
+            border: 1px solid #c4103f;
             box-shadow: 0 3px 8px rgba(73, 80, 87, 0.3);
         }
 
         .yogini-breadcrumb-item.active:hover {
-            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
-            border-color: #343a40;
+            background: linear-gradient(135deg, #980b32 0%, #7a0827 100%);
+            border-color: #980b32;
         }
 
         .yogini-breadcrumb-item i {

@@ -8,15 +8,15 @@
             <!-- Blog Image -->
             <img class="rounded-m" src="{{ Str::startsWith($news->bannerImage, ['http://','https://']) ? $news->bannerImage : '/' . $news->bannerImage }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="Customer image" onclick="openImage('{{ $news->bannerImage }}')" style="width: inherit; height: 25rem;" />
             <!-- Blog Title & Date -->
-            <h4 style="background: aliceblue;padding: 10px;">{{ $news->channel }}</h4>
-            <div style="background: aliceblue; padding: 10px;">
+            <h4 style="background: #fff5e8;padding: 10px;">{{ $news->channel }}</h4>
+            <div style="background: #fff5e8; padding: 10px;">
     {!! $news->description !!} 
     <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
         <a class="btn btn-primary btn-sm" href="{{ asset($news->link) }}">View More</a>
     </div>
 </div>
 
-            <p class="text-muted" style="background: aliceblue;padding: 10px;">Published on {{ \Carbon\Carbon::parse($news->created_at)->format('d M Y') }}</p>
+            <p class="text-muted" style="background: #fff5e8;padding: 10px;">Published on {{ \Carbon\Carbon::parse($news->created_at)->format('d M Y') }}</p>
         </div>
 
         <!-- Right Sidebar -->
@@ -26,7 +26,7 @@
             <div class="mb-4" style="max-height: 450px; overflow-y:auto;">
                 <ul class="list-group">
                     @foreach($astrologers as $astrologer)
-                        <li class="list-group-item p-0 mb-1" style="border: 1px solid deepskyblue;">
+                        <li class="list-group-item p-0 mb-1" style="border: 1px solid #f3c79a;">
                             <a href="{{ $astrologer->slug ? url('/astrologer-details/' . $astrologer->slug) : '#' }}" class="d-flex align-items-center text-decoration-none text-dark">
                                 <img class="rrounded-circle me-3" style="width:40px; height:40px; object-fit:cover;" src="{{ Str::startsWith($astrologer->profileImage, ['http://','https://']) ? $astrologer->profileImage : '/' . $astrologer->profileImage }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="Customer image" onclick="openImage('{{ $astrologer->profileImage }}')" />
 
@@ -43,7 +43,7 @@
             <div class="mb-1" style="max-height: 51rem; overflow-y:auto;">
                 <ul class="list-group">
                      @foreach($recentBlogs as $recent)
-                        <li class="mb-2" style="border: 1px solid deepskyblue;">
+                        <li class="mb-2" style="border: 1px solid #f3c79a;">
                             <div class="">
                                 <img class="card-img-top" style="height:120px; object-fit:cover;" src="{{ Str::startsWith($recent->blogImage, ['http://','https://']) ? $recent->blogImage : '/' . $recent->blogImage }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="Customer image" onclick="openImage('{{ $recent->blogImage }}')" />
                         <div class="p-3">

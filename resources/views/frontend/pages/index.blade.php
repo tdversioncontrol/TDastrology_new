@@ -1,6 +1,7 @@
 @extends('frontend.layout.master')
 
 @section('content')
+@include('frontend.pages.partials.home-theme')
 @php
 $countries = DB::table('countries')
 ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
@@ -1192,9 +1193,9 @@ $(document).ready(function() {
             <div class="row">
                 @php
                     $colors = [
-                        0 => '#81ecec',
-                        1 => '#fed7aa',
-                        2 => '#fab1a0',
+                        0 => '#ffe3bf',
+                        1 => '#fbd5de',
+                        2 => '#ffd2ad',
                     ];
                 @endphp
 
