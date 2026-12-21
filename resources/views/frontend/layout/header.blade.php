@@ -1388,7 +1388,7 @@ function editMobileNumber() {
 
 </script>
 <script>
-    document.getElementById('googleLoginBtn').addEventListener('click', async function () {
+    document.getElementById('googleLoginBtn')?.addEventListener('click', async function () {
         const provider = new firebase.auth.GoogleAuthProvider();
         firebase.auth().signInWithPopup(provider)
         .then(async (result) => {
