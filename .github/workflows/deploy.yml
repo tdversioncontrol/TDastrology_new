@@ -34,7 +34,7 @@ jobs:
       SSH_USER: ${{ secrets.SSH_USER }}
       LIVE_PATH: public_html/astrology
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
 
@@ -43,9 +43,11 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}
         run: |
+          missing=
           for name in SSH_HOST SSH_PORT SSH_USER SSH_PRIVATE_KEY SSH_HOST_KEY; do
-            [ -n "${!name}" ] || { echo "::error::Missing repository secret: $name"; exit 1; }
+            [ -n "${!name}" ] || missing="$missing $name"
           done
+          [ -z "$missing" ] || { echo "::error title=Secrets::Missing repository secrets:$missing"; exit 1; }
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
