@@ -127,4 +127,15 @@
     #videoModal .bg-success {
         background: var(--td-crimson) !important;
     }
+    /* Live Sessions: keep the astrologer's photo centred, and the name readable on light photos */
+    .wrapper .astroway-live-astrologers .item {
+        overflow: hidden;
+        background-color: #fff5e8 !important;
+        background-position: center 20% !important;
+    }
+
+    .wrapper .astroway-live-astrologers .bottom-part {
+        padding-top: 32px !important;
+        background: linear-gradient(transparent, rgba(31, 29, 46, .75) 45%, #1f1d2e);
+    }
 </style>
