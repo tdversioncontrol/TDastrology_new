@@ -1,8 +1,8 @@
 @extends('frontend.layout.master')
 <style>
     .puja-brodcast-btn {
-    background: gold;
-    box-shadow: 0 2px 3px #ffd70080;
+    background: #ffb431;
+    box-shadow: 0 2px 3px #ffb43180;
     font-size: 15px;
     font-weight: 600;
     border-radius: 40px;

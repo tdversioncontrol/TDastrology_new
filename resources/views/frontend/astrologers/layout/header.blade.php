@@ -65,9 +65,9 @@
 
         .btn-chatreject {
             border-radius: 30px;
-            border: 1px solid #ee4e5e;
+            border: 1px solid #c4103f;
             background-color: #ffffff !important;
-            color: #ee4e5e !important;
+            color: #c4103f !important;
         }
 
         .btn.clear-notification {
@@ -79,7 +79,7 @@
         .btn.clear-notification:focus,
         .btn.clear-notification:active {
             color: #fff !important;
-            background: #ee4e5e !important;
+            background: #c4103f !important;
         }
 
         @media screen and (max-width: 520px) {
@@ -109,7 +109,7 @@
         }
 
         nav.navbar.navbar-expand-lg.navbar-light.top-navbar {
-            background: #f4f4f5;
+            background: #fff8ef;
         }
 
         .navbar-expand-lg .navbar-nav .nav-link {
@@ -1042,8 +1042,8 @@
         Swal.fire({
             title: 'Do you want to start a live session?',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
+            confirmButtonColor: '#c4103f',
+            cancelButtonColor: '#6c757d',
             confirmButtonText: 'Go Live'
         }).then((result) => {
             if (result.isConfirmed) {

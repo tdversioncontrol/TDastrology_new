@@ -92,7 +92,7 @@
         }
 
         .login-offer-bg {
-            background: #EE4E5E;
+            background: #c4103f;
             padding: 0 !important;
             padding-top: 20px !important;
             padding-bottom: 0 !important;
@@ -190,10 +190,10 @@
                             <div class="col-md-11 list-inline-item ml-md-3 ml-sm-0">
                                 <p class="text-dark font-13 text-center pb-md-0 pb-2 mb-0">
                                     By signing in, you agree to our&nbsp;<a class="text-dark font-13"
-                                        style="color:#EE4E5E !important"
+                                        style="color:#c4103f !important"
                                         href="{{ route('front.astrologerTermsCondition') }}" target="_blank">Terms Of
                                         Use</a>&nbsp;and&nbsp;<a class="text-dark font-13"
-                                        style="color:#EE4E5E !important"
+                                        style="color:#c4103f !important"
                                         href="{{ route('front.astrologerPrivacyPolicy') }}" target="_blank">Privacy
                                         Policy</a>
                                 </p>

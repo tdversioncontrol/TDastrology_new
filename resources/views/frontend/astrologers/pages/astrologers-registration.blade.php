@@ -205,9 +205,9 @@ $countries = DB::table('countries')
                                 <label class="text-dark">
                                     <small>
                                         <input type="checkbox" id="tandc" class="align-baseline" required>
-                                        I Agree To {{ucfirst($appname)}} <a class="text-dark" style="color:#EE4E5E !important"
+                                        I Agree To {{ucfirst($appname)}} <a class="text-dark" style="color:#c4103f !important"
                                             href="{{route('front.astrologerTermsCondition')}}" target="_blank">Terms Of Use</a>&nbsp;and&nbsp;<a
-                                            class="text-dark" style="color:#EE4E5E !important" href="{{route('front.astrologerPrivacyPolicy')}}"
+                                            class="text-dark" style="color:#c4103f !important" href="{{route('front.astrologerPrivacyPolicy')}}"
                                             target="_blank">Privacy Policy</a>
                                     </small>
                                 </label>

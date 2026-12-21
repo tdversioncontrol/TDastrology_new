@@ -69,7 +69,7 @@
 .psychic-card .must-try-badge {
     width: 70px;
     left: -15px;
-    background: #ee4e5e;
+    background: #c4103f;
     height: 18px;
     font-size: 9px;
     transform: rotate(-41deg);
@@ -416,7 +416,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 @media(min-width:992px) {
     .navbar-light .border-bottom {
-        border-bottom: 1px solid #c8878e !important;
+        border-bottom: 1px solid #f0c9a0 !important;
     }
 }
 
@@ -454,7 +454,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 .ask-guruji .icon {
     margin: 0 auto;
-    border: 1px solid #de737e;
+    border: 1px solid #c4103f;
     border-radius: 100px;
     -webkit-animation: ripple 0.7s linear infinite;
     animation: ripple2 0.9s linear infinite;
@@ -476,7 +476,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 .ask-guruji .icon:hover>svg #Path_109741 {
-    fill: #ee4e5e !important;
+    fill: #c4103f !important;
 }
 
 
@@ -488,11 +488,11 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 @keyframes ripple2 {
     0% {
-        box-shadow: 0 0 0 0 rgba(238, 78, 94, 0.3), 0 0 0 1px rgba(238, 78, 94, 0.3), 0 0 0 10px rgba(238, 78, 94, 0.3);
+        box-shadow: 0 0 0 0 rgba(196, 16, 63, 0.3), 0 0 0 1px rgba(196, 16, 63, 0.3), 0 0 0 10px rgba(196, 16, 63, 0.3);
     }
 
     100% {
-        box-shadow: 0 0 0 10px rgba(238, 78, 94, 0.3), 0 0 0 1px rgba(238, 78, 94, 0.3), 0 0 0 10px rgba(238, 78, 94, 0);
+        box-shadow: 0 0 0 10px rgba(196, 16, 63, 0.3), 0 0 0 1px rgba(196, 16, 63, 0.3), 0 0 0 10px rgba(196, 16, 63, 0);
     }
 }
 
@@ -530,7 +530,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 .rs-10-banner.holi-banner {
-    border: 1px solid #ee4e5e;
+    border: 1px solid #c4103f;
 }
 
 .rs-10-banner.holi-banner .banner-content {
@@ -569,11 +569,11 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 .rs-10-banner .banner-content .banner-price {
-    color: #ee4e5e;
+    color: #c4103f;
     font-size: 45px;
     font-weight: bold;
     font-style: italic;
-    text-shadow: 0px 3px 6px #ee4e5e42;
+    text-shadow: 0px 3px 6px #c4103f42;
 }
 
 .rs-10-banner.holi-banner .banner-content .banner-price {
@@ -583,9 +583,9 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .rs-10-banner .banner-content .btn {
     width: 328px;
     height: 60px;
-    background: #FFD700;
-    border: 1px solid #ECCC1C;
-    box-shadow: 0px 5px 5px #FFD70057;
+    background: #ffb431;
+    border: 1px solid #f59a00;
+    box-shadow: 0px 5px 5px #ffb43157;
     border-radius: 50px;
     font-size: 32px;
     font-weight: 600;
@@ -604,7 +604,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .rs-10-banner .banner-content .btn:hover,
 .rs-10-banner .banner-content .btn:focus,
 .rs-10-banner .banner-content .btn:active {
-    background: #ffe13e;
+    background: #ffc861;
 }
 
 .rs-10-banner .banner-image {
@@ -625,7 +625,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     z-index: 0;
     content: '';
     display: block;
-    border: 5px solid #87101C;
+    border: 5px solid #980b32;
 }
 
 .rs-10-banner .pdiscount span {
@@ -633,7 +633,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     display: block;
     width: 190px;
     padding: 12px 0;
-    background-color: #EE4E5E;
+    background-color: #c4103f;
     box-shadow: 0 5px 10px rgb(0 0 0 / 10%);
     color: #fff;
     font-size: 14px;
@@ -683,8 +683,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 .navratri-banner {
-    background-image: url("../cdn.anytimeastro.com/dashaspeaks/web/content/anytimeastro/images/splash_bg.png"), linear-gradient(288deg, #EB2027 0%, #D31C5B 100%);
-    /*background: transparent linear-gradient(288deg, #EB2027 0%, #D31C5B 100%) 0% 0% no-repeat padding-box;*/
+    background-image: url("../cdn.anytimeastro.com/dashaspeaks/web/content/anytimeastro/images/splash_bg.png"), linear-gradient(288deg, #c4103f 0%, #c4103f 100%);
+    /*background: transparent linear-gradient(288deg, #c4103f 0%, #c4103f 100%) 0% 0% no-repeat padding-box;*/
     border-radius: 15px;
     background-position: 0;
     padding-left: 0;
@@ -785,7 +785,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     background-image: linear-gradient(90deg, rgba(246, 246, 246, 1) 0%, rgba(255, 245, 246, 1) 100%);
     padding-left: 20px;
     padding-right: 40px;
-    border: 1px solid #ee4e5e;
+    border: 1px solid #c4103f;
 }
 
 .free-chat-banner.expert-specific .banner-image {
@@ -809,9 +809,9 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .free-chat-banner .banner-content .btn {
     width: 352px;
     height: 64px;
-    background: #FFD700;
-    border: 1px solid #ECCC1C;
-    box-shadow: 0px 5px 5px #FFD70057;
+    background: #ffb431;
+    border: 1px solid #f59a00;
+    box-shadow: 0px 5px 5px #ffb43157;
     border-radius: 50px;
     font-size: 24px;
     font-weight: 600;
@@ -847,15 +847,15 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 .free-chat-banner .banner-content .banner-price {
-    color: #EE4D5E;
+    color: #c4103f;
     font-size: 45px;
     font-weight: bold;
     font-style: italic;
-    text-shadow: 0px 3px 6px #EE4D5E99;
+    text-shadow: 0px 3px 6px #c4103f99;
 }
 
 .free-chat-banner.expert-specific .banner-content .banner-price {
-    color: #EE4D5E;
+    color: #c4103f;
     font-size: 24px;
     font-weight: 400;
     font-style: normal;
@@ -1057,7 +1057,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     }
 
     .free-chat-banner .banner-content .banner-price {
-        text-shadow: 0px 2px 3px #ee4d5e99;
+        text-shadow: 0px 2px 3px #c4103f99;
     }
 
     .free-chat-banner {
@@ -1872,9 +1872,9 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .rashmi-deasi-banner .content-section .btn {
     width: 352px;
     height: 64px;
-    background: #FFD700;
-    border: 1px solid #ECCC1C;
-    box-shadow: 0px 5px 5px #FFD70057;
+    background: #ffb431;
+    border: 1px solid #f59a00;
+    box-shadow: 0px 5px 5px #ffb43157;
     border-radius: 50px;
     font-size: 23px;
     transition: 0.45s;
@@ -1965,7 +1965,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     .rashmi-deasi-banner {
         height: 197px;
         background-position: right;
-        border: 1px solid #ee4e5e;
+        border: 1px solid #c4103f;
     }
 
     .rashmi-deasi-banner .content-section .h1 {
@@ -2204,8 +2204,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         background-position: bottom right;
         background-repeat: no-repeat;
         background-size: auto;
-        box-shadow: 0 3px 6px #ee4E5E33;
-        border: 1px solid #ee4E5E52;
+        box-shadow: 0 3px 6px #c4103f33;
+        border: 1px solid #c4103f52;
         margin-bottom: 10px;
     }
 
@@ -2235,8 +2235,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     .rashmi-deasi-banner.video-banner .content-section .btn {
         width: 250px;
         height: 50px;
-        box-shadow: 0 3px 6px #ee4E5E26;
-        border: 1px solid #ee4e5e;
+        box-shadow: 0 3px 6px #c4103f26;
+        border: 1px solid #c4103f;
         background: #fff;
         font-size: 18px;
     }
@@ -2266,7 +2266,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     background-color: linear-gradient(90deg, rgba(254, 246, 246, 1) 0%, rgba(246, 246, 246, 1) 88%);
     height: 340px;
     border-radius: 15px;
-    border: 1px solid #ee4e5e;
+    border: 1px solid #c4103f;
     background-image: url("../cdn.anytimeastro.com/dashaspeaks/web/content/anytimeastro/images/dotted.png");
     background-repeat: no-repeat;
     background-position: top right;
@@ -2291,9 +2291,9 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     width: 328px;
     height: 60px;
     text-transform: uppercase;
-    background: #FFD700;
-    border: 1px solid #ECCC1C;
-    box-shadow: 0px 5px 5px #FFD70057;
+    background: #ffb431;
+    border: 1px solid #f59a00;
+    box-shadow: 0px 5px 5px #ffb43157;
     border-radius: 50px;
     font-size: 24px;
     font-weight: 700;
@@ -2485,8 +2485,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 .astroway-live-astrologers .item {
-    box-shadow: 0 3px 6px #65a9fd24;
-    border: 1px solid #65A9FD;
+    box-shadow: 0 3px 6px #f3a45c24;
+    border: 1px solid #f3a45c;
     border-radius: 14px;
     margin: 0 8px;
     width: 200px;
@@ -2496,7 +2496,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 .astroway-live-astrologers .bg-yellow {
-    background: #FFD700 !important;
+    background: #ffb431 !important;
 }
 
 .astroway-live-astrologers .item .live-expert {
@@ -2547,7 +2547,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .astroway-live-astrologers .owl-nav .owl-prev {
     width: 35px;
     height: 35px;
-    border: 1px solid #ee4e5e !important;
+    border: 1px solid #c4103f !important;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -2563,7 +2563,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     align-items: center;
     width: 100%;
     font-size: 50px;
-    color: #ee4e5e;
+    color: #c4103f;
 }
 
 .astroway-live-astrologers .owl-nav button span {
@@ -2668,15 +2668,15 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 /*.astroway-puja a:hover{
-    border: 1px solid #EE4E5E;
+    border: 1px solid #c4103f;
 }
 .astroway-puja a:visited {
     border: 1px solid transparent !important;
 }*/
 
 .astroway-puja .puja-items-list .item {
-    box-shadow: 0px 3px 6px #EE4E5E33;
-    border: 1px solid #EE4E5E33;
+    box-shadow: 0px 3px 6px #c4103f33;
+    border: 1px solid #c4103f33;
     border-radius: 14px;
     overflow: hidden;
     min-width: 200px;
@@ -2691,8 +2691,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .astroway-puja .puja-items-list .item .puja-button {
     width: 144px;
     height: 37px;
-    box-shadow: 0px 3px 6px #EE4E5E33;
-    border: 1px solid #EE4E52;
+    box-shadow: 0px 3px 6px #c4103f33;
+    border: 1px solid #c4103f;
     border-radius: 26px;
     margin-bottom: 15px;
 }
@@ -2700,8 +2700,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .astroway-puja .browse-puja-btn {
     width: 232px;
     height: 40px;
-    box-shadow: 0px 3px 6px #EE4E5E33;
-    border: 2px solid #EE4E5E;
+    box-shadow: 0px 3px 6px #c4103f33;
+    border: 2px solid #c4103f;
     border-radius: 33px;
 }
 
@@ -2713,7 +2713,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     left: 7px;
     -webkit-text-stroke: 1px white;
     top: 2px;
-    color: #EE4E52;
+    color: #c4103f;
 }
 
 .astroway-puja .owl-nav [class*=owl-]:hover,
@@ -2737,7 +2737,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 .astroway-puja .owl-nav .owl-prev {
     width: 30px;
     height: 30px;
-    border: 1px solid #ee4e5e !important;
+    border: 1px solid #c4103f !important;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -2760,7 +2760,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     position: absolute;
     right: 4px;
     top: 0;
-    background: transparent linear-gradient(90deg, #FFFFFF00 0%, #FFFFFF00 40%, #FFD4D8 100%) 0% 0% no-repeat padding-box;
+    background: transparent linear-gradient(90deg, #FFFFFF00 0%, #FFFFFF00 40%, #f8d3dc 100%) 0% 0% no-repeat padding-box;
     z-index: 5;
 }
 
@@ -2885,8 +2885,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 .owl-youtube .owl-item .tile {
     background: #FFFFFF 0% 0% no-repeat padding-box;
-    box-shadow: 0px 3px 6px #65a9fd24;
-    border: 1px solid #65A9FD;
+    box-shadow: 0px 3px 6px #f3a45c24;
+    border: 1px solid #f3a45c;
     border-radius: 15px;
 }
 
@@ -3021,8 +3021,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     width: 200px;
     height: 120px;
     border-radius: 10px;
-    /*box-shadow: 0px 3px 10px #F9C5CA;*/
-    border: 1px solid #65A9FD;
+    /*box-shadow: 0px 3px 10px #f8d3dc;*/
+    border: 1px solid #f3a45c;
 }
 
 .astroway-publishers img {
@@ -3030,13 +3030,13 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 /*.astroway-publishers a:hover{
-    border: 1px solid #EE4E5E;
+    border: 1px solid #c4103f;
 }
 .astroway-publishers a:visited {
     border: 1px solid transparent !important;
 }*/
 /*.astroway-publishers a:hover .publisher{
-     box-shadow: 0px 5px 12px #F9C5CA;
+     box-shadow: 0px 5px 12px #f8d3dc;
 }*/
 @media(max-width:1199px) {
     .astroway-publishers .publisher {
@@ -3155,7 +3155,7 @@ body.modal-open {
 
 #freesessionexitNag .modal-body .nag-container {
     background: #FFFFFF !important;
-    border: 1px solid #ee4e5e !important;
+    border: 1px solid #c4103f !important;
     overflow: hidden;
     padding: 0;
     position: relative
@@ -3174,8 +3174,8 @@ body.modal-open {
 #freesessionexitNag .chat-btn {
     width: 290px;
     height: 60px;
-    background: #FFD700 0% 0% no-repeat padding-box;
-    box-shadow: 0px 0px 5px #ffd700;
+    background: #ffb431 0% 0% no-repeat padding-box;
+    box-shadow: 0px 0px 5px #ffb431;
     border-radius: 30px;
     opacity: 1;
     display: flex;
@@ -3191,7 +3191,7 @@ body.modal-open {
 #freesessionexitNag .chat-btn:hover,
 #freesessionexitNag .chat-btn:focus,
 #freesessionexitNag .chat-btn:active {
-    background: #e8c403 0% 0% no-repeat padding-box;
+    background: #f59a00 0% 0% no-repeat padding-box;
 }
 
 
@@ -3230,7 +3230,7 @@ body.modal-open {
 
 .antyime-exitgnag-ribbon {
     font-size: 22px !important;
-    background: #ee4e5e;
+    background: #c4103f;
     color: #fff;
     text-align: center;
     height: 44px;
@@ -3248,7 +3248,7 @@ body.modal-open {
     position: absolute;
     display: block;
     bottom: 0;
-    border: 22px solid #ee4e5e;
+    border: 22px solid #c4103f;
     z-index: -1;
 }
 
@@ -3447,7 +3447,7 @@ div#OR {
 }
 
 .notActive {
-    background-color: #FFD200;
+    background-color: #ffb431;
     width: 50%;
     padding: 10px;
     text-align: center
@@ -3475,7 +3475,7 @@ body.Is-Offer .login-offer .modal-body {
 }
 
 body.Is-Offer .login-offer .modal-body .login-offer-bg {
-    background: #EE4E5E;
+    background: #c4103f;
     padding: 0 !important;
     padding-top: 20px !important;
     padding-bottom: 0 !important;
@@ -3510,7 +3510,7 @@ body.Is-Offer .login-offer .login-offer-bg-footer {
 
 body.Is-Offer .login-offer .login-offer-bg-footer {
     display: block !important;
-    background: #FFF5F6 !important;
+    background: #fff5e8 !important;
     z-index: 0;
     padding-top: 5px;
     padding-bottom: 8px;
@@ -3543,7 +3543,7 @@ body.Is-Offer .login-offer .offertxt2 {
     font-size: 36px;
     font-style: italic;
     font-weight: bold;
-    color: gold;
+    color: #ffb431;
 }
 
 body.Is-Offer .login-offer .fa-check {
@@ -3579,7 +3579,7 @@ body.Is-Offer .login-offer .fa-check {
     position: absolute;
     top: 10px;
     right: 10px;
-    color: #de737e !important;
+    color: #c4103f !important;
     font-size: 28px !important;
 }
 
@@ -4806,7 +4806,7 @@ body.country-other .login-footer-section .login-via-otp {
 }
 
 .expert-profile-page-new .btn-chat-profile.expert-busy {
-    border: 2px solid #ee4e5e;
+    border: 2px solid #c4103f;
     background: #fff;
     box-shadow: none;
 }
@@ -4819,7 +4819,7 @@ body.country-other .login-footer-section .login-via-otp {
 }
 
 .expert-profile-page-new .btn-chat-profile.expert-busy .bsy-txtded {
-    color: #EE4E5E;
+    color: #c4103f;
     bottom: 0;
     font-weight: 100;
 }
@@ -4830,7 +4830,7 @@ body.country-other .login-footer-section .login-via-otp {
 }
 
 .expert-profile-page-new .btn-chat-profile.expert-busy span.separator {
-    border-color: #ee4e5e;
+    border-color: #c4103f;
 }
 
 .expert-profile-page-new .btn-chat-profile.expert-offline {
@@ -4898,7 +4898,7 @@ body.country-other .login-footer-section .login-via-otp {
 }
 
 .buttonshowmoreprofile {
-    border: solid 1px #495057;
+    border: solid 1px #c4103f;
     box-shadow: rgba(206, 173, 176, .3) 0 1px 3px;
     border-radius: 40px !important;
     width: 158px;
@@ -4916,7 +4916,7 @@ body.country-other .login-footer-section .login-via-otp {
     width: 8px;
     height: 8px;
     border-radius: 100%;
-    background: #ee4e5e;
+    background: #c4103f;
     margin: 0 2px;
 }
 
@@ -5033,7 +5033,7 @@ body.country-other .login-footer-section .login-via-otp {
 .btn.btn-primary.chatbrown:hover,
 .btn.btn-primary.chatbrown:focus,
 .btn.btn-primary.chatbrown:active {
-    background-color: #ee4e5e !important;
+    background-color: #c4103f !important;
     outline: none !important;
 }
 
@@ -5112,7 +5112,7 @@ ul#scheduleContainer,
 }
 
 #scheduleContainer li.active>ul>li {
-    border: 1px solid #495057;
+    border: 1px solid #c4103f;
 }
 
 
@@ -5145,14 +5145,14 @@ ul#scheduleContainer,
     position: absolute;
     width: 125%;
     height: 2px;
-    background-color: #495057;
+    background-color: #c4103f;
     bottom: 33px;
     right: 54%;
     z-index: 0;
 }
 
 .schedule-progressbar>li.active div.schedule-range:after {
-    background-color: #495057;
+    background-color: #c4103f;
 }
 
 
@@ -5271,8 +5271,8 @@ loadGiftItems a:active,
 .btn-Waitlist {
     width: 200px;
     height: 43px;
-    background: #FFD700 0% 0% no-repeat padding-box;
-    box-shadow: 0px 3px 6px #ffd7007f;
+    background: #ffb431 0% 0% no-repeat padding-box;
+    box-shadow: 0px 3px 6px #ffb4317f;
     border-radius: 25px;
     opacity: 1;
     display: flex;
@@ -5295,8 +5295,8 @@ loadGiftItems a:active,
 .btn-Waitlist.recharge-gift.active,
 .btn-Waitlist.send-gift.active {
     pointer-events: all !important;
-    background: #FFD700 0% 0% no-repeat padding-box !important;
-    box-shadow: 0px 3px 6px #ffd7007f !important;
+    background: #ffb431 0% 0% no-repeat padding-box !important;
+    box-shadow: 0px 3px 6px #ffb4317f !important;
     color: #000 !important;
 }
 
@@ -5459,7 +5459,7 @@ loadGiftItems a:active,
 
 
 .daybox {
-    background: #F9C5CA;
+    background: #f8d3dc;
     /*padding: 3px;
         margin: 5px;*/
     display: inline-block;
@@ -5491,7 +5491,7 @@ loadGiftItems a:active,
 }
 
 .high {
-    background-color: #EE4E5E !important;
+    background-color: #c4103f !important;
     color: #fff;
 }
 
@@ -5523,13 +5523,13 @@ loadGiftItems a:active,
 .astroway-menu .icon.border-0.bg-pink:focus,
 .astroway-menu li.active .icon.border-0.bg-pink,
 .astroway-menu li.aries .icon.border-0.bg-pink {
-    border: 1px solid #de737e !important;
+    border: 1px solid #c4103f !important;
     background-color: #fff !important;
 
 }
 
 .astroway-menu li.aries a {
-    color: #ee4e5e;
+    color: #c4103f;
     text-decoration: none;
 }
 
@@ -5548,7 +5548,7 @@ loadGiftItems a:active,
 .pt-3 .btn-chat:focus,
 .pt-3 .btn-chat:hover {
     background: #fff;
-    border: 1px solid gold;
+    border: 1px solid #ffb431;
 }
 
 @media screen and (max-width:767px) {
@@ -5597,7 +5597,7 @@ loadGiftItems a:active,
 }
 
 .shadow-pink-down {
-    box-shadow: 0px 3px 6px #EE4E5E47;
+    box-shadow: 0px 3px 6px #c4103f47;
 }
 
 .rounded-10 {
@@ -5633,7 +5633,7 @@ loadGiftItems a:active,
 }
 
 .thm-color {
-    color: #982a35 !important
+    color: #c4103f !important
 }
 
 .color-pink-light {
@@ -5871,7 +5871,7 @@ hr {
 }
 
 .blog-template a {
-    color: #b0121b
+    color: #c4103f
 }
 
 .tbl-template {
@@ -5879,7 +5879,7 @@ hr {
 }
 
 .tbl-template span {
-    background-color: #982a35;
+    background-color: #c4103f;
     color: #ffd122;
     display: block;
     font-size: 20px;
@@ -5909,12 +5909,12 @@ hr {
 }
 
 .tbl-template ul li a:hover {
-    color: #0359a9
+    color: #c4103f
 }
 
 h2.blog-title {
     font-size: 24px;
-    color: #982a35;
+    color: #c4103f;
     font-weight: 700
 }
 
@@ -5972,7 +5972,7 @@ p a u {
 
 span.blog-title {
     font-size: 18px;
-    color: #982a35;
+    color: #c4103f;
     font-weight: 700;
     line-height: 36px;
     padding: 5px 0;
@@ -6039,8 +6039,8 @@ span.blog-title {
 
 .heading.recentposts,
 .left-side .heading {
-    background: #65A9FD;
-    background: linear-gradient(90deg, #65A9FD 0, #f0f3f8 100%);
+    background: #f3a45c;
+    background: linear-gradient(90deg, #f3a45c 0, #f0f3f8 100%);
     padding: 14px 0 14px 20px;
     margin-bottom: 20px;
     cursor: pointer;
@@ -6096,7 +6096,7 @@ span.blog-title {
     font-size: 24px;
     font-weight: 600;
     word-wrap: all;
-    color: #982a35
+    color: #c4103f
 }
 
 .dasha-bredcrumbs .container,
@@ -6126,7 +6126,7 @@ span.blog-title {
 
 a.read-more,
 p.read-more a {
-    color: #b0121b;
+    color: #c4103f;
     font-size: 16px;
     font-weight: 600
 }
@@ -6178,7 +6178,7 @@ p.read-more a {
 
 .right-side .heading h3 {
     padding: 15px 30px;
-    background: #b0121b;
+    background: #c4103f;
     color: #fff
 }
 
@@ -6228,8 +6228,8 @@ p.read-more a {
 .nav-tabs>li.active>a:hover .nav-tabs>li.active>a {
     color: #fff;
     cursor: default;
-    background: #b0121b;
-    border: 1px solid #b0121b;
+    background: #c4103f;
+    border: 1px solid #c4103f;
     border-bottom-color: transparent
 }
 
@@ -6349,7 +6349,7 @@ a.post-title.h3,
 a.post-title.h4 {
     font-weight: 600;
     word-wrap: all;
-    color: #982a35;
+    color: #c4103f;
     margin: 8px 0;
     padding: 7px 0
 }
@@ -6363,16 +6363,16 @@ a.post-title.h3 {
 }
 
 .shadow-pink {
-    box-shadow: 0px 0px 6px #EE4E5E47;
+    box-shadow: 0px 0px 6px #c4103f47;
 }
 
 .expertlist-bg-pink>div {
-    background: #FFF5F6 !important;
+    background: #fff5e8 !important;
 }
 
 @media (min-width: 768px) {
     .show-shadow-rounded-main {
-        box-shadow: 0px 0px 6px #ee4e5e47;
+        box-shadow: 0px 0px 6px #c4103f47;
         border-radius: 10px 10px 0 0 !important;
     }
 
@@ -6390,7 +6390,7 @@ a.post-title.h3 {
 }
 
 .live-astrologer .bg-yellow {
-    background: #FFD700 !important;
+    background: #ffb431 !important;
 }
 
 .live-astrologer .profile-pic {
@@ -6433,7 +6433,7 @@ a.post-title.h3 {
 }
 
 .notify-me-btn {
-    border-color: #FFA2AC;
+    border-color: #eda0b3;
     background: #FFFFFF;
 }
 
@@ -6489,7 +6489,7 @@ a.post-title.h3 {
 
 #customer-notify-modal.show .btn-danger {
     background: #fff;
-    border: 2px solid #EE4E5E;
+    border: 2px solid #c4103f;
     border-radius: 40px;
 }
 
@@ -6539,7 +6539,7 @@ a.post-title.h3 {
 }
 
 #dashaspeaksplanpoup .modal-footer {
-    background: #FFF5F6;
+    background: #fff5e8;
     z-index: 0;
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
@@ -6552,7 +6552,7 @@ a.post-title.h3 {
 }
 
 #dashaspeaksplanpoup hr {
-    border-top: 1px solid #E7F1FF;
+    border-top: 1px solid #fff3e2;
     margin-top: 0;
 }
 
@@ -6564,8 +6564,8 @@ a.post-title.h3 {
     justify-content: center;
     font-size: 20px;
     color: #ffffff;
-    background: #495057;
-    box-shadow: 0px 3px 20px #65a9fd24;
+    background: #c4103f;
+    box-shadow: 0px 3px 20px #f3a45c24;
     border-radius: 50px;
     font-weight: 600;
 }
@@ -6580,7 +6580,7 @@ a.post-title.h3 {
 }
 
 #dashaspeaksplanpoup .astroway-astro-plan-calc-left .off-dis {
-    background: #EE4D5E;
+    background: #c4103f;
     margin-bottom: 0;
     color: #fff;
     border-bottom-left-radius: 8px;
@@ -6589,7 +6589,7 @@ a.post-title.h3 {
 }
 
 #dashaspeaksplanpoup .astroway-offer-text .offer-tag {
-    background: #EE4E5E;
+    background: #c4103f;
     margin-right: 30px;
     white-space: nowrap;
     padding: 8px 20px;
@@ -6604,7 +6604,7 @@ a.post-title.h3 {
             height: 20px;
             position: absolute;
             bottom: 0;
-            background: #EE4E5E;
+            background: #c4103f;
             transition: unset;
             transform: skewX(40deg);
             right: -10px;
@@ -6617,7 +6617,7 @@ a.post-title.h3 {
             height: 20px;
             position: absolute;
             top: 0;
-            background: #EE4E5E;
+            background: #c4103f;
             transition: unset;
             transform: skewX(-40deg);
             right: -10px;
@@ -6682,9 +6682,9 @@ a.post-title.h3 {
     position: absolute;
     top: -17px;
     z-index: 5;
-    background: #EE4E5E;
+    background: #c4103f;
     font-size: 10px;
-    border: 1px solid #FFA2AC;
+    border: 1px solid #eda0b3;
     border-top-left-radius: 4px;
     padding: 0 10px;
     border-top-right-radius: 4px;
@@ -6693,7 +6693,7 @@ a.post-title.h3 {
 }
 
 #dashaspeaksplanpoup #specialplan-item .pprice {
-    background: #65A9FD;
+    background: #f3a45c;
 }
 
 #dashaspeaksplanpoup .specialplan-otherplan {
@@ -6702,8 +6702,8 @@ a.post-title.h3 {
 
 #dashaspeaksplanpoup #plan-item .pprice.active,
 #dashaspeaksplanpoup #specialplan-item .pprice.active {
-    border: 2px solid #65A9FD;
-    box-shadow: 0px 3px 20px #65a9fd24;
+    border: 2px solid #f3a45c;
+    box-shadow: 0px 3px 20px #f3a45c24;
     background: #FFF;
     color: #FFF;
 }
@@ -6711,7 +6711,7 @@ a.post-title.h3 {
 #dashaspeaksplanpoup #plan-item .pprice:not(.active):hover,
 #dashaspeaksplanpoup #specialplan-item .pprice:not(.active):hover {
     border: 1px solid #495057b3;
-    box-shadow: 0px 3px 20px #65a9fd24;
+    box-shadow: 0px 3px 20px #f3a45c24;
     background: #fff;
 }
 
@@ -6748,7 +6748,7 @@ a.post-title.h3 {
 }
 
 #specialplan-item .pprice.active .pdiscount {
-    background: #EE4E5E;
+    background: #c4103f;
     color: #fff !important;
 }
 
@@ -6846,7 +6846,7 @@ a.post-title.h3 {
 
 #dashaspeaksplanpoup .plan-table.d-flex:hover,
 #dashaspeaksplanpoup .plan-table.top-up-plan .col:hover {
-    border: 1px solid #EE4E5E;
+    border: 1px solid #c4103f;
 }
 
 #dashaspeaksplanpoup .pdiscount {
@@ -6854,7 +6854,7 @@ a.post-title.h3 {
     height: 27px;
     overflow: hidden;
     position: absolute;
-    background: #FFD700;
+    background: #ffb431;
     font-size: 12px;
     display: flex;
     align-items: center;
@@ -6912,7 +6912,7 @@ a.post-title.h3 {
     text-transform: uppercase;
     font-size: 22px;
     font-weight: 400;
-    color: #EE4E5E;
+    color: #c4103f;
     display: flex;
     align-items: center;
     max-width: 35%;
@@ -6935,7 +6935,7 @@ a.post-title.h3 {
 }
 
 #dashaspeaksplanpoup .plan-table.d-flex .pprice button.add-plan {
-    background: #EE4E5E;
+    background: #c4103f;
     color: #FFFFFF;
     font-size: 17px;
     padding: 8px 20px;
@@ -6943,10 +6943,10 @@ a.post-title.h3 {
 
 #dashaspeaksplanpoup .plan-table .pprice button.add-plan {
     background: #fff;
-    color: #EE4E5E;
+    color: #c4103f;
     font-size: 17px;
     padding: 8px 18px;
-    border: 2px solid #EE4E5E;
+    border: 2px solid #c4103f;
 }
 
 .astroway-astro-plan-calc-left {
@@ -7248,8 +7248,8 @@ span.payment-options-icon {
     }
 
     #dashaspeaksplanpoup #plan-item .pprice:not(.active):hover {
-        border: 1px solid #EE4E5E;
-        box-shadow: 0px 3px 20px #EE4E5E80;
+        border: 1px solid #c4103f;
+        box-shadow: 0px 3px 20px #c4103f80;
         background: #ffffff;
     }
 
@@ -7661,7 +7661,7 @@ span.payment-options-icon {
 }
 
 #invokeCheckoutPopupResponseModal .ofrcontainer .ofrcontainer-innr {
-    background: #FFF5F6;
+    background: #fff5e8;
     border-radius: 5px;
 }
 
@@ -7677,7 +7677,7 @@ span.payment-options-icon {
 
 #invokeCheckoutPopupResponseModal #icpr_continue {
     background: #FFFFFF;
-    border: 1px solid #EE4E5E;
+    border: 1px solid #c4103f;
     border-radius: 20px;
     opacity: 1;
     white-space: nowrap;
@@ -7883,7 +7883,7 @@ div#invokeCheckoutPopupResponseModal::after {
     min-width: 90px;
     height: 38px;
     background: #fff;
-    border: 1px solid #EE4E5E !important;
+    border: 1px solid #c4103f !important;
     box-shadow: none !important;
 }
 
@@ -7920,17 +7920,17 @@ div#invokeCheckoutPopupResponseModal::after {
 }
 
 .astroway-payment-options-list.active {
-    box-shadow: 0px 0px 4px #ee4e5e6b;
+    box-shadow: 0px 0px 4px #c4103f6b;
 }
 
 .card {
 
-    border: 1px solid #65a9fd24;
+    border: 1px solid #f3a45c24;
     border-radius: 15px;
     margin: 20px;
     padding: 20px 10px;
     background: #fff;
-    box-shadow: 0 3px 6px #65a9fd24;
+    box-shadow: 0 3px 6px #f3a45c24;
 
 }
 
@@ -7965,24 +7965,24 @@ div#invokeCheckoutPopupResponseModal::after {
 }
 
 .btn-info {
-    background-color: gold !important;
+    background-color: #ffb431 !important;
     border-radius: 10px !important;
     color: black !important;
-    border-color: gold !important;
+    border-color: #ffb431 !important;
 }
 
 .btn-info.focus,
 .btn-info:focus {
     color: black !important;
-    background-color: gold !important;
+    background-color: #ffb431 !important;
     border-color: black !important;
-    box-shadow: 0 2px 3px #ffd70080 !important;
+    box-shadow: 0 2px 3px #ffb43180 !important;
 }
 
 
 .btn-call {
     min-width: 88px !important;
-    background: #495057 !important;
+    background: #c4103f !important;
     border: 2px solid #f1f1f2 !important;
     border-radius: 7px !important;
     font-size: 18px !important;
@@ -7999,7 +7999,7 @@ div#invokeCheckoutPopupResponseModal::after {
 
 .btn-report {
     min-width: 115px !important;
-    background: #495057 !important;
+    background: #c4103f !important;
     border: unset !important;
     border-radius: 7px !important;
     font-size: 15px !important;
@@ -8044,7 +8044,7 @@ div#invokeCheckoutPopupResponseModal::after {
     border-radius: 32px;
     width: 91px;
     height: 25px;
-    border: 2px solid #FFD700;
+    border: 2px solid #ffb431;
 }
 
 
@@ -8059,7 +8059,7 @@ div#invokeCheckoutPopupResponseModal::after {
     margin:0 auto;
 }
     .remote-playerlist-container .bg-yellow {
-        background: #FFD700;
+        background: #ffb431;
     }
 .remote-playerlist-inner {
     width: 57%;
@@ -8140,9 +8140,9 @@ div#invokeCheckoutPopupResponseModal::after {
     justify-content: center;
     border-radius: 50%;
     font-size: 32px;
-    color: #ee4e5e;
+    color: #c4103f;
     background: #fff;
-    border: 1px solid #ee4e5e;
+    border: 1px solid #c4103f;
 }
 
 .live-stream-astrologer a:hover, .live-stream-astrologer a:focus-visible {
@@ -8211,7 +8211,7 @@ div#invokeCheckoutPopupResponseModal::after {
     border-radius: 0 0 calc(0.3rem - 1px) 0 !important;
 }
 #connectPopup .bg-red {
-    background-color: #EE4E5E !important;
+    background-color: #c4103f !important;
     border-radius: 0 0 0 calc(0.3rem - 1px) !important;
 }
 
@@ -8259,7 +8259,7 @@ div#invokeCheckoutPopupResponseModal::after {
 .playerlist-control-bottom-right-price {
     right: 10px;
     bottom: 10px;
-    background: #EE4E5E;
+    background: #c4103f;
     border-radius: 4px;
     padding: 1px;
     font-size: 13px;
@@ -8298,8 +8298,8 @@ div#invokeCheckoutPopupResponseModal::after {
 .btn-Waitlist {
     width: 200px;
     height: 43px;
-    background: #FFD700 0% 0% no-repeat padding-box;
-    box-shadow: 0px 3px 6px #ffd7007f;
+    background: #ffb431 0% 0% no-repeat padding-box;
+    box-shadow: 0px 3px 6px #ffb4317f;
     border-radius: 25px;
     opacity: 1;
     display: flex;
@@ -8318,8 +8318,8 @@ div#invokeCheckoutPopupResponseModal::after {
     }
     .btn-Waitlist.recharge-gift.active, .btn-Waitlist.send-gift.active {
         pointer-events: all !important;
-        background: #FFD700 0% 0% no-repeat padding-box !important;
-        box-shadow: 0px 3px 6px #ffd7007f !important;
+        background: #ffb431 0% 0% no-repeat padding-box !important;
+        box-shadow: 0px 3px 6px #ffb4317f !important;
         color: #000 !important;
     }
     #ModelleaveQueue .btn-Waitlist {
@@ -8350,7 +8350,7 @@ div#invokeCheckoutPopupResponseModal::after {
 }
 #ModelleaveQueue.show .btn-cancel {
     background: #fff !important;
-    border: 2px solid #EE4E5E;
+    border: 2px solid #c4103f;
     border-radius: 40px;
 }
 .live-stream-astrologer a.disabled{
@@ -8424,12 +8424,12 @@ div#invokeCheckoutPopupResponseModal::after {
     border-radius: 10px;
 }
 #CallChatConnect .call_img, #connectPopup .call_img {
-    background-color: #EE4E5E1A;
+    background-color: #c4103f1A;
     padding: 9px;
     border-radius: 50%;
 }
 #CallChatConnect .fa-video-camera, #connectPopup .fa-video-camera {
-    background: #EE4E5E1A;
+    background: #c4103f1A;
     padding: 11px;
     border-radius: 50%;
 }
@@ -8509,7 +8509,7 @@ div#invokeCheckoutPopupResponseModal::after {
 }
 
 #endSessionConfirm .bg-green {
-    background-color: #EE4E5E !important;
+    background-color: #c4103f !important;
 
 }
 #endSessionConfirm .bg-red {
@@ -8530,8 +8530,8 @@ div#invokeCheckoutPopupResponseModal::after {
 
 }
 .loadGiftItem.active {
-    background: #FFF5F6;
-    border: 2px solid #FFA2AC;
+    background: #fff5e8;
+    border: 2px solid #eda0b3;
 }
 .loadGiftItem {
     white-space: nowrap;
@@ -8581,7 +8581,7 @@ div#invokeCheckoutPopupResponseModal::after {
 
 #customerExitWaitlist .close, #gift_popup .close {
     color: #fff !important;
-    border: 1px solid #ee4e5e !important;
+    border: 1px solid #c4103f !important;
     border-radius: 50%;
     width: 25px;
     height: 25px;
@@ -8592,7 +8592,7 @@ div#invokeCheckoutPopupResponseModal::after {
     padding-left: 0;
     z-index: 20;
     padding-bottom: 4px;
-    background: #ee4e5e !important;
+    background: #c4103f !important;
     opacity: 1;
     font-weight: 400;
 }
@@ -8609,7 +8609,7 @@ div#invokeCheckoutPopupResponseModal::after {
     #customerExitWaitlist .close:active {
         color: #fff !important;
         outline: 0;
-        border: 1px solid #ee4e5e !important;
+        border: 1px solid #c4103f !important;
     }
 
 
@@ -8809,7 +8809,7 @@ margin-top: 0;
 }
 
     .live-astrologer .bg-yellow {
-        background: #FFD700 !important;
+        background: #ffb431 !important;
     }
 
     .live-astrologer .profile-pic {
@@ -8851,7 +8851,7 @@ margin-top: 0;
 }
 
 .notify-me-btn {
-    border-color: #FFA2AC;
+    border-color: #eda0b3;
     background: #FFFFFF;
 }
 
@@ -8907,7 +8907,7 @@ margin-top: 0;
 
 #customer-notify-modal.show .btn-danger {
     background: #fff;
-    border: 2px solid #EE4E5E;
+    border: 2px solid #c4103f;
     border-radius: 40px;
 }
 
@@ -8951,7 +8951,7 @@ margin-top: 0;
     }
 
     .matchtable_heading {
-        color: #ee4e5e !important;
+        color: #c4103f !important;
         font-weight: bold;
         font-size: 20px;
         line-height: 0.9;
@@ -8968,18 +8968,18 @@ margin-top: 0;
             }
 
         .table-tiles tr:nth-child(odd) td:first-child {
-            background-color: #fff5f6 !important;
+            background-color: #fff5e8 !important;
             color: #000 !important;
             font-size: 16px;
         }
 
             .table-tiles tr:nth-child(odd) td:first-child span.matchtable_heading {
-                /*  color: #ee4e5e !important;
+                /*  color: #c4103f !important;
                 padding-left: calc(34% + 10px);*/
                 float: right;
                 font-size: 18px;
                 color: #fff;
-                background: #EE4E5E !important;
+                background: #c4103f !important;
                 width: 24px;
                 text-align: center;
                 border-radius: 14px;
@@ -8991,7 +8991,7 @@ margin-top: 0;
         /*.table-tiles td:first-child span.matchtable_heading:before {
                     float: right;
                     color: #fff;
-                    background: #EE4E5E !important;
+                    background: #c4103f !important;
                     width: 24px;
                     text-align: center;
                     border-radius: 14px;
@@ -9008,7 +9008,7 @@ margin-top: 0;
 
         .table-tiles tr:nth-child(odd) td:first-child:before {
             /* content: 'Guna : '; */
-            color: #ee4e5e !important;
+            color: #c4103f !important;
             display: inline;
         }
 
@@ -9193,7 +9193,7 @@ margin-top: 0;
 
 .star-rating input[type="radio"]:checked~label:before,
 .star-rating input[type="radio"]:checked~label~label:before {
-    color: #FFD700;
+    color: #ffb431;
 }
 
 .star-rating label {
@@ -9225,7 +9225,7 @@ margin-top: 0;
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    border: 2px solid #ff004f;
+    border: 2px solid #c4103f;
     object-fit: cover;
 }
 
@@ -9578,7 +9578,7 @@ width: 342px !important;
 
 /* Change the appearance of the select box */
 .goog-te-combo:focus {
-    border-color: #007bff;
+    border-color: #c4103f;
 }
 
 /* Hide the Google logo */
@@ -9657,4 +9657,70 @@ width: 342px !important;
 }
 .mt-12{
     margin-top: 12px;
+}
+
+/* Breadcrumb bar in the logo navy, main buttons in crimson */
+.astroway-breadcrumb.bg-red {
+    background: #1f1d2e !important;
+}
+
+.btn-dark {
+    background-color: #c4103f;
+    border-color: #c4103f;
+}
+
+.btn-dark:hover, .btn-dark:focus, .btn-dark:not(:disabled):not(.disabled):active {
+    background-color: #980b32;
+    border-color: #980b32;
+}
+
+/* Pages that load Bootstrap 5 read their blue from these variables */
+html:root {
+    --bs-primary: #c4103f;
+    --bs-primary-rgb: 196, 16, 63;
+    --bs-link-color: #c4103f;
+    --bs-link-color-rgb: 196, 16, 63;
+    --bs-link-hover-color: #980b32;
+    --bs-link-hover-color-rgb: 152, 11, 50;
+}
+
+.btn.btn-primary {
+    --bs-btn-bg: #c4103f;
+    --bs-btn-border-color: #c4103f;
+    --bs-btn-hover-bg: #980b32;
+    --bs-btn-hover-border-color: #980b32;
+    --bs-btn-active-bg: #980b32;
+    --bs-btn-active-border-color: #980b32;
+    --bs-btn-disabled-bg: #c4103f;
+    --bs-btn-disabled-border-color: #c4103f;
+}
+
+.btn.btn-outline-primary {
+    --bs-btn-color: #c4103f;
+    --bs-btn-border-color: #c4103f;
+    --bs-btn-hover-bg: #c4103f;
+    --bs-btn-hover-border-color: #c4103f;
+    --bs-btn-active-bg: #980b32;
+    --bs-btn-active-border-color: #980b32;
+}
+
+/* Sign-in buttons, same as the header popup */
+#sendOtpBtn.btn-chat {
+    background: #c4103f;
+    border-color: #c4103f;
+    color: #fff;
+}
+
+#sendOtpBtn.btn-chat:hover {
+    background: #980b32;
+}
+
+#googleLoginBtn.btn-danger {
+    border: 1.5px solid #c4103f;
+    background: #fff;
+    color: #c4103f;
+}
+
+#googleLoginBtn.btn-danger:hover {
+    background: #fdebf0;
 }

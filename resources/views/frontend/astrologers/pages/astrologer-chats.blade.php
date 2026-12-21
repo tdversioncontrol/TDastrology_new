@@ -8,8 +8,8 @@
 
     /* Add selected state styling */
 .loadGiftItems a.selected {
-    box-shadow: 0px 3px 6px #EE4E5E33 !important;
-    background: #FFF5F6 !important;
+    box-shadow: 0px 3px 6px #c4103f33 !important;
+    background: #fff5e8 !important;
 }
 </style>
 @section('content')

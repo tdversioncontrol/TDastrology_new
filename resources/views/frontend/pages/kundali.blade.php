@@ -52,13 +52,13 @@
                                     <g data-name="Group 19594" transform="translate(.28 .063)">
                                         <path data-name="Path 25893"
                                             d="M36.819 74.135a37.1 37.1 0 1 1 37.1-37.1 37.142 37.142 0 0 1-37.1 37.1Zm0-70.671a33.572 33.572 0 1 0 33.572 33.572A33.609 33.609 0 0 0 36.819 3.464Z"
-                                            fill="#ee4e5e"></path>
+                                            fill="#c4103f"></path>
                                         <path data-name="Path 25894"
                                             d="M6.884 54.761a1.763 1.763 0 0 1-1.509-2.674L35.691 1.866a1.764 1.764 0 0 1 3.029.015l29.553 50.224a1.763 1.763 0 0 1-1.52 2.658Zm56.786-3.526L37.181 6.22 10.006 51.236Z"
-                                            fill="#ee4e5e"></path>
+                                            fill="#c4103f"></path>
                                         <path data-name="Path 25895"
                                             d="M36.43 73.059a1.771 1.771 0 0 1-1.513-.869L5.364 21.967a1.764 1.764 0 0 1 1.52-2.658h59.869a1.763 1.763 0 0 1 1.509 2.675L37.945 72.208a1.772 1.772 0 0 1-1.508.851Zm.026-5.206L63.63 22.835H9.967Z"
-                                            fill="#ee4e5e"></path>
+                                            fill="#c4103f"></path>
                                         <circle data-name="Ellipse 2023" cx="7.254" cy="7.254" r="7.254"
                                             transform="translate(29.565 29.782)"></circle>
                                     </g>
@@ -284,13 +284,13 @@
                                         <g data-name="Group 19594" transform="translate(.28 .063)">
                                             <path data-name="Path 25893"
                                                 d="M36.819 74.135a37.1 37.1 0 1 1 37.1-37.1 37.142 37.142 0 0 1-37.1 37.1Zm0-70.671a33.572 33.572 0 1 0 33.572 33.572A33.609 33.609 0 0 0 36.819 3.464Z"
-                                                fill="#ee4e5e"></path>
+                                                fill="#c4103f"></path>
                                             <path data-name="Path 25894"
                                                 d="M6.884 54.761a1.763 1.763 0 0 1-1.509-2.674L35.691 1.866a1.764 1.764 0 0 1 3.029.015l29.553 50.224a1.763 1.763 0 0 1-1.52 2.658Zm56.786-3.526L37.181 6.22 10.006 51.236Z"
-                                                fill="#ee4e5e"></path>
+                                                fill="#c4103f"></path>
                                             <path data-name="Path 25895"
                                                 d="M36.43 73.059a1.771 1.771 0 0 1-1.513-.869L5.364 21.967a1.764 1.764 0 0 1 1.52-2.658h59.869a1.763 1.763 0 0 1 1.509 2.675L37.945 72.208a1.772 1.772 0 0 1-1.508.851Zm.026-5.206L63.63 22.835H9.967Z"
-                                                fill="#ee4e5e"></path>
+                                                fill="#c4103f"></path>
                                             <circle data-name="Ellipse 2023" cx="7.254" cy="7.254" r="7.254"
                                                 transform="translate(29.565 29.782)"></circle>
                                         </g>
@@ -737,8 +737,8 @@ $apikey = $getsystemflag->where('name', 'googleMapApiKey')->first();
                     title: 'Are you sure you want to delete ',
                     icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
+                    confirmButtonColor: '#c4103f',
+                    cancelButtonColor: '#6c757d',
                     confirmButtonText: 'Yes, delete it!'
                 }).then((result) => {
                     if (result.isConfirmed) {

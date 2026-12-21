@@ -23,7 +23,7 @@ $twitter = $systemFlags->get('Twitter');
 $playstore = $systemFlags->get('PartnerPlayStore');
 $appstore = $systemFlags->get('PartnerAppStore');
 @endphp
-<div id="footer" style="background: linear-gradient(180deg, #3b3b3b 0%, #202020 100%); color: #cfcfcf;">
+<div id="footer" style="background: linear-gradient(180deg, #2a2438 0%, #1f1d2e 100%); color: #cfcfcf;">
     <section class="pt-5 pb-4">
         <div class="container">
             <div class="row text-center text-md-start gy-4">

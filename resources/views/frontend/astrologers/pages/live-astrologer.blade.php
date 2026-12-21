@@ -793,8 +793,8 @@
             Swal.fire({
                 title: 'Are you sure you want to end the live stream?',
                 showCancelButton: true,
-                confirmButtonColor: '#3085D6',
-                cancelButtonColor: '#d33',
+                confirmButtonColor: '#c4103f',
+                cancelButtonColor: '#6c757d',
                 confirmButtonText: 'Yes'
             }).then((result) => {
                 if (result.isConfirmed) {

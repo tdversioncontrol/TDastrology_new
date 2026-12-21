@@ -69,7 +69,7 @@ $token = $session->get('token');
         padding: 10px 15px;
         border: none;
         border-radius: 5px;
-        background: #007bff;
+        background: #c4103f;
         color: white;
         cursor: pointer;
     }
@@ -130,7 +130,7 @@ $token = $session->get('token');
 
     .spinner {
         border: 4px solid #f3f3f3;
-        border-top: 4px solid #3498db;
+        border-top: 4px solid #c4103f;
         border-radius: 50%;
         width: 50px;
         height: 50px;
@@ -156,7 +156,7 @@ $token = $session->get('token');
         width: 100px;
         height: 100px;
         border-radius: 50%;
-        background: linear-gradient(45deg, #667eea, #764ba2);
+        background: linear-gradient(45deg, #c4103f, #e86000);
         display: flex;
         align-items: center;
         justify-content: center;

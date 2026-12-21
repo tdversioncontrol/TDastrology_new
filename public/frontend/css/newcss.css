@@ -10,7 +10,7 @@
 }
 
 .navbar-brand span {
-    color: #00bfff; /* Light blue for the "rishi" part */
+    color: #c4103f; /* Light blue for the "rishi" part */
 }
 
 .navbar-nav .nav-link {
@@ -20,7 +20,7 @@
 }
 
 .nav-link:hover {
-    color: #007bff; /* Hover effect */
+    color: #c4103f; /* Hover effect */
 }
 
 .navbar-toggler {
@@ -221,7 +221,7 @@
   .video-card .video-title {
     padding: 10px;
     font-weight: bold;
-    color: #0033cc;
+    color: #1f1d2e;
     background-color: #f1f1f1;
     border-radius: 0 0 8px 8px;
   }
@@ -247,7 +247,7 @@
 }
 .btn-buy {
     margin-top: auto;
-    background-color: #007bff;
+    background-color: #c4103f;
     color: white;
 }
 
@@ -269,9 +269,9 @@
 .button-blog {
     padding: 8px 25px;
     font-size: 14px;
-    color: #1a73e8;
+    color: #c4103f;
     background-color: transparent;
-    border: 1px solid #1a73e8;
+    border: 1px solid #c4103f;
     border-radius: 4px;
     cursor: pointer;
     text-transform: uppercase;
@@ -280,7 +280,7 @@
 }
 
 .button-blog:hover {
-    background-color: #1a73e8;
+    background-color: #c4103f;
     color: white;
 }
 
@@ -405,7 +405,7 @@
   }
 
   .panchang-card {
-    background-color: #c2185b;
+    background-color: #c4103f;
     border-radius: 12px;
     color: white;
     padding: 20px;
@@ -428,7 +428,7 @@
   .detailed-link {
     text-align: center;
     display: block;
-    background-color: #880e4f;
+    background-color: #980b32;
     color: white;
     padding: 10px;
     border-radius: 8px;
@@ -462,7 +462,7 @@
     background-color: #ECFBCB;
   }
   .bg-rose{
-    background-color: #FFF1F2;
+    background-color: #fff3e2;
   }
   .bg-rose:hover{
     background-color: #FFE4E6;
@@ -502,7 +502,7 @@
 }
 
 .bg-astrologer-pink-light {
-    background: linear-gradient(90deg, #fff1f2 0%, #dcfce7 100%);
+    background: linear-gradient(90deg, #fff3e2 0%, #fde8ed 100%);
 }
 
 .astroway-astrologers .item{
@@ -513,7 +513,7 @@
 }
 .btn-chat-astro {
     background: #ffffff !important;
-    /* box-shadow: 0 2px 3px #ffd70080; */
+    /* box-shadow: 0 2px 3px #ffb43180; */
     font-size: 15px !important;
     font-weight: 600 !important;
     border-radius: 10px !important;
@@ -524,7 +524,7 @@
 
 .btn-chat-astro:hover {
     background: #fff;
-    border: 2px solid gold;
+    border: 2px solid #ffb431;
 }
 
 .btn-load-more {
@@ -532,7 +532,7 @@
   width: fit-content;
   margin: 20px auto;
   padding: 7px 15px;
-  background-color: #495057;
+  background-color: #c4103f;
   color: #fff;
   font-size: 16px;
   font-weight: bold;
@@ -544,7 +544,7 @@
 }
 
 .btn-load-more:hover:not(:disabled) {
-  background-color: #495057;
+  background-color: #980b32;
   transform: translateY(-2px);
 }
 
