@@ -1,15 +1,9 @@
 name: Deploy to live site
 
-# Run by hand from the Actions tab. Leave "preview" ticked to list the files
-# that would change without touching the live site.
-# Deploys from main only. It does not back up the live site.
+# Run by hand from the Actions tab. Running it updates the live site straight
+# away. Deploys from main only. It does not back up the live site.
 on:
   workflow_dispatch:
-    inputs:
-      preview:
-        description: Preview only (do not change the live site)
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -84,16 +78,10 @@ jobs:
 
       # Never deletes live files.
       - name: Copy the code
-        env:
-          PREVIEW: ${{ inputs.preview }}
         run: |
           args=(-rlz --checksum --itemize-changes
             --exclude=/.git --exclude=/.github --exclude=/.gitignore --exclude=/.cpanel.yml
             --exclude='/*.md' --exclude=/tests
             --exclude=/.env --exclude=/.htaccess --exclude=/storage --exclude=/public/storage)
-          if [ "$PREVIEW" != "false" ]; then
-            echo "PREVIEW ONLY: nothing on the live site will change."
-            args+=(--dry-run)
-          fi
           rsync "${args[@]}" ./ "live:$LIVE_PATH/" | tee /tmp/changes.txt
-          echo "::notice title=Files::$(grep -c '^<f' /tmp/changes.txt || true) files differ from GitHub (preview: $PREVIEW)"
+          echo "::notice title=Files::$(grep -c '^<f' /tmp/changes.txt || true) files updated on the live site."
