@@ -1,0 +1,109 @@
+name: Deploy to live site
+
+# Run by hand from the Actions tab. Leave "preview" ticked to list the files
+# that would change without touching the live site. A real deploy backs up first.
+# Pushing a change to these files on Sahil only backs up and previews.
+on:
+  push:
+    branches: [Sahil]
+    paths: [".github/**"]
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Preview only (do not change the live site)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live
+
+jobs:
+  deploy:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash # stops on failures inside pipes too
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      LIVE_PATH: public_html/astrology
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}
+        run: |
+          for name in SSH_HOST SSH_PORT SSH_USER SSH_PRIVATE_KEY SSH_HOST_KEY; do
+            [ -n "${!name}" ] || { echo "::error::Missing repository secret: $name"; exit 1; }
+          done
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Only connect if the server proves it is yours.
+          printf 'live-site %s\n' "$SSH_HOST_KEY" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<CONFIG
+          Host live
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            ConnectTimeout 20
+            HostKeyAlias live-site
+            HostKeyAlgorithms ssh-ed25519
+            StrictHostKeyChecking yes
+          CONFIG
+
+      - name: Check the live site is there
+        run: |
+          stop() { echo "::error title=Connection::$1"; exit 1; }
+          if ! ssh live true 2> /tmp/ssh.txt; then
+            case "$(cat /tmp/ssh.txt)" in
+              *"Host key verification failed"*|*"no matching host key"*) stop "The server's identity does not match SSH_HOST_KEY." ;;
+              *"error in libcrypto"*|*"invalid format"*) stop "SSH_PRIVATE_KEY is not a complete private key." ;;
+              *"Permission denied"*) stop "The server refused the key or username." ;;
+              *"timed out"*|*"refused"*|*"No route"*|*"unreachable"*) stop "The server did not answer: wrong SSH_HOST or SSH_PORT, or outside SSH is blocked." ;;
+              *"Could not resolve"*) stop "SSH_HOST is not a valid server address." ;;
+              *) stop "Could not log in over SSH." ;;
+            esac
+          fi
+          ssh live "test -f '$LIVE_PATH/.env'" || stop "Connected, but found no .env in $LIVE_PATH."
+          ssh live "test -f '$LIVE_PATH/vendor/autoload.php'" || stop "Connected, but found no vendor folder in $LIVE_PATH."
+          ssh live "command -v rsync > /dev/null" || stop "Connected, but the server has no rsync."
+          echo "::notice title=Connection::Connected and found the live site."
+
+      - name: Back up the live site and database
+        if: github.event_name == 'push' || !inputs.preview
+        run: |
+          if result=$(ssh live "bash -s -- '$LIVE_PATH'" < .github/scripts/backup.sh); then
+            echo "::notice title=Backup::$result"
+          else
+            echo "::error title=Backup::${result:-BACKUP FAILED}"; exit 1
+          fi
+
+      # Never deletes live files.
+      - name: Copy the code
+        env:
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          args=(-rlz --checksum --itemize-changes
+            --exclude=/.git --exclude=/.github --exclude=/.gitignore --exclude=/.cpanel.yml
+            --exclude='/*.md' --exclude=/tests
+            --exclude=/.env --exclude=/.htaccess --exclude=/storage --exclude=/public/storage)
+          if [ "$PREVIEW" != "false" ]; then
+            echo "PREVIEW ONLY: nothing on the live site will change."
+            args+=(--dry-run)
+          fi
+          rsync "${args[@]}" ./ "live:$LIVE_PATH/" | tee /tmp/changes.txt
+          echo "::notice title=Files::$(grep -c '^<f' /tmp/changes.txt || true) files differ from GitHub (preview: $PREVIEW)"
