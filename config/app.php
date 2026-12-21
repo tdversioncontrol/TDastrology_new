@@ -15,6 +15,9 @@ return [
      */
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Enable only on an isolated demo installation.
+    'demo_mode' => (bool) env('DEMO_MODE', false),
+
     /*
      * |--------------------------------------------------------------------------
      * | Application Environment
