@@ -56,7 +56,7 @@
                 
                                     {{-- Footer --}}
                                     <div style="background:#f9f9f9; padding:15px; text-align:center; font-size:12px; color:#777;">
-                                        © 2025 Astrowaypro. All rights reserved.
+                                        © 2025 TD Astrology. All rights reserved.
                                     </div>
                                 </div>
                             </td>

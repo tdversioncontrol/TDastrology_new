@@ -77,7 +77,7 @@
                         <div class="col-12 mb-5">
                             <h2 class="cat-heading font-24 font-weight-bold">Get Future Predictions With Free <span
                                     class="color-red">Online Janam Kundali</span></h2>
-                            <p class="pt-3 text-center  ">The online Janam Kundali at Astroway is prepared after
+                            <p class="pt-3 text-center  ">The online Janam Kundali at TD Astrology is prepared after
                                 consulting with experienced {{ucfirst($professionTitle)}}s and is absolutely accurate &amp; authentic. Having
                                 doubts in life? Confused about your future? Simply fill in your details and get the online
                                 Kundali that will tell you everything about your personality, future &amp; all the

@@ -40,7 +40,7 @@
 
 
                         <p>
-                            View and update your profile, change password in your Astroway account.
+                            View and update your profile, change password in your TD Astrology account.
                         </p>
                     </div>
 

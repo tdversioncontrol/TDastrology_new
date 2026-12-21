@@ -849,9 +849,9 @@ if (!function_exists('getAppName')) {
                     ->where('name', 'AppName')
                     ->select('value')
                     ->first();
-                return $result ? $result->value : 'Astroway';
+                return $result ? $result->value : 'TD Astrology';
             }
-            return 'Astroway';
+            return 'TD Astrology';
         });
     }
 }
