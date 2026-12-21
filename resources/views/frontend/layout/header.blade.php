@@ -217,9 +217,8 @@
                             height="50">
 
                         <div class="astroway-logo-ntext ml-2">
-                            <span class="astroway-logo-text notranslate">{{ $appName->value }}</span>
-                           <span class="astroway-logo-subtext notranslate">Consult Online {{ $professionTitle }}s
-                                Anytime</span>
+                            <span class="astroway-logo-text notranslate text-nowrap">{{ $appName->value }}</span>
+                           <span class="astroway-logo-subtext notranslate">Consult Online {{ $professionTitle }}s</span>
                         </div>
 
                     </div>
