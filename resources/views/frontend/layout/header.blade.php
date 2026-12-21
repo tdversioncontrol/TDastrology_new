@@ -8,6 +8,7 @@
     $chatrequest = $chatRequests;
 
     $logo = $systemFlags->get('AdminLogo');
+    $headerLogo = $systemFlags->get('HeaderLogo');
     $appName = $systemFlags->get('AppName');
     $OneSignalAppId = $systemFlags->get('OneSignalAppId');
     $currency = $systemFlags->get('currencySymbol');
@@ -68,7 +69,7 @@
 
     .btn-chat-astro {
         background: #ffffff;
-        /* box-shadow: 0 2px 3px #ffd70080; */
+        /* box-shadow: 0 2px 3px #ffb43180; */
         font-size: 15px;
         font-weight: 600;
         border-radius: 10px;
@@ -79,7 +80,7 @@
 
     .btn-chat-astro:hover {
         background: #fff;
-        border: 2px solid gold;
+        border: 2px solid #ffb431;
     }
 
 
@@ -114,9 +115,9 @@
 
     .btn-chatreject {
         border-radius: 30px;
-        border: 1px solid #ee4e5e;
+        border: 1px solid #c4103f;
         background-color: #ffffff !important;
-        color: #ee4e5e !important;
+        color: #c4103f !important;
     }
 
     .btn.clear-notification {
@@ -128,7 +129,7 @@
     .btn.clear-notification:focus,
     .btn.clear-notification:active {
         color: #fff !important;
-        background: #ee4e5e !important;
+        background: #c4103f !important;
     }
 
     @media screen and (max-width: 520px) {
@@ -200,6 +201,246 @@
 
 
 
+<style>
+    /* Site colours, taken from the logo */
+    :root {
+        --td-crimson: #c4103f;
+        --td-crimson-dark: #980b32;
+        --td-orange: #e86000;
+        --td-amber: #f59a00;
+        --td-ink: #1f1d2e;
+        --td-cream: #fff5e8;
+    }
+
+    .header nav.navbar.navbar-light.top-navbar {
+        background: #fff8ef;
+        border-bottom: 1px solid #fbe2c6;
+    }
+
+    .header .navbar .nav-link-mobile {
+        color: var(--td-ink) !important;
+    }
+
+    .header .navbar .nav-link-mobile:hover,
+    .header .navbar .show > .nav-link-mobile {
+        color: var(--td-crimson) !important;
+    }
+
+    .header a#callPg,
+    .header a#chatPg {
+        border: 1.5px solid var(--td-crimson) !important;
+        background: #fff !important;
+        color: var(--td-crimson) !important;
+    }
+
+    .header a#callPg:hover {
+        background: #fdebf0 !important;
+    }
+
+    .header a#chatPg {
+        background: var(--td-crimson) !important;
+        color: #fff !important;
+    }
+
+    .header a#chatPg:hover {
+        background: var(--td-crimson-dark) !important;
+    }
+
+    .header a#chatPg img {
+        filter: brightness(0) invert(1);
+    }
+
+    /* Language selector and Sign In: matching pills */
+    #google_translate_button {
+        width: 136px;
+        height: 42px;
+        margin-right: 12px;
+    }
+
+    #google_translate_button .goog-te-gadget {
+        height: 42px;
+        overflow: hidden;
+        font-family: inherit !important;
+        font-size: 0 !important;
+    }
+
+    #google_translate_button .goog-te-combo {
+        width: 100%;
+        height: 42px;
+        margin: 0 !important;
+        padding: 0 32px 0 40px;
+        border: 1.5px solid #f3c79a;
+        border-radius: 50px;
+        background-color: #fff;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4103f' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c3 3 4 6 4 9.5s-1 6.5-4 9.5c-3-3-4-6-4-9.5s1-6.5 4-9.5z'/%3E%3C/svg%3E"),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231f1d2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5'/%3E%3C/svg%3E");
+        background-position: left 13px center, right 14px center;
+        background-repeat: no-repeat;
+        background-size: 19px 19px, 11px 8px;
+        color: var(--td-ink);
+        font-family: inherit !important;
+        font-size: 15px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .header .td-signin {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        height: 42px;
+        padding: 0 18px 0 6px !important;
+        border: 1.5px solid #f3c79a;
+        border-radius: 50px;
+        background: #fff;
+        color: var(--td-ink);
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .header .td-signin svg {
+        width: 30px;
+        height: 30px;
+        flex: none;
+        fill: var(--td-crimson);
+    }
+
+    /* Makes the whole pill open the Sign In popup, not only its text */
+    .header .td-signin .loginSignUp::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: inherit;
+    }
+
+    #google_translate_button .goog-te-combo:hover,
+    #google_translate_button .goog-te-combo:focus,
+    .header .td-signin:hover {
+        border-color: var(--td-crimson);
+        box-shadow: 0 3px 10px rgba(196, 16, 63, .14);
+        outline: none;
+    }
+
+    .header .td-signin:hover {
+        color: var(--td-crimson);
+    }
+
+    @media (min-width: 992px) and (max-width: 1199px) {
+        #google_translate_button {
+            width: 122px;
+            margin-right: 8px;
+        }
+
+        #google_translate_button .goog-te-combo {
+            padding: 0 26px 0 36px;
+            background-position: left 11px center, right 11px center;
+            font-size: 14px;
+        }
+
+        .header .td-signin {
+            gap: 6px;
+            padding-right: 12px !important;
+            font-size: 14px;
+        }
+
+        .header .td-header-logo {
+            height: 50px;
+        }
+
+        .header .btn-chat-astro {
+            padding-right: 10px;
+            padding-left: 10px;
+            font-size: 14px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .header .td-signin {
+            gap: 6px;
+            height: 38px;
+            margin-right: 10px;
+            padding: 0 12px 0 5px !important;
+            font-size: 14px;
+        }
+
+        .header .td-signin svg {
+            width: 26px;
+            height: 26px;
+        }
+    }
+
+    #loginSignUp .login-offer-bg {
+        background: linear-gradient(120deg, var(--td-crimson) 0%, var(--td-crimson-dark) 100%);
+    }
+
+    #loginSignUp .offertxt2 {
+        color: #ffc861;
+    }
+
+    #loginSignUp .btn-chat {
+        background: var(--td-crimson) !important;
+        border-color: var(--td-crimson) !important;
+        color: #fff !important;
+    }
+
+    #loginSignUp .btn-chat:hover {
+        background: var(--td-crimson-dark) !important;
+    }
+
+    #loginSignUp #googleLoginBtn {
+        border: 1.5px solid var(--td-crimson);
+        background: #fff;
+        color: var(--td-crimson);
+    }
+
+    #loginSignUp #googleLoginBtn:hover {
+        background: #fdebf0;
+    }
+
+    #loginSignUp a.text-dark {
+        color: var(--td-crimson) !important;
+    }
+
+    #footer {
+        border-top: 4px solid var(--td-orange);
+        background: linear-gradient(180deg, #2a2438 0%, var(--td-ink) 100%) !important;
+    }
+
+    #footer > .text-center.py-3 {
+        background-color: #17151f !important;
+    }
+
+    #footer .footer-link:hover {
+        color: #ffb431 !important;
+    }
+
+    #footer .footer-item span {
+        color: #8d879c;
+    }
+
+    .td-header-logo {
+        display: block;
+        width: auto;
+        height: 60px;
+    }
+
+    @media (max-width: 575px) {
+        .td-header-logo {
+            height: 46px;
+        }
+    }
+</style>
 <div class="header">
     <nav class="navbar navbar-expand-lg navbar-light top-navbar">
         <div class="container d-flex justify-content-between align-items-center">
@@ -213,13 +454,18 @@
                 <a class="text-decoration-none" href="{{ route('front.home') }}">
                     <div class="d-flex align-items-center ml-2">
 
-                        <img src="{{ asset($logo->value) }}" alt="{{ $appName->value }}" class="img-fluid" width="50"
-                            height="50">
+                        {{-- "Header Logo" from admin already includes the name and tagline; without it, the square logo and text show --}}
+                        @if (optional($headerLogo)->value)
+                            <img src="{{ asset($headerLogo->value) }}" alt="{{ $appName->value }}" class="td-header-logo">
+                        @else
+                            <img src="{{ asset($logo->value) }}" alt="{{ $appName->value }}" class="img-fluid" width="50"
+                                height="50">
 
-                        <div class="astroway-logo-ntext ml-2">
-                            <span class="astroway-logo-text notranslate text-nowrap">{{ $appName->value }}</span>
-                           <span class="astroway-logo-subtext notranslate">Consult Online {{ $professionTitle }}s</span>
-                        </div>
+                            <div class="astroway-logo-ntext ml-2">
+                                <span class="astroway-logo-text notranslate text-nowrap">{{ $appName->value }}</span>
+                                <span class="astroway-logo-subtext notranslate">Consult Online {{ $professionTitle }}s</span>
+                            </div>
+                        @endif
 
                     </div>
                 </a>
@@ -236,7 +482,7 @@
 
             <div class="d-flex align-items-center">
 
-                <div id="google_translate_button" class="d-none d-md-block" style="height:38px;width:82px"></div>
+                <div id="google_translate_button" class="d-none d-md-block"></div>
 
 
                 @if (authcheck())
@@ -476,7 +722,7 @@
 
                     {{-- End --}}
                 @else
-                    <a class="btn p-0">
+                    <a class="btn p-0 td-signin">
                         <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31.001"
                             viewBox="0 0 31 31.001">
                             <path id="Path_22197" data-name="Path 22197"
@@ -728,7 +974,7 @@
                                     <div class="form-group">
                                         <div class="col-md-11 list-inline-item ml-md-3 ml-sm-0">
                                             <p class="text-dark font-13 text-center pb-md-0 pb-2 mb-0">
-                                                By signing in, you agree to our&nbsp;<a class="text-dark font-13" style="color:#EE4E5E !important" href="{{route('front.termscondition')}}" target="_blank">Terms Of Use</a>&nbsp;and&nbsp;<a class="text-dark font-13" style="color:#EE4E5E !important" href="{{route('front.privacyPolicy')}}" target="_blank">Privacy Policy</a>
+                                                By signing in, you agree to our&nbsp;<a class="text-dark font-13" style="color:#c4103f !important" href="{{route('front.termscondition')}}" target="_blank">Terms Of Use</a>&nbsp;and&nbsp;<a class="text-dark font-13" style="color:#c4103f !important" href="{{route('front.privacyPolicy')}}" target="_blank">Privacy Policy</a>
                                             </p>
                                         </div>
                                     </div>

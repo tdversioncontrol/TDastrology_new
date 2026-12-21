@@ -61,7 +61,7 @@
         padding: 10px 15px;
         border: none;
         border-radius: 5px;
-        background: #007bff;
+        background: #c4103f;
         color: white;
         cursor: pointer;
     }
@@ -120,7 +120,7 @@
 
     .spinner {
         border: 4px solid #f3f3f3;
-        border-top: 4px solid #3498db;
+        border-top: 4px solid #c4103f;
         border-radius: 50%;
         width: 50px;
         height: 50px;
@@ -141,7 +141,7 @@
         width: 100px;
         height: 100px;
         border-radius: 50%;
-        background: linear-gradient(45deg, #667eea, #764ba2);
+        background: linear-gradient(45deg, #c4103f, #e86000);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -151,7 +151,7 @@
     }
 
     .btn-kundali {
-        background: linear-gradient(45deg, #FFD700, #FFA500);
+        background: linear-gradient(45deg, #ffb431, #FFA500);
         color: #000;
         border: none;
         font-weight: bold;
@@ -167,7 +167,7 @@
         /* Prevent wrapping of tabs */
         -webkit-overflow-scrolling: touch;
         /* Smooth scrolling on touch devices */
-        border-bottom: 1px solid #c2185b !important;
+        border-bottom: 1px solid #c4103f !important;
         /* Add border to the container */
     }
 
@@ -197,7 +197,7 @@
     }
 
     #kundaliTab li a.active {
-        border-color: #c2185b #c2185b #FFFFFF !important;
+        border-color: #c4103f #c4103f #FFFFFF !important;
         /* Active tab border color */
         color: #5E5E5E;
         /* Active tab text color */
@@ -233,7 +233,7 @@
     .nav-tabs>li>a {
         background: white !important;
         /* Tab background color */
-        border-bottom: 1px solid #c2185b !important;
+        border-bottom: 1px solid #c4103f !important;
         /* Tab bottom border */
     }
 

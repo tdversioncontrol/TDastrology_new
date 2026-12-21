@@ -47,7 +47,7 @@
             <!-- Right Sidebar (hidden on mobile) -->
             <div class="d-none d-md-flex flex-column py-5 col-md-4 gap-5 px-lg-4 w-100 ">
                 <div class="bg-light shadow-sm rounded p-3">
-                    <h2 class="text-gradient text-left" style="background: linear-gradient(to right, #6a1b9a, #00c853); -webkit-background-clip: text; color: transparent; font-size: 1.75rem;">
+                    <h2 class="text-gradient text-left" style="background: linear-gradient(to right, #c4103f, #e86000); -webkit-background-clip: text; color: transparent; font-size: 1.75rem;">
                         Explore More
                     </h2>
                     @php

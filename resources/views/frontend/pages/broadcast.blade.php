@@ -135,7 +135,7 @@
         {
             /*min-height: 420px;*/
             height: 120px; /* Adjust height as needed */
-            border: 2px solid #ffd700e8;
+            border: 2px solid #ffb431e8;
             border-radius: 8px;
             overflow: hidden;
             max-width: 40%;
@@ -167,7 +167,7 @@
             margin: 10px 0;
         }
         .all-video-view {
-            border: 1px solid #65a9fd;
+            border: 1px solid #f3a45c;
             border-radius: 5px;
         }
         .middle-icons 
@@ -206,7 +206,7 @@
 
     .read {
         border: none;
-        background: #ffd700;
+        background: #ffb431;
         color: #0e0c0c;
         padding: 5px 8px;
         border-radius: 15px;
@@ -235,7 +235,7 @@
     }
 
     .scrollable-container::-webkit-scrollbar-thumb {
-        background-color: #f68d1c;
+        background-color: #e86000;
         border-radius: 10px;
     }
 
@@ -246,7 +246,7 @@
     /* For Firefox */
     .scrollable-container {
         scrollbar-width: thin;
-        scrollbar-color: #f68d1c #f1f1f1;
+        scrollbar-color: #e86000 #f1f1f1;
     }
     .card {
     margin: 10px !important;
@@ -255,7 +255,7 @@
 }
 
 .astro-large-img .large-img {
-    border: 2px solid #ffd700e8 !important;
+    border: 2px solid #ffb431e8 !important;
 } 
 .carousel-inner img {
     height: 455px !important;
@@ -441,7 +441,7 @@
                         remoteContainer.html(`
                             <div class="side-content" data-uid="${user.uid}">
                                 <div class="stream"></div>
-                                <div class="blank-screen d-none" style="height:420px; border: 2px solid #ffd700e8; border-radius: 8px; overflow: hidden;"></div>
+                                <div class="blank-screen d-none" style="height:420px; border: 2px solid #ffb431e8; border-radius: 8px; overflow: hidden;"></div>
                             </div>`);
                     }
                     else
@@ -683,8 +683,8 @@
                     text: "You are about to end the Puja broadcast.",
                     icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
+                    confirmButtonColor: '#c4103f',
+                    cancelButtonColor: '#6c757d',
                     confirmButtonText: 'Yes, end it!'
                 }).then((result) => {
                     if (result.isConfirmed) {

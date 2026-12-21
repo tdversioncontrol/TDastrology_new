@@ -4,12 +4,12 @@
 <style>
     .container.mt-5.mb-5.pujalist-show { display: flex; flex-wrap: wrap; gap: 10px; }
     .dark { background: #FFF5E0 !important; }
-    .darkS { background: #8DECB4 !important; }
+    .darkS { background: #ffd9b0 !important; }
     .scard { width: 350px; height: 550px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #d0d0d0; border-radius: 10px; padding: 15px; margin: 10px; }
     .imgb { width: 100%; height: 190px; object-fit: cover; background-position: bottom; background-size: cover; border-radius: 10px; }
     .descrb { height: 100%; }
     .puja-footer { display: flex; justify-content: center; align-items: center; }
-    .read { border: none; background: #ffd700; color: #0e0c0c; padding: 5px 8px; border-radius: 15px; }
+    .read { border: none; background: #ffb431; color: #0e0c0c; padding: 5px 8px; border-radius: 15px; }
     @media (min-width: 1199px) { .container { max-width: 1200px !important; } }
 </style>
 

@@ -82,7 +82,7 @@
                                 </h2>
                                 <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
                                     <div class="mb-3 mb-md-0 mr-md-4">
-                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['todayHoroscope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #6b1a4f; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
+                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['todayHoroscope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #980b32; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
                                     </div>
                                     <div class="media-body w-100 text-center text-md-left">
                                         <div class="dailyhoroscope-content mt-1">
@@ -118,7 +118,7 @@
                                                                         fill="#130708"></path>
                                                                     <path data-name="Path 55422"
                                                                         d="M38.198 37.534a2.43 2.43 0 0 1-2-1.363.656.656 0 0 0-.685-.393q-5.521.014-11.043 0a.666.666 0 0 0-.679.4 2.607 2.607 0 0 1-3.223 1.206 2.662 2.662 0 0 1-1.689-2.852 2.617 2.617 0 0 1 2.658-2.259.694.694 0 0 0 .717-.431q2.73-4.759 5.491-9.5a.7.7 0 0 0-.02-.834 2.634 2.634 0 1 1 4.536.008.7.7 0 0 0-.009.834q2.763 4.74 5.49 9.5a.7.7 0 0 0 .722.422 2.643 2.643 0 0 1 2.682 2.679 2.708 2.708 0 0 1-2.953 2.582m-8.258-3.514h5.581a.814.814 0 0 0 .716-1.266q-2.742-4.753-5.487-9.5a.828.828 0 0 0-1.5 0l-5.487 9.5a.817.817 0 0 0 .768 1.269h5.4m-8.439 1.755a.854.854 0 0 0 .866-.841.88.88 0 0 0-.871-.907.916.916 0 0 0-.878.855.88.88 0 0 0 .884.893m8.511-14.712a.877.877 0 1 0-.876-.836.874.874 0 0 0 .876.836m9.371 13.872a.91.91 0 0 0-.883-.908.881.881 0 0 0-.866.854.855.855 0 0 0 .813.892.88.88 0 0 0 .936-.839"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                 </g>
                                                             </svg></div>
                                                         <p>{{ $horoscope['vedicList']['todayHoroscope'][0]['zodiac'] }}
@@ -149,13 +149,13 @@
                                                                     </path>
                                                                     <path data-name="Path 55448"
                                                                         d="M13.17 49.69c1.539-.253 2.9-.478 4.257-.7.735-.119 1.057.035 1.21.567a.824.824 0 0 1-.678 1.132c-1.765.3-3.531.584-5.3.847-.815.121-1-.109-1.223-.856a4 4 0 0 1 1.253-4.225 38.657 38.657 0 0 0 2.128-2.325 2.079 2.079 0 0 0 .561-1.991 1.5 1.5 0 0 0-1.739-1.117 1.359 1.359 0 0 0-1.32 1.537.981.981 0 0 1-.966 1.081c-.534.061-.859-.272-.955-.943a3.132 3.132 0 0 1 2.9-3.44 3.343 3.343 0 0 1 3.528 1.408 3.222 3.222 0 0 1-.046 3.788 29.812 29.812 0 0 1-2.192 2.565 10.578 10.578 0 0 0-1.142 1.394 4.341 4.341 0 0 0-.276 1.278"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                     <path data-name="Path 55449"
                                                                         d="M46.893 44.246c2.208 1.066 1.655 5.1-.148 5.962a5.065 5.065 0 0 1-4.823-.346 2.707 2.707 0 0 1-1.051-2c-.044-.6.159-.869.693-.952q1.015-.157 1.2.687a1.6 1.6 0 0 0 1.911 1.349 1.519 1.519 0 0 0 1.691-1.48c.014-.1.022-.194.028-.291.083-1.372-.338-1.881-1.7-2.051-.665-.083-1.016-.555-.741-1.121a1.113 1.113 0 0 1 .744-.5c.552-.085 1.06-.184 1.25-.776a2.074 2.074 0 0 0-.159-1.96c-.465-.613-1.182-.507-1.837-.39a1.111 1.111 0 0 0-.917 1.068c-.1.7-.437.933-1.176.852-.582-.064-.77-.312-.725-1.027a2.575 2.575 0 0 1 1.71-2.368 4.694 4.694 0 0 1 3.587-.008 2.265 2.265 0 0 1 1.4 1.607 3.8 3.8 0 0 1-.944 3.746"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                     <path data-name="Path 55450"
                                                                         d="M28.18 12.208c-.51.3-.914.582-1.276.046-.284-.42-.1-.947.452-1.261a17.841 17.841 0 0 1 2.021-1.039 1.331 1.331 0 0 1 .96.094c.359.173.348.548.238.923q-1.426 4.868-2.835 9.741a.853.853 0 0 1-1.241.651c-.608-.187-.808-.563-.619-1.22q1.05-3.641 2.111-7.279c.053-.182.1-.364.189-.655"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                 </g>
                                                             </svg></div>
                                                         <p>{{ $horoscope['vedicList']['todayHoroscope'][0]['zodiac'] }}
@@ -191,7 +191,7 @@
                             </h2>
                                 <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
                                     <div class="mb-3 mb-md-0 mr-md-4">
-                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['weeklyHoroScope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #6b1a4f; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
+                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['weeklyHoroScope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #980b32; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
                                     </div>
                                     <div class="media-body w-100 text-center text-md-left">
                                         <div class="dailyhoroscope-content mt-1">
@@ -229,7 +229,7 @@
                                                                         fill="#130708"></path>
                                                                     <path data-name="Path 55422"
                                                                         d="M38.198 37.534a2.43 2.43 0 0 1-2-1.363.656.656 0 0 0-.685-.393q-5.521.014-11.043 0a.666.666 0 0 0-.679.4 2.607 2.607 0 0 1-3.223 1.206 2.662 2.662 0 0 1-1.689-2.852 2.617 2.617 0 0 1 2.658-2.259.694.694 0 0 0 .717-.431q2.73-4.759 5.491-9.5a.7.7 0 0 0-.02-.834 2.634 2.634 0 1 1 4.536.008.7.7 0 0 0-.009.834q2.763 4.74 5.49 9.5a.7.7 0 0 0 .722.422 2.643 2.643 0 0 1 2.682 2.679 2.708 2.708 0 0 1-2.953 2.582m-8.258-3.514h5.581a.814.814 0 0 0 .716-1.266q-2.742-4.753-5.487-9.5a.828.828 0 0 0-1.5 0l-5.487 9.5a.817.817 0 0 0 .768 1.269h5.4m-8.439 1.755a.854.854 0 0 0 .866-.841.88.88 0 0 0-.871-.907.916.916 0 0 0-.878.855.88.88 0 0 0 .884.893m8.511-14.712a.877.877 0 1 0-.876-.836.874.874 0 0 0 .876.836m9.371 13.872a.91.91 0 0 0-.883-.908.881.881 0 0 0-.866.854.855.855 0 0 0 .813.892.88.88 0 0 0 .936-.839"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                 </g>
                                                             </svg></div>
                                                         <p>{{ $horoscope['vedicList']['weeklyHoroScope'][0]['zodiac'] }}
@@ -260,13 +260,13 @@
                                                                     </path>
                                                                     <path data-name="Path 55448"
                                                                         d="M13.17 49.69c1.539-.253 2.9-.478 4.257-.7.735-.119 1.057.035 1.21.567a.824.824 0 0 1-.678 1.132c-1.765.3-3.531.584-5.3.847-.815.121-1-.109-1.223-.856a4 4 0 0 1 1.253-4.225 38.657 38.657 0 0 0 2.128-2.325 2.079 2.079 0 0 0 .561-1.991 1.5 1.5 0 0 0-1.739-1.117 1.359 1.359 0 0 0-1.32 1.537.981.981 0 0 1-.966 1.081c-.534.061-.859-.272-.955-.943a3.132 3.132 0 0 1 2.9-3.44 3.343 3.343 0 0 1 3.528 1.408 3.222 3.222 0 0 1-.046 3.788 29.812 29.812 0 0 1-2.192 2.565 10.578 10.578 0 0 0-1.142 1.394 4.341 4.341 0 0 0-.276 1.278"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                     <path data-name="Path 55449"
                                                                         d="M46.893 44.246c2.208 1.066 1.655 5.1-.148 5.962a5.065 5.065 0 0 1-4.823-.346 2.707 2.707 0 0 1-1.051-2c-.044-.6.159-.869.693-.952q1.015-.157 1.2.687a1.6 1.6 0 0 0 1.911 1.349 1.519 1.519 0 0 0 1.691-1.48c.014-.1.022-.194.028-.291.083-1.372-.338-1.881-1.7-2.051-.665-.083-1.016-.555-.741-1.121a1.113 1.113 0 0 1 .744-.5c.552-.085 1.06-.184 1.25-.776a2.074 2.074 0 0 0-.159-1.96c-.465-.613-1.182-.507-1.837-.39a1.111 1.111 0 0 0-.917 1.068c-.1.7-.437.933-1.176.852-.582-.064-.77-.312-.725-1.027a2.575 2.575 0 0 1 1.71-2.368 4.694 4.694 0 0 1 3.587-.008 2.265 2.265 0 0 1 1.4 1.607 3.8 3.8 0 0 1-.944 3.746"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                     <path data-name="Path 55450"
                                                                         d="M28.18 12.208c-.51.3-.914.582-1.276.046-.284-.42-.1-.947.452-1.261a17.841 17.841 0 0 1 2.021-1.039 1.331 1.331 0 0 1 .96.094c.359.173.348.548.238.923q-1.426 4.868-2.835 9.741a.853.853 0 0 1-1.241.651c-.608-.187-.808-.563-.619-1.22q1.05-3.641 2.111-7.279c.053-.182.1-.364.189-.655"
-                                                                        fill="#ee4e5e"></path>
+                                                                        fill="#c4103f"></path>
                                                                 </g>
                                                             </svg></div>
                                                         <p>{{ $horoscope['vedicList']['weeklyHoroScope'][0]['zodiac'] }}
@@ -301,7 +301,7 @@
                                 </h2>
                                 <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
                                     <div class="mb-3 mb-md-0 mr-md-4">
-                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['yearlyHoroScope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #6b1a4f; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
+                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['yearlyHoroScope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #980b32; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
                                     </div>
                                     <div class="media-body w-100 text-center text-md-left">
                                         <div class="dailyhoroscope-content mt-1">

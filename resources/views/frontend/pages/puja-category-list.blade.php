@@ -14,7 +14,7 @@
     }
 
     .darkS {
-        background: #8DECB4 !important;
+        background: #ffd9b0 !important;
     }
 
     .scard {
@@ -63,13 +63,13 @@
     }
 
     .amt {
-        color: #65A9FD;
+        color: #f3a45c;
         font-weight: bold;
     }
 
     .read {
         border: none;
-        background: #ffd700;
+        background: #ffb431;
         color: #0e0c0c;
         padding: 5px 8px;
         border-radius: 15px;

@@ -141,7 +141,7 @@ function changeImage(el) {
 
     .product-info .nav-link.active {
       color: #fff;
-      background-color: #ff6600;
+      background-color: #e86000;
       border-radius: 5px;
     }
 
@@ -160,7 +160,7 @@ function changeImage(el) {
     }
 
     h2 {
-      color: #ff6600;
+      color: #e86000;
       font-weight: 700;
       margin-bottom: 15px;
     }

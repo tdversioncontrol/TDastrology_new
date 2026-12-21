@@ -88,8 +88,8 @@ $(document).ready(function() {
             title: 'Are you sure you want to unblock?',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
+            confirmButtonColor: '#c4103f',
+            cancelButtonColor: '#6c757d',
             confirmButtonText: 'Yes, unblock it!'
         }).then((result) => {
             if (result.isConfirmed) {
