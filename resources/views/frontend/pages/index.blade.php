@@ -1107,14 +1107,17 @@ $(document).ready(function() {
 
 
         @if (isset($astrologyVideo) && count($astrologyVideo) > 0)
-        <section class="py-5 bg-white" id="calculator"
-            style="background: url('{{ asset('public/frontend/homeimage/videobackground.jpeg') }}');">
+        @php
+            // Repeat a short list so each half of the loop is wider than the screen (no empty gap)
+            $videoSets = max(1, (int) ceil(8 / count($astrologyVideo)));
+        @endphp
+        <section class="py-5 bg-white" id="calculator">
             <div class="container-fluid">
                 <h2 class="text-center text-black py-3 font-28">Astrology Videos</h2>
 
                 <!-- Marquee Container -->
                 <div class="marquee-wrapper overflow-hidden position-relative">
-                    <div class="marquee d-flex">
+                    <div class="marquee d-flex" style="animation-duration: {{ $videoSets * count($astrologyVideo) * 4 }}s">
                         @foreach ($astrologyVideo as $video)
                             <a href="javascript:;"
                                class="video-link mx-2"
@@ -1127,12 +1130,13 @@ $(document).ready(function() {
 
                                     <img style="cursor: pointer;" class="position-absolute youtube-icon"
                                         src="{{ asset('public/frontend/homeimage/youtube.svg') }}" alt="">
-                                    <div class="video-title text-center mt-2">{{ $video->videoTitle }}</div>
+                                    <div class="video-title text-center mt-2"><span>{{ $video->videoTitle }}</span></div>
                                 </div>
                             </a>
                         @endforeach
 
                         <!-- Duplicate for infinite loop -->
+                        @for ($set = 1; $set < $videoSets * 2; $set++)
                         @foreach ($astrologyVideo as $video)
                             <a href="javascript:;"
                                class="video-link mx-2"
@@ -1145,10 +1149,11 @@ $(document).ready(function() {
 
                                     <img style="cursor: pointer;" class="position-absolute youtube-icon"
                                         src="{{ asset('public/frontend/homeimage/youtube.svg') }}" alt="">
-                                    <div class="video-title text-center mt-2">{{ $video->videoTitle }}</div>
+                                    <div class="video-title text-center mt-2"><span>{{ $video->videoTitle }}</span></div>
                                 </div>
                             </a>
                         @endforeach
+                        @endfor
                     </div>
                 </div>
             </div>
@@ -1714,6 +1719,7 @@ $(document).ready(function() {
 
 .marquee {
     display: flex;
+    width: max-content;
     animation: marquee 10s linear infinite;
 }
 

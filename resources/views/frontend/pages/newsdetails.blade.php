@@ -62,8 +62,7 @@
     </div>
 
 @if (isset($astrologyVideo) && count($astrologyVideo) > 0)
-        <section class="py-5 bg-white" id="calculator"
-            style="background: url('{{ asset('public/frontend/homeimage/videobackground.jpeg') }}');">
+        <section class="py-5 bg-white" id="calculator">
             <div class="container-fluid">
                 <h2 class="text-center text-black py-3 font-28">Astrology Videos</h2>
         
@@ -82,7 +81,7 @@
 
                                     <img style="cursor: pointer;" class="position-absolute youtube-icon"
                                         src="{{ asset('public/frontend/homeimage/youtube.svg') }}" alt="">
-                                    <div class="video-title text-center mt-2">{{ $video->videoTitle }}</div>
+                                    <div class="video-title text-center mt-2"><span>{{ $video->videoTitle }}</span></div>
                                 </div>
                             </a>
                         @endforeach
@@ -100,7 +99,7 @@
 
                                     <img style="cursor: pointer;" class="position-absolute youtube-icon"
                                         src="{{ asset('public/frontend/homeimage/youtube.svg') }}" alt="">
-                                    <div class="video-title text-center mt-2">{{ $video->videoTitle }}</div>
+                                    <div class="video-title text-center mt-2"><span>{{ $video->videoTitle }}</span></div>
                                 </div>
                             </a>
                         @endforeach

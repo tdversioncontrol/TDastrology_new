@@ -226,6 +226,50 @@
         color: var(--td-crimson) !important;
     }
 
+    /* Menu icons: one size and tile, whatever image admin uploads */
+    .header .navbar .nav-link-mobile {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        white-space: nowrap;
+    }
+
+    .header .navbar .nav-link-mobile::after {
+        margin-left: 0;
+    }
+
+    .header .navbar .nav-link-mobile > img {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        padding: 6px;
+        border: 1px solid #fbe0bf;
+        border-radius: 10px;
+        background: #fff5e8;
+        object-fit: contain;
+        transition: background .2s, border-color .2s, transform .2s;
+    }
+
+    .header .navbar .nav-link-mobile:hover > img,
+    .header .navbar .show > .nav-link-mobile > img {
+        border-color: var(--td-orange);
+        background: #ffe6c7;
+        transform: translateY(-2px);
+    }
+
+    @media (min-width: 992px) and (max-width: 1199px) {
+        .header .navbar .nav-link-mobile {
+            gap: 6px;
+        }
+
+        .header .navbar .nav-link-mobile > img {
+            width: 28px;
+            height: 28px;
+            padding: 5px;
+            border-radius: 8px;
+        }
+    }
+
     .header a#callPg,
     .header a#chatPg {
         border: 1.5px solid var(--td-crimson) !important;
@@ -770,7 +814,7 @@
                     <li class="nav-item">
                         <a class="nav-link font-weight-semi-bold nav-link-mobile"
                             href="{{ route('front.reportList') }}"><img
-                                src="{{ asset('public/frontend/homeimage/report.png') }}" alt=""
+                                src="{{ asset('public/frontend/homeimage/menu-icons/reports.png') }}" alt=""
                                 height="20" width="20"> Reports</a>
                     </li>
 
