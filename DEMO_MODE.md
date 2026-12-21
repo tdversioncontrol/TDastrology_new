@@ -1,0 +1,27 @@
+﻿# Demo mode
+
+Demo mode is intended only for a separate installation with a separate database,
+separate demo accounts, and sandbox or disabled payment, notification, SMS,
+streaming, mail, and other external integrations. Do not enable it on the
+production installation or copy real customers, credentials, or personal data
+into the demo database. Stop scheduled tasks and queue workers unless they have
+been separately reviewed for demo use: HTTP middleware does not protect them.
+
+Set `DEMO_MODE=true` in the demo installation's `.env`, then run
+`php artisan config:clear` there. Set `DEMO_MODE=false` and clear the config
+cache to disable it. The default is false. Keep each installation's `.env`
+private and separate.
+
+The guard allows selected read-only website and admin pages, admin sign-in,
+existing user/astrologer sign-in, sign-out, and the homepage intake lookup.
+Other routes return HTTP 403, including payment, notification and editing
+routes. Some pages or widgets may not work because their APIs are not yet on the
+allowlist. Authentication and sign-out can still update session, token, or
+device records; website sign-in may contact its configured authentication
+provider. An unknown customer cannot be registered through the allowed login
+endpoint in demo mode. Do not treat this as data isolation or a substitute for
+network, database, account and integration isolation. Do not expose a demo
+publicly until permissions, test data, integrations and every desired browse flow
+have been reviewed and tested.
+
+Run the focused checks with `php tests/demo_mode_check.php`.
