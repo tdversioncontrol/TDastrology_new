@@ -624,6 +624,9 @@ dd('hello');
             return response()->json($data, 200);
 
         } else {
+            if (config('app.demo_mode')) {
+                return response()->json(['message' => 'Only existing demo accounts can sign in.', 'status' => 403], 403);
+            }
             return $this->addAppUser($req, $id);
         }
 
