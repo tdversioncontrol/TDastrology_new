@@ -1,22 +1,18 @@
 name: Deploy to live site
 
-# Run by hand from the Actions tab. "Preview" lists differences and changes
-# nothing. Going live needs Preview unticked and a confirmed cPanel backup.
-# Pushing a change to this file on Sahil only runs the preview.
+# Run by hand from the Actions tab. Leave "preview" ticked to list the files
+# that would change without touching the live site. A real deploy backs up first.
+# Pushing a change to these files on Sahil only backs up and previews.
 on:
   push:
     branches: [Sahil]
-    paths: [".github/workflows/deploy.yml"]
+    paths: [".github/**"]
   workflow_dispatch:
     inputs:
       preview:
         description: Preview only (do not change the live site)
         type: boolean
         default: true
-      backup_taken:
-        description: I have backed up the live files and database in cPanel
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -28,93 +24,88 @@ jobs:
   deploy:
     if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     defaults:
       run:
         shell: bash # stops on failures inside pipes too
     env:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
-      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      GO_LIVE: ${{ github.event_name == 'workflow_dispatch' && !inputs.preview }}
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      LIVE_PATH: public_html/astrology
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
 
-      - name: Check the settings
+      - name: Set up SSH
         env:
-          BACKUP_TAKEN: ${{ inputs.backup_taken }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}
         run: |
           missing=
-          for name in FTP_SERVER FTP_USERNAME LFTP_PASSWORD; do
-            [ -n "${!name}" ] || missing="$missing ${name/LFTP/FTP}"
+          for name in SSH_HOST SSH_PORT SSH_USER SSH_PRIVATE_KEY SSH_HOST_KEY; do
+            [ -n "${!name}" ] || missing="$missing $name"
           done
           [ -z "$missing" ] || { echo "::error title=Secrets::Missing repository secrets:$missing"; exit 1; }
-          if [ "$GO_LIVE" = true ] && [ "$BACKUP_TAKEN" != true ]; then
-            echo "::error title=Backup::Back up the live site first, then tick the backup box."; exit 1
-          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Only connect if the server proves it is yours.
+          printf 'live-site %s\n' "$SSH_HOST_KEY" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<CONFIG
+          Host live
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            ConnectTimeout 20
+            HostKeyAlias live-site
+            HostKeyAlgorithms ssh-ed25519
+            StrictHostKeyChecking yes
+          CONFIG
 
-      # Only these files can ever be uploaded, so the live .env, .htaccess,
-      # storage and uploaded images cannot be overwritten.
-      - name: Collect the files to upload
+      - name: Check the live site is there
         run: |
-          rsync -a \
-            --exclude=/.git --exclude=/.github --exclude=/.gitignore --exclude=/.cpanel.yml \
-            --exclude='/*.md' --exclude=/tests \
-            --exclude=/.env --exclude=/.htaccess --exclude=/storage --exclude=/public/storage \
-            ./ "$RUNNER_TEMP/site/"
-          echo "$(find "$RUNNER_TEMP/site" -type f | wc -l) files collected"
-
-      - name: Connect and find the live site
-        run: |
-          command -v lftp > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null; }
-          server=${FTP_SERVER#*://}; server=${server%%/*}
-          cat > "$RUNNER_TEMP/connect" <<CONNECT
-          set cmd:fail-exit yes
-          set ftp:ssl-force yes
-          set ftp:ssl-protect-data yes
-          set ssl:verify-certificate yes
-          set net:timeout 20
-          set net:max-retries 2
-          set net:reconnect-interval-base 3
-          open --env-password -u "$FTP_USERNAME" "ftp://$server"
-          CONNECT
           stop() { echo "::error title=Connection::$1"; exit 1; }
-          ftp() { lftp -c "source $RUNNER_TEMP/connect; $1" 2>&1; }
-          if ! out=$(ftp "cls -1 -a"); then
-            case "$out" in
-              *"Login incorrect"*|*"Login failed"*|*530*) stop "The server refused FTP_USERNAME or FTP_PASSWORD." ;;
-              *ertificate*) stop "The server's security certificate does not match FTP_SERVER. Use the server's hostname." ;;
-              *"not known"*|*"lookup failure"*|*"No address"*) stop "FTP_SERVER is not a valid address." ;;
-              *"SSL"*|*"TLS"*|*AUTH*) stop "The server did not accept an encrypted connection." ;;
-              *"imed out"*|*"imeout"*|*"max-retries"*|*refused*) stop "The server did not answer." ;;
-              *) stop "Could not connect over FTPS." ;;
+          if ! ssh live true 2> /tmp/ssh.txt; then
+            case "$(cat /tmp/ssh.txt)" in
+              *"Host key verification failed"*|*"no matching host key"*) stop "The server's identity does not match SSH_HOST_KEY." ;;
+              *"error in libcrypto"*|*"invalid format"*) stop "SSH_PRIVATE_KEY is not a complete private key." ;;
+              *"Permission denied"*) stop "The server refused the key or username." ;;
+              *"timed out"*|*"refused"*|*"No route"*|*"unreachable"*) stop "The server did not answer: wrong SSH_HOST or SSH_PORT, or outside SSH is blocked." ;;
+              *"Could not resolve"*) stop "SSH_HOST is not a valid server address." ;;
+              *) stop "Could not log in over SSH." ;;
             esac
           fi
-          # An FTP account may start in the home folder or in the site itself.
-          for path in public_html/astrology /public_html/astrology .; do
-            names=$(ftp "cls -1 -a \"$path/\"") || continue
-            names=$(printf '%s\n' "$names" | sed -e 's#/*$##' -e 's#.*/##')
-            if grep -qx '\.env' <<< "$names" && grep -qx artisan <<< "$names" && grep -qx vendor <<< "$names"; then
-              echo "LIVE_PATH=$path" >> "$GITHUB_ENV"
-              echo "::notice title=Connection::Connected securely and found the live site."; exit 0
-            fi
-          done
-          stop "Connected, but could not find the live site in public_html/astrology."
+          ssh live "test -f '$LIVE_PATH/.env'" || stop "Connected, but found no .env in $LIVE_PATH."
+          ssh live "test -f '$LIVE_PATH/vendor/autoload.php'" || stop "Connected, but found no vendor folder in $LIVE_PATH."
+          ssh live "command -v rsync > /dev/null" || stop "Connected, but the server has no rsync."
+          echo "::notice title=Connection::Connected and found the live site."
 
-      # Compares sizes only, so a same-size edit is not listed.
-      - name: Preview
-        if: env.GO_LIVE != 'true'
+      - name: Back up the live site and database
+        if: github.event_name == 'push' || !inputs.preview
         run: |
-          lftp -c "source $RUNNER_TEMP/connect; mirror --reverse --dry-run --ignore-time --no-perms --parallel=4 \"$RUNNER_TEMP/site\" \"$LIVE_PATH\"" \
-            | sed -nE "s#.*file:$RUNNER_TEMP/site/([^ ]+).*#\1#p" | sort -u > "$RUNNER_TEMP/changes"
-          cat "$RUNNER_TEMP/changes"
-          echo "::notice title=Preview::$(wc -l < "$RUNNER_TEMP/changes") files are new or a different size. Nothing was changed."
+          if result=$(ssh live "bash -s -- '$LIVE_PATH'" < .github/scripts/backup.sh); then
+            echo "::notice title=Backup::$result"
+          else
+            echo "::error title=Backup::${result:-BACKUP FAILED}"; exit 1
+          fi
 
-      # Uploads every file and never deletes anything.
-      - name: Upload to the live site
-        if: env.GO_LIVE == 'true'
+      # Never deletes live files.
+      - name: Copy the code
+        env:
+          PREVIEW: ${{ inputs.preview }}
         run: |
-          lftp -c "source $RUNNER_TEMP/connect; set xfer:use-temp-file yes; mirror --reverse --transfer-all --no-perms --parallel=4 \"$RUNNER_TEMP/site\" \"$LIVE_PATH\""
-          echo "::notice title=Deploy::The live site was updated."
+          args=(-rlz --checksum --itemize-changes
+            --exclude=/.git --exclude=/.github --exclude=/.gitignore --exclude=/.cpanel.yml
+            --exclude='/*.md' --exclude=/tests
+            --exclude=/.env --exclude=/.htaccess --exclude=/storage --exclude=/public/storage)
+          if [ "$PREVIEW" != "false" ]; then
+            echo "PREVIEW ONLY: nothing on the live site will change."
+            args+=(--dry-run)
+          fi
+          rsync "${args[@]}" ./ "live:$LIVE_PATH/" | tee /tmp/changes.txt
+          echo "::notice title=Files::$(grep -c '^<f' /tmp/changes.txt || true) files differ from GitHub (preview: $PREVIEW)"
