@@ -375,7 +375,7 @@ class WithdrawlController extends Controller
                     $oneSignalService = new OneSignalService();
                     $userPlayerIds = $userDeviceDetail->pluck('subscription_id')->merge($userDeviceDetail->pluck('subscription_id_web'))->values()->toArray();
                     $notification = [
-                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Receive from astroway admin',
+                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Receive from TD Astrology admin',
                         'body' => ['description' => 'Payment release from admin successfully', 'notificationType' => 7],
                     ];
                     // Send the push notification using the OneSignalService
@@ -383,7 +383,7 @@ class WithdrawlController extends Controller
 
                     $notification = array(
                         'userId' => $userDeviceDetail[0]->userId,
-                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Receive from astroway admin',
+                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Receive from TD Astrology admin',
                         // 'description' => 'It seems like you have missed/rejected your chat from ' . $astrologer[0]->name . ' .You may initiate it again from the app.',
                         'description' => 'Payment release from admin successfully',
                         'notificationId' => null,
@@ -445,7 +445,7 @@ class WithdrawlController extends Controller
                     //    $userPlayerIds = $userDeviceDetail->pluck('subscription_id')->all();
                     $userPlayerIds = $userDeviceDetail->pluck('subscription_id')->merge($userDeviceDetail->pluck('subscription_id_web'))->values()->toArray();
                     $notification = [
-                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Cancelled from astroway admin',
+                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Cancelled from TD Astrology admin',
                         'body' => ['description' => 'Payment cancelled from admin', 'notificationType' => 7],
                     ];
                     // Send the push notification using the OneSignalService
@@ -453,7 +453,7 @@ class WithdrawlController extends Controller
 
                     $notification = array(
                         'userId' => $userDeviceDetail[0]->userId,
-                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Cancelled from astroway admin',
+                        'title' => $userDeviceDetail[0]->withdrawAmount . ' Cancelled from TD Astrology admin',
                         // 'description' => 'It seems like you have missed/rejected your chat from ' . $astrologer[0]->name . ' .You may initiate it again from the app.',
                         'description' => 'Payment cancelled from admin',
                         'notificationId' => null,
