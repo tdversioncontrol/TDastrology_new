@@ -1,0 +1,7 @@
+---
+# Copies the code to the live site when "Deploy HEAD Commit" is clicked in cPanel.
+# Stops if the live site isn't already there. Never deletes live files, and never
+# touches the live .env, .htaccess, storage or uploaded images.
+deployment:
+  tasks:
+    - export DEPLOYPATH="$HOME/public_html/astrology/" && test -f "$DEPLOYPATH/.env" && /usr/bin/rsync -a --exclude='/.git' --exclude='/.gitignore' --exclude='/.cpanel.yml' --exclude='/README.md' --exclude='/.env' --exclude='/.htaccess' --exclude='/storage' --exclude='/public/storage' ./ "$DEPLOYPATH"
