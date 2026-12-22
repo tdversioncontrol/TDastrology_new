@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\InstallationLicense;
+use App\services\InstallationLicense;
 use Illuminate\Http\Request;
 use Throwable;
 

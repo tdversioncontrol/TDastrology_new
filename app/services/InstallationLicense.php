@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\services;
 
 use Illuminate\Support\Facades\Crypt;
 use RuntimeException;

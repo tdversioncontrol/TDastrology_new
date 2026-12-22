@@ -4,7 +4,7 @@ require __DIR__ . '/../vendor/autoload.php';
 $app = require __DIR__ . '/../bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
-use App\Services\LicenseValidatorService;
+use App\services\LicenseValidatorService;
 use Illuminate\Support\Facades\Http;
 
 config(['services.license_validator.url' => 'https://example.test/validator', 'services.license_validator.item_id' => 'astrology-test']);

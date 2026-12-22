@@ -295,46 +295,310 @@
 
     @section('scripts')
     
-    @php
-$apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
+    
+@php
+    $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->value('value');
 @endphp
-<script src="https://maps.googleapis.com/maps/api/js?key={{ $apikey->value }}&libraries=places">
-</script>
-<script>
-        // $(document).ready(function() {
-        //     $('.select2').select2({
-        //         width: '100%' // Ensure Select2 dropdown takes full width of the parent
-        //     });
-        // });
-    function initializeAutocomplete(inputId) {
-        var input = document.getElementById(inputId);
-        var autocomplete = new google.maps.places.Autocomplete(input);
+@if ($apikey)
 
-        autocomplete.addListener('place_changed', function(event) {
-            var place = autocomplete.getPlace();
-            if (place.hasOwnProperty('place_id')) {
-                if (!place.geometry) {
-                    return;
-                }
-                latitude.value = place.geometry.location.lat();
-                longitude.value = place.geometry.location.lng();
-            } else {
-                var service = new google.maps.places.PlacesService(document.createElement('div'));
-                service.textSearch({
-                    query: place.name
-                }, function(results, status) {
-                    if (status == google.maps.places.PlacesServiceStatus.OK) {
-                        latitude.value = results[0].geometry.location.lat();
-                        longitude.value = results[0].geometry.location.lng();
-                    }
-                });
-            }
-        });
+<style>
+    .google-place-wrapper {
+        position: relative;
+        width: 100%;
     }
-    initializeAutocomplete('address');
-    initializeAutocomplete('CurrentAddress');
 
+    .google-place-suggestions {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        z-index: 99999;
+        max-height: 250px;
+        overflow-y: auto;
+        display: none;
+    }
+
+    .google-place-item {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        background: #fff;
+        color: #333;
+        border: 0;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .google-place-item:hover,
+    .google-place-item:focus {
+        background: #f5f5f5;
+    }
+
+    .google-place-branding {
+        padding: 8px 12px;
+        text-align: right;
+        background: #fff;
+        color: #5f6368;
+        font-size: 12px;
+    }
+</style>
+
+<script>
+    async function initializeAutocomplete(inputId) {
+
+        const input = document.getElementById(inputId);
+
+        if (!input || input.dataset.placesInitialized) {
+            return;
+        }
+
+        const {
+            AutocompleteSuggestion,
+            AutocompleteSessionToken
+        } = await google.maps.importLibrary('places');
+
+        input.dataset.placesInitialized = 'true';
+        input.setAttribute('autocomplete', 'off');
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'google-place-wrapper';
+
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        const dropdown = document.createElement('div');
+        dropdown.className = 'google-place-suggestions';
+
+        wrapper.appendChild(dropdown);
+
+        let sessionToken = null;
+        let timer;
+        let requestId = 0;
+
+        function closeDropdown() {
+            dropdown.innerHTML = '';
+            dropdown.style.display = 'none';
+        }
+
+        input.addEventListener('input', function () {
+
+            clearTimeout(timer);
+
+            const query = input.value.trim();
+            const currentRequest = ++requestId;
+
+            const latitude = document.getElementById('latitude');
+            const longitude = document.getElementById('longitude');
+
+            if (inputId === 'address') {
+                if (latitude) latitude.value = '';
+                if (longitude) longitude.value = '';
+            }
+
+            closeDropdown();
+
+            if (query.length < 3) {
+                if (!query.length) {
+                    sessionToken = null;
+                }
+                return;
+            }
+
+            timer = setTimeout(async function () {
+
+                try {
+
+                    if (!sessionToken) {
+                        sessionToken = new AutocompleteSessionToken();
+                    }
+
+                    const { suggestions } =
+                        await AutocompleteSuggestion
+                            .fetchAutocompleteSuggestions({
+                                input: query,
+                                sessionToken: sessionToken
+                            });
+
+                    if (currentRequest !== requestId) {
+                        return;
+                    }
+
+                    closeDropdown();
+
+                    if (!suggestions.length) {
+                        return;
+                    }
+
+                    suggestions.forEach(function (suggestion) {
+
+                        const prediction = suggestion.placePrediction;
+
+                        if (!prediction) {
+                            return;
+                        }
+
+                        const item = document.createElement('button');
+
+                        item.type = 'button';
+                        item.className = 'google-place-item';
+                        item.textContent = prediction.text.toString();
+
+                        item.addEventListener('click', async function () {
+
+                            clearTimeout(timer);
+
+                            const selectionId = ++requestId;
+
+                            closeDropdown();
+
+                            input.value = prediction.text.toString();
+
+                            sessionToken = null;
+
+                            try {
+
+                                const place = prediction.toPlace();
+
+                                await place.fetchFields({
+                                    fields: [
+                                        'formattedAddress',
+                                        'location'
+                                    ]
+                                });
+
+                                if (selectionId !== requestId) {
+                                    return;
+                                }
+
+                                input.value = place.formattedAddress
+                                    || prediction.text.toString();
+
+                                const latitude =
+                                    document.getElementById('latitude');
+
+                                const longitude =
+                                    document.getElementById('longitude');
+
+                                if (place.location && inputId === 'address') {
+
+                                    if (latitude) {
+                                        latitude.value =
+                                            place.location.lat();
+                                    }
+
+                                    if (longitude) {
+                                        longitude.value =
+                                            place.location.lng();
+                                    }
+
+                                }
+
+                                input.dispatchEvent(
+                                    new Event('change', {
+                                        bubbles: true
+                                    })
+                                );
+
+                            } catch (error) {
+
+                                console.error(
+                                    'Google Place Details Error:',
+                                    error
+                                );
+
+                            }
+
+                        });
+
+                        dropdown.appendChild(item);
+
+                    });
+
+                    const branding = document.createElement('div');
+
+                    branding.className = 'google-place-branding';
+                    branding.textContent = 'Google Maps';
+                    branding.setAttribute('translate', 'no');
+
+                    dropdown.appendChild(branding);
+                    dropdown.style.display = 'block';
+
+                } catch (error) {
+
+                    if (currentRequest === requestId) {
+                        closeDropdown();
+                    }
+
+                    console.error(
+                        'Google Places API Error:',
+                        error
+                    );
+
+                }
+
+            }, 350);
+
+        });
+
+        document.addEventListener('click', function (event) {
+
+            if (!wrapper.contains(event.target)) {
+
+                clearTimeout(timer);
+                ++requestId;
+                closeDropdown();
+
+            }
+
+        });
+
+        input.addEventListener('keydown', function (event) {
+
+            if (event.key === 'Escape') {
+
+                clearTimeout(timer);
+                ++requestId;
+                closeDropdown();
+
+            }
+
+        });
+
+    }
+
+    window.initGooglePlaces = async function () {
+
+        try {
+
+            await Promise.all([
+                initializeAutocomplete('address'),
+                initializeAutocomplete('CurrentAddress'),
+                initializeAutocomplete('CurrentPlace')
+            ]);
+
+        } catch (error) {
+
+            console.error(
+                'Google Places Initialization Error:',
+                error
+            );
+
+        }
+
+    };
 </script>
+
+<script
+    async
+    src="https://maps.googleapis.com/maps/api/js?key={{ $apikey }}&libraries=places&loading=async&callback=initGooglePlaces&v=weekly">
+</script>
+@endif
         <script>
             function isNumberKey(evt) {
                 var e = event || evt;
