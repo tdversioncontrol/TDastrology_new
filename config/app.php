@@ -18,6 +18,9 @@ return [
     // Enable only on an isolated demo installation.
     'demo_mode' => (bool) env('DEMO_MODE', false),
     'demo_owner_user_id' => env('DEMO_OWNER_USER_ID'),
+    'demo_admin_user_id' => env('DEMO_ADMIN_USER_ID'),
+    // Email of the admin account that gets read-only + data-masking treatment.
+    'demo_admin_email' => env('DEMO_ADMIN_EMAIL'),
 
     /*
      * |--------------------------------------------------------------------------
