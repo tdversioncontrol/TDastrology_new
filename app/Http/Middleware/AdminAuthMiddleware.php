@@ -107,7 +107,12 @@ class AdminAuthMiddleware
         try {
             $this->systemFlags = DB::table('systemflag')
                 ->pluck('value')
-                ->filter()
+                ->filter(function ($v) {
+                    // Only treat values as secrets if they are long enough to be
+                    // API keys / tokens / certificates, and not just short config
+                    // values like "1", "INR", "₹", "true" that would destroy HTML.
+                    return is_string($v) && strlen($v) >= 20;
+                })
                 ->unique()
                 ->values()
                 ->all();
@@ -352,8 +357,12 @@ class AdminAuthMiddleware
             if ($flag === '' || $flag === null) {
                 continue;
             }
+            // Extra guard: skip anything under 20 chars in case it slipped through.
+            if (strlen((string) $flag) < 20) {
+                continue;
+            }
             $escaped = preg_quote((string) $flag, '/');
-            $text    = preg_replace("/$escaped/i", '******', $text);
+            $text    = preg_replace("/$escaped/", '******', $text);
         }
 
         return $text;
