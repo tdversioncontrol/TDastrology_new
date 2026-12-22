@@ -99,11 +99,10 @@
                 <td>{{ $item->reject_reason ?? '—' }}</td>
                 <td class="text-center">
                     @if($item->status == 0)
-                        <a href="{{ route('tds-gst.status', ['id' => $item->id, 'action' => 'approve']) }}" 
-                           class="btn btn-sm btn-success text-white"
-                           onclick="return confirm('Are you sure you want to accept this withdraw request?')">
-                           Approve
-                        </a>
+                        <form method="POST" action="{{ route('tds-gst.status', ['id' => $item->id, 'action' => 'approve']) }}" style="display:inline" onsubmit="return confirm('Are you sure you want to accept this withdraw request?')">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-success text-white">Approve</button>
+                        </form>
                         <button type="button" 
                                 class="btn btn-sm btn-danger reject-btn" 
                                 data-id="{{ $item->id }}">

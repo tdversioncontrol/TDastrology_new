@@ -51,7 +51,7 @@ foreach ($cases as [$enabled, $method, $uri, $name, $expected]) {
         exit(1);
     }
 }
-foreach ([['GET', '/admin/customers/edit/8'], ['GET', '/admin/customers/add'], ['POST', '/admin/customers'], ['POST', '/admin/editUserApi']] as [$method, $uri]) {
+foreach ([['GET', '/admin/astrologers'], ['POST', '/admin/astrologers'], ['GET', '/admin/withdrawalRequests'], ['POST', '/admin/withdrawalRequests'], ['GET', '/admin/teamRole'], ['POST', '/admin/teamRole'], ['GET', '/admin/orders'], ['POST', '/admin/orders'], ['GET', '/admin/setting'], ['GET', '/admin/products'], ['POST', '/admin/products'], ['GET', '/admin/dailyHoroscope'], ['POST', '/admin/dailyHoroscope'], ['GET', '/admin/horoscopeFeedback'], ['POST', '/admin/horoscopeFeedback'], ['GET', '/admin/customers/edit/8'], ['GET', '/admin/customers/add'], ['POST', '/admin/customers'], ['POST', '/admin/editUserApi']] as [$method, $uri]) {
     $request = Request::create($uri, $method);
     $route = $app['router']->getRoutes()->match($request);
     $request->setRouteResolver(fn () => $route);

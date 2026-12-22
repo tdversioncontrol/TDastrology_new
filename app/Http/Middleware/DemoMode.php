@@ -19,7 +19,37 @@ class DemoMode
         'tickets', 'astrologerTickets', 'pages', 'puja-categories-list',
         'puja-subcategories-list', 'package-list', 'puja-faq-list', 'CourseList-list',
         'course-chapter-list', 'courseOrderList', 'kundali-prices', 'referral-settings',
-        'web-faq-list', 'getAppdesign', 'getTrainingVideo',
+        'web-faq-list', 'getAppdesign', 'getTrainingVideo', 'horoscopeFeedback', 'feedback', 'contactlist',
+        'contact.details', 'products', 'dailyHoroscope', 'horoscope', 'yearlyhoroscope',
+        'astrologers', 'pending-requests', 'astrologer-detail', 'edit-astrologer',
+        'withdrawalRequests', 'withdrawalMethods', 'walletHistory', 'rechargeAmount',
+        'teamRole', 'team-list', 'callHistory', 'chatHistory', 'earning-report',
+        'orderrequest', 'orders', 'customerProfile', 'dailyHoroscopeInsight',
+        'blockAstrologer', 'astrologerReview', 'story-list', 'addAstrologer',
+        'course-categories-list', 'setting', 'helpSupport', 'astroguruNews',
+        'kundaliearning', 'reportrequest', 'astrologer-puja-list', 'puja-order-list',
+    ];
+
+    // These handlers serve list pages for both GET and POST-based filtering.
+    private const ADMIN_POST_READ_ACTIONS = [
+        'App\\Http\\Controllers\\Admin\\AstrologerController@getAstrologer',
+        'App\\Http\\Controllers\\Admin\\AstrologerController@getAstrologerPendingRequest',
+        'App\\Http\\Controllers\\Admin\\WithdrawlController@getWithDrawlRequest',
+        'App\\Http\\Controllers\\Admin\\WithdrawlController@getWalletHistory',
+        'App\\Http\\Controllers\\Admin\\RechargeController@getRechargeAmount',
+        'App\\Http\\Controllers\\Admin\\TeamRoleController@getTeamRole',
+        'App\\Http\\Controllers\\Admin\\TeamRoleController@getTeamMember',
+        'App\\Http\\Controllers\\Admin\\CallHistoryReportController@getCallHistory',
+        'App\\Http\\Controllers\\Admin\\ChatHistoryReportController@getChatHistory',
+        'App\\Http\\Controllers\\Admin\\EarningController@getEarning',
+        'App\\Http\\Controllers\\Admin\\OrderRequestController@getOrderRequest',
+        'App\\Http\\Controllers\\Admin\\OrderController@getOrders',
+        'App\\Http\\Controllers\\Admin\\DefaultImageController@getDefaultImage',
+        'App\\Http\\Controllers\\Admin\\DailyHoroscopeInsightController@getDailyHoroscopeInsight',
+        'App\\Http\\Controllers\\Admin\\BlockAstrologerController@getBlockAstrologer',
+        'App\\Http\\Controllers\\Admin\\KundaliReportController@getKundaliEarnings',
+        'App\\Http\\Controllers\\Admin\\ReportRequestController@getReportRequest',
+        'App\\Http\\Controllers\\Admin\\PujaController@getAstrologerPuja',
     ];
 
     private const WEBSITE_GET = [
@@ -53,7 +83,9 @@ class DemoMode
             ], true);
         } elseif ($request->is('admin') || $request->is('admin/*')) {
             $allowed = ($isGet && in_array($name, self::ADMIN_GET, true))
-                || ($request->isMethod('POST') && in_array($path, ['admin/login', 'admin/loginApi', 'admin/customers'], true));
+                || ($request->isMethod('POST') && in_array($path, ['admin/login', 'admin/loginApi', 'admin/customers', 'admin/horoscopeFeedback', 'admin/products',
+                    'admin/dailyHoroscope', 'admin/horoscope', 'admin/yearlyhoroscope'], true))
+                || ($request->isMethod('POST') && in_array(optional($request->route())->getActionName(), self::ADMIN_POST_READ_ACTIONS, true));
         } else {
             $allowed = ($isGet && in_array($name, self::WEBSITE_GET, true))
                 || ($request->isMethod('POST') && in_array($path, ['verifyOTL', 'verifyOTLAstro'], true));
