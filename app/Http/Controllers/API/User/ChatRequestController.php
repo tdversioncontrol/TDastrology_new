@@ -545,6 +545,9 @@ class ChatRequestController extends Controller
     {
 
         try {
+            if (config('app.demo_mode') && !\App\Support\DemoSessionAccess::allows('chatrequest', $req->chatId, true)) {
+                return response()->json(['error' => true, 'message' => 'Unauthorized'], 403);
+            }
 
             $data = $req->only(
                 'chatId',
@@ -565,7 +568,6 @@ class ChatRequestController extends Controller
                     'status' => 400,
                 ], 400);
             }
-
             $addCallStatus = Http::withoutVerifying()->post(url('/') . '/api/addCallStatus', [
                 'token' => $req->token,
                 'status'=>'Busy',
@@ -809,6 +811,7 @@ class ChatRequestController extends Controller
 
     public function endChatRequest(Request $req)
     {
+        $chatTransactionStarted = false;
         try {
             if (!Auth::guard('api')->user()) {
                 return response()->json(['error' => 'Unauthorized', 'status' => 401], 401);
@@ -821,13 +824,32 @@ class ChatRequestController extends Controller
                 'totalMin'
             );
             $validator = Validator::make($data, [
-                'chatId' => 'required',
+                'chatId' => 'required|integer|min:1',
                 // 'totalMin' => 'required',
             ]);
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages(), 'status' => 400], 400);
             }
 
+            DB::beginTransaction();
+            $chatTransactionStarted = true;
+            $lockedChat = DB::table('chatrequest')->where('id', $req->chatId)->lockForUpdate()->first();
+            if (!$lockedChat) {
+                DB::rollBack();
+                $chatTransactionStarted = false;
+                return response()->json(['error' => 'Chat not found', 'status' => 404], 404);
+            }
+            $participant = DB::table('astrologers')->where('id', $lockedChat->astrologerId)->value('userId');
+            if ((string) $lockedChat->userId !== (string) $id && (string) $participant !== (string) $id) {
+                DB::rollBack();
+                $chatTransactionStarted = false;
+                return response()->json(['error' => 'Forbidden', 'status' => 403], 403);
+            }
+            if ($lockedChat->chatStatus === 'Completed') {
+                DB::commit();
+                $chatTransactionStarted = false;
+                return $this->finishedChatResponse($req->chatId, $lockedChat->deduction);
+            }
             // $user_country=User::where('id',$id)->where('country','India')->first();
             $user_country=User::where('id',$id)->where('countryCode','+91')->first(); // new added by bhushan borse on 03, june 25
 
@@ -843,18 +865,12 @@ class ChatRequestController extends Controller
 
             // $astrologercountry=Astrologer::where('id', $chatData[0]->astrologerId)->where('country','India')->first();
             $astrologercountry=Astrologer::where('id', $chatData[0]->astrologerId)->where('countryCode', '+91')->first();
-
-                $addCallStatus = Http::withoutVerifying()->post(url('/') . '/api/addCallStatus', [
-                'token' => $req->token,
-                'status'=>'Online',
-                'astrologerId'=>$chatData[0]->astrologerId
-            ])->json();
-
-            $addChatStatus = Http::withoutVerifying()->post(url('/') . '/api/addStatus', [
-                'token' => $req->token,
-                'status'=>'Online',
-                'astrologerId'=>$chatData[0]->astrologerId
-                ])->json();
+            DB::table('astrologers')->where('id', $chatData[0]->astrologerId)->update([
+                'callStatus' => 'Online',
+                'callWaitTime' => null,
+                'chatStatus' => 'Online',
+                'chatWaitTime' => null,
+            ]);
 
                $updatedAt = Carbon::parse($chatData[0]->updated_at);
                $totalSeconds = $updatedAt->diffInSeconds(Carbon::now());
@@ -1061,23 +1077,13 @@ class ChatRequestController extends Controller
 
           }
 
-            $firebaseProjectId = DB::table('systemflag')->where('name','firebaseprojectId')->select('value')->first();
-            $apiEndpoint = "https://firestore.googleapis.com/v1/projects/". $firebaseProjectId->value . "/databases/(default)/documents/";
-                $client = new Client();
-
-            try {
-                $response = $client->delete($apiEndpoint . "updatechat/{$req->chatId}");
-
-            } catch (\Exception $e) {
-                return response()->json(['error' => $e->getMessage()], 500);
+            DB::commit();
+            $chatTransactionStarted = false;
+            return $this->finishedChatResponse($req->chatId, $deduction);
+        } catch (\Throwable $e) {
+            if ($chatTransactionStarted) {
+                DB::rollBack();
             }
-
-            return response()->json([
-                'message' => 'User Chat Request End Successfully',
-                'status' => 200,
-                'recordList' => $deduction,
-            ], 200);
-        } catch (\Exception$e) {
             return response()->json([
                 'message' => $e->getMessage(),
                 'status' => 500,
@@ -1086,6 +1092,32 @@ class ChatRequestController extends Controller
         }
     }
 
+    private function finishedChatResponse($chatId, $deduction)
+    {
+        $cleanupFailed = false;
+        try {
+            $projectId = (string) DB::table('systemflag')->where('name', 'firebaseprojectId')->value('value');
+            (new \App\Support\FirestoreChatCleanup())->delete($projectId, (string) $chatId);
+        } catch (\Throwable $e) {
+            $cleanupFailed = true;
+            \Illuminate\Support\Facades\Log::error('Firestore chat cleanup failed', [
+                'chat_id' => $chatId,
+                'error_type' => get_class($e),
+                'error' => $e instanceof \RuntimeException ? $e->getMessage() : 'Check Firebase service account and Firestore permissions.',
+            ]);
+        }
+
+        $response = [
+            'message' => 'User Chat Request End Successfully',
+            'status' => 200,
+            'recordList' => $deduction,
+        ];
+        if ($cleanupFailed) {
+            $response['warning'] = 'Chat ended, but live chat cleanup could not be completed.';
+        }
+
+        return response()->json($response, 200);
+    }
     public function rejectChatRequestFromCustomer(Request $req)
     {
         try {
@@ -1435,6 +1467,10 @@ class ChatRequestController extends Controller
     public function intakeForm(Request $req)
 {
     try {
+        // Demo intake records must belong to the authenticated customer.
+        if (config('app.demo_mode') && !Auth::guard('api')->check()) {
+            return response()->json(['error' => 'Unauthorized', 'status' => 401], 401);
+        }
         $id = Auth::guard('api')->check() ? Auth::guard('api')->user()->id : $req->userId;
 
         $data = $req->only('name', 'phoneNumber');

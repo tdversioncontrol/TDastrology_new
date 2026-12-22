@@ -13,7 +13,7 @@ class SystemFlagController extends Controller
     public const DEMO_PUBLIC_FLAGS = [
         'currencySymbol', 'Chatsection', 'Callsection', 'AppName', 'AdminLogo',
         'otplessPartnerAppId', 'Gst', 'FreeKundali', 'KundaliMatching',
-        'TodayPanchang', 'Astromall', 'DailyHoroscope', 'Puja',
+        'TodayPanchang', 'Astromall', 'DailyHoroscope', 'Puja', 'AgoraAppId',
     ];
 
     public function getSystemFlag(Request $req)
