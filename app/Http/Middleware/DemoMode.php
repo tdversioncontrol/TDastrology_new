@@ -74,13 +74,24 @@ class DemoMode
 
         // Trust only the authenticated web account configured on the server.
         $ownerId = config('app.demo_owner_user_id');
+        $demoAdminId = config('app.demo_admin_user_id');
         if (($request->is('admin') || $request->is('admin/*'))
             && is_scalar($ownerId) && preg_match('/^[1-9][0-9]*$/D', (string) $ownerId)
             && Auth::guard('web')->check()
-            && (string) Auth::guard('web')->id() === (string) $ownerId) {
+            && (string) Auth::guard('web')->id() === (string) $ownerId
+            && (string) $ownerId !== (string) $demoAdminId) {
             return $next($request);
         }
 
+        // When a demo account is explicitly configured, other signed-in admins
+        // retain their normal access. Without one, keep the existing fail-closed
+        // behavior for all admins except the configured owner.
+        if (($request->is('admin') || $request->is('admin/*'))
+            && is_scalar($demoAdminId) && preg_match('/^[1-9][0-9]*$/D', (string) $demoAdminId)
+            && Auth::guard('web')->check()
+            && (string) Auth::guard('web')->id() !== (string) $demoAdminId) {
+            return $next($request);
+        }
         $path = trim($request->path(), '/');
         $name = optional($request->route())->getName();
         $isGet = $request->isMethod('GET') || $request->isMethod('HEAD');

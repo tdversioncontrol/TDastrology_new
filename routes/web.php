@@ -84,6 +84,8 @@ Route::get('/no-permission', function () {
     return view('pages.no-permission');
 })->name('no.permission');
 
+Route::middleware(['adminDemoCheck'])->group(function () use ($professionTitle) {
+
 Route::get('give-permission', [DemoController::class, 'givePermission'])->name('give.permission')->middleware('permission:admin-create');
 Route::get('add-admin', [DemoController::class, 'addAdmin'])->name('add.admin')->middleware('permission:admin-create');
 Route::get('index-admin', [DemoController::class, 'indexAdmin'])->name('index.admin')->middleware('permission:admin-create');
@@ -696,3 +698,5 @@ Route::group(['middleware' => ['web']], function () use ($professionTitle) {
     Route::post('/admin/tds-gst/reject', [WithdrawlController::class, 'reject'])->name('tds-gst.reject');
     Route::get('/admin/tds-gst', [WithdrawlController::class, 'getTdsGst'])->name('tds-gst');
 });
+
+}); // end adminDemoCheck group
