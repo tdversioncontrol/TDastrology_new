@@ -11,13 +11,15 @@ use Illuminate\Http\JsonResponse;
 /**
  * Demo-mode middleware for the admin panel.
  *
- * When a configured demo-admin account is logged in, this middleware:
+ * When the demo-admin account (identified by DEMO_ADMIN_EMAIL in .env) is
+ * logged in, this middleware:
  *   - Blocks all write operations (POST, PUT, PATCH, DELETE) with a clear message.
  *   - Masks sensitive values (emails, phone numbers, system-flag secrets) in every
  *     outgoing HTML page and JSON response so the demo viewer never sees real data.
  *
- * Enable by setting DEMO_MODE=true and DEMO_ADMIN_EMAIL in .env.
- * Any other admin who logs in retains full access.
+ * Set DEMO_ADMIN_EMAIL=demoadmin@yourdomain.com in .env to enable.
+ * Any other admin who logs in retains full unrestricted access.
+ * The website and mobile app are completely unaffected.
  */
 class AdminAuthMiddleware
 {
@@ -26,14 +28,9 @@ class AdminAuthMiddleware
 
     public function handle(Request $request, Closure $next)
     {
-        // Only active when demo mode is switched on.
-        if (!config('app.demo_mode')) {
-            return $next($request);
-        }
+        $demoEmail = env('DEMO_ADMIN_EMAIL');
 
-        $demoEmail = config('app.demo_admin_email');
-
-        // No demo email configured → pass all admins through unchanged.
+        // No demo email configured → every admin gets full access.
         if (empty($demoEmail)) {
             return $next($request);
         }
