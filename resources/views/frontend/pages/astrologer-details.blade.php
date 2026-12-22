@@ -1244,11 +1244,7 @@
 @endsection
 
 @section('scripts')
-@php
-$apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->value('value');
-@endphp
-<script src="https://maps.googleapis.com/maps/api/js?key={{ $apikey }}&libraries=places">
-</script>
+@include('partials.google-places', ['fields' => [['id' => 'BirthPlace', 'latitude' => 'latitude', 'longitude' => 'longitude'], ['id' => 'BirthPlace1', 'latitude' => 'latitude1', 'longitude' => 'longitude1']]])
 <script>
         @if (authcheck())
          $(document).ready(function() {
@@ -1257,37 +1253,7 @@ $apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->value('valu
             });
         });
         @endif
-        function initializeAutocomplete(inputId, latitudeId, longitudeId) {
-    var input = document.getElementById(inputId);
-    var autocomplete = new google.maps.places.Autocomplete(input);
-    var latitude = document.getElementById(latitudeId);
-    var longitude = document.getElementById(longitudeId);
 
-    autocomplete.addListener('place_changed', function() {
-        var place = autocomplete.getPlace();
-        if (place.hasOwnProperty('place_id')) {
-            if (!place.geometry) {
-                return;
-            }
-            latitude.value = place.geometry.location.lat();
-            longitude.value = place.geometry.location.lng();
-        } else {
-            var service = new google.maps.places.PlacesService(document.createElement('div'));
-            service.textSearch({
-                query: place.name
-            }, function(results, status) {
-                if (status == google.maps.places.PlacesServiceStatus.OK) {
-                    latitude.value = results[0].geometry.location.lat();
-                    longitude.value = results[0].geometry.location.lng();
-                }
-            });
-        }
-    });
-}
-
-// Initialize when the page loads
-initializeAutocomplete('BirthPlace', 'latitude', 'longitude');
-initializeAutocomplete('BirthPlace1', 'latitude1', 'longitude1');
 
 
 </script>

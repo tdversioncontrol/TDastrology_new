@@ -555,47 +555,21 @@
 @endsection
 
 @section('scripts')
-@php
-$getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-$getsystemflag = collect($getsystemflag['recordList']);
-$apikey = $getsystemflag->where('name', 'googleMapApiKey')->first();
-
-@endphp
-<script src="https://maps.googleapis.com/maps/api/js?key={{ $apikey['value'] }}&libraries=places">
-</script>
+@php($apikey = \Illuminate\Support\Facades\DB::table('systemflag')->where('name', 'googleMapApiKey')->value('value'))
+@include('partials.google-places', ['fields' => [['id' => 'address', 'latitude' => 'latitude', 'longitude' => 'longitude']]])
 <script>
     var input = document.getElementById('address');
     var originLatitude = document.getElementById('latitude');
     var originLongitude = document.getElementById('longitude');
     var originTimezone = document.getElementById('timezone');
-
-    var originAutocomplete = new google.maps.places.Autocomplete(input);
-
-    originAutocomplete.addListener('place_changed', function(event) {
-        var place = originAutocomplete.getPlace();
-        if (place.hasOwnProperty('place_id')) {
-            if (!place.geometry) {
-                return;
-            }
-            originLatitude.value = place.geometry.location.lat();
-            originLongitude.value = place.geometry.location.lng();
-            getTimezone(originLatitude.value, originLongitude.value);
-        } else {
-            service.textSearch({
-                query: place.name
-            }, function(results, status) {
-                if (status == google.maps.places.PlacesServiceStatus.OK) {
-                    originLatitude.value = results[0].geometry.location.lat();
-                    originLongitude.value = results[0].geometry.location.lng();
-                    getTimezone(originLatitude.value, originLongitude.value);
-                }
-            });
-        }
+    input.addEventListener('input', function () { originTimezone.value = ''; });
+    input.addEventListener('td:place-selected', function () {
+        if (originLatitude.value !== '' && originLongitude.value !== '') getTimezone(originLatitude.value, originLongitude.value);
     });
 
     function getTimezone(lat, lng) {
         var timestamp = Math.floor(Date.now() / 1000);
-        var timezoneApiUrl = `https://maps.googleapis.com/maps/api/timezone/json?location=${lat},${lng}&timestamp=${timestamp}&key={{ $apikey['value'] }}`;
+        var timezoneApiUrl = `https://maps.googleapis.com/maps/api/timezone/json?location=${lat},${lng}&timestamp=${timestamp}&key={{ rawurlencode($apikey ?? "") }}`;
 
         fetch(timezoneApiUrl)
             .then(response => response.json())
@@ -651,8 +625,7 @@ $apikey = $getsystemflag->where('name', 'googleMapApiKey')->first();
                 e.preventDefault();
 
 
-                var place = originAutocomplete.getPlace();
-                if (!place || !place.geometry) {
+                if (input.dataset.tdPlaceSelected !== 'true') {
                     alert("Please select a birthplace from the dropdown.");
                     return; // Stop further execution
                 }

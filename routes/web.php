@@ -91,14 +91,14 @@ Route::post('store-admin', [DemoController::class, 'storeAdmin'])->name('store.a
 Route::delete('delete-admin/{id}', [DemoController::class, 'deleteAdmin'])->name('delete.admin')->middleware('permission:admin-create');
 Route::post('/update-permission/{roleId}', [DemoController::class, 'updatePermissions'])->name('updatePermissions')->middleware('permission:admin-create');
 
-Route::get('/admin/sendnotifictionmyusers', [UserReminderController::class, 'sendNotificationMyUsers']);
+Route::post('/admin/sendnotifictionmyusers', [UserReminderController::class, 'sendNotificationMyUsers']);
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
-Route::get('generate-daily-horscope', [HoroscopeController::class, 'generateDailyHorscope'])->name('generate-daily-horscope');
-Route::get('generate-weekly-horscope', [HoroscopeController::class, 'generateWeeklyHorscope'])->name('generate-weekly-horscope');
-Route::get('generate-yearly-horscope', [HoroscopeController::class, 'generateYearlyHorscope'])->name('generate-yearly-horscope');
-Route::get('CallChatDelete', [ChatController::class, 'CallChatDelete']);
+Route::post('generate-daily-horscope', [HoroscopeController::class, 'generateDailyHorscope'])->name('generate-daily-horscope');
+Route::post('generate-weekly-horscope', [HoroscopeController::class, 'generateWeeklyHorscope'])->name('generate-weekly-horscope');
+Route::post('generate-yearly-horscope', [HoroscopeController::class, 'generateYearlyHorscope'])->name('generate-yearly-horscope');
+Route::post('CallChatDelete', [ChatController::class, 'CallChatDelete']);
 
-Route::get('/send-user-notifications', [SendScheduledNotificationsController::class, 'sendUserNotifications'])->name('send-user-notifications');
+Route::post('/send-user-notifications', [SendScheduledNotificationsController::class, 'sendUserNotifications'])->name('send-user-notifications');
 
 Route::get('color-scheme-switcher/{color_scheme}', [ColorSchemeController::class, 'switch'])->name('color-scheme-switcher');
 
@@ -692,7 +692,7 @@ Route::group(['middleware' => ['web']], function () use ($professionTitle) {
     Route::delete('delete-training-video', [TrainingVideoController::class, 'deleteTrainingVideo'])->name('deleteTrainingVideo');
 
     Route::get('admin-get-tds-comm', [WithdrawlController::class, 'getTdsGst'])->name('admin-get-tds-comm');
-    Route::get('/admin/tds-gst/status/{id}/{action}', [WithdrawlController::class, 'changeStatus'])->name('tds-gst.status');
+    Route::post('/admin/tds-gst/status/{id}/{action}', [WithdrawlController::class, 'changeStatus'])->name('tds-gst.status');
     Route::post('/admin/tds-gst/reject', [WithdrawlController::class, 'reject'])->name('tds-gst.reject');
     Route::get('/admin/tds-gst', [WithdrawlController::class, 'getTdsGst'])->name('tds-gst');
 });

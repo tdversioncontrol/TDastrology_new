@@ -1,4 +1,4 @@
-﻿# Demo mode
+# Demo mode
 
 Demo mode is intended only for a separate installation with a separate database,
 separate demo accounts, and sandbox or disabled payment, notification, SMS,
@@ -25,3 +25,11 @@ publicly until permissions, test data, integrations and every desired browse flo
 have been reviewed and tested.
 
 Run the focused checks with `php tests/demo_mode_check.php`.
+
+The admin notification, horoscope generation, call/chat cleanup, and TDS/GST
+approval HTTP actions use POST rather than GET. The approval form includes a
+CSRF token. Existing external callers of the old GET endpoints must be updated;
+Laravel's scheduled horoscope, notification and cleanup jobs invoke console
+commands or controller methods directly. The TDS/GST approval route points to
+`WithdrawlController@changeStatus`, which is not present in this checkout and
+must be restored or implemented before that approval can work.

@@ -325,48 +325,7 @@
 @endsection
 
 @section('scripts')
-@php
-    $getsystemflag = Http::withoutVerifying()->post(url('/') . '/api/getSystemFlag')->json();
-    $getsystemflag = collect($getsystemflag['recordList']);
-    $apikey = $getsystemflag->where('name', 'googleMapApiKey')->first();
-@endphp
-<script src="https://maps.googleapis.com/maps/api/js?key={{ $apikey['value'] }}&libraries=places">
-</script>
-
-<script>
-        // var autocomplete;
-
-    function initializeAutocomplete(inputId, latitudeId, longitudeId) {
-        var input = document.getElementById(inputId);
-        var latitude = document.getElementById(latitudeId);
-        var longitude = document.getElementById(longitudeId);
-
-        const autocomplete = new google.maps.places.Autocomplete(input);
-
-        autocomplete.addListener('place_changed', function(event) {
-            var place = autocomplete.getPlace();
-            if (place.hasOwnProperty('place_id')) {
-                if (!place.geometry) {
-                    return;
-                }
-                latitude.value = place.geometry.location.lat();
-                longitude.value = place.geometry.location.lng();
-            } else {
-                var service = new google.maps.places.PlacesService(document.createElement('div'));
-                service.textSearch({
-                    query: place.name
-                }, function(results, status) {
-                    if (status == google.maps.places.PlacesServiceStatus.OK) {
-                        latitude.value = results[0].geometry.location.lat();
-                        longitude.value = results[0].geometry.location.lng();
-                    }
-                });
-            }
-        });
-    }
-    initializeAutocomplete('boyaddress', 'boylatitude', 'boylongitude');
-    initializeAutocomplete('girladdress', 'girllatitude', 'girllongitude');
-</script>
+@include('partials.google-places', ['fields' => [['id' => 'boyaddress', 'latitude' => 'boylatitude', 'longitude' => 'boylongitude'], ['id' => 'girladdress', 'latitude' => 'girllatitude', 'longitude' => 'girllongitude']]])
 
 
 <script>

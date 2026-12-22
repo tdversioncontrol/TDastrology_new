@@ -241,11 +241,7 @@
 
 
 @section('scripts')
-@php
-$apikey = DB::table('systemflag')->where('name', 'googleMapApiKey')->first();
-@endphp
-<script src="https://maps.googleapis.com/maps/api/js?key={{ $apikey->value }}&libraries=places">
-</script>
+
 <script>
     $(document).ready(function() {
         let nextPageUrl = "{{ $getAstrologer->nextPageUrl() }}";
