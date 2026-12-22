@@ -1,0 +1,44 @@
+<?php
+require __DIR__.'/../vendor/autoload.php';
+$app = require __DIR__.'/../bootstrap/app.php';
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+
+use App\Http\Controllers\Admin\TeamRoleController;
+use App\Http\Middleware\CheckPageAccess;
+use Illuminate\Auth\GenericUser;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Symfony\Component\HttpFoundation\Response;
+
+config(['database.default'=>'sqlite','database.connections.sqlite.database'=>':memory:', 'cache.default'=>'array', 'session.driver'=>'array']);
+DB::purge('sqlite');
+Schema::create('adminpages', function (Blueprint $t) { $t->increments('id'); $t->string('route'); });
+Schema::create('teammember', function (Blueprint $t) { $t->increments('id'); $t->integer('userId'); $t->integer('teamRoleId'); });
+Schema::create('teamrole', function (Blueprint $t) { $t->increments('id'); $t->string('name'); $t->timestamps(); });
+Schema::create('rolepages', function (Blueprint $t) { $t->integer('teamRoleId'); $t->integer('adminPageId'); });
+DB::table('adminpages')->insert(['id'=>5,'route'=>'customers']);
+DB::table('teammember')->insert(['userId'=>1,'teamRoleId'=>7]);
+DB::table('teamrole')->insert(['id'=>7,'name'=>'Viewer']);
+$guard=Auth::guard('web');
+$guard->setUser(new GenericUser(['id'=>1]));
+session()->start();
+session()->put('user_1_permissions',['is_team_member'=>true,'accessible_pages'=>[]]);
+$request=Request::create('/admin/customers','GET');
+$request->setRouteResolver(fn()=>new Route('GET','admin/customers',['as'=>'customers','uses'=>fn()=>null]));
+$check=fn()=> (new CheckPageAccess())->handle($request,fn()=>new Response('allowed'));
+if ($check()->getStatusCode() !== 302) throw new RuntimeException('Unselected page was allowed');
+DB::table('rolepages')->insert(['teamRoleId'=>7,'adminPageId'=>5]);
+if ($check()->getStatusCode() !== 200) throw new RuntimeException('Granted page was blocked by stale session');
+DB::table('rolepages')->where('teamRoleId',7)->delete();
+if ($check()->getStatusCode() !== 302) throw new RuntimeException('Revoked page remained accessible');
+cache()->put('side_menu_role_7','stale',3600);
+cache()->put('dashboard_access_7','stale',3600);
+$update=Request::create('/admin/editTeamRoleApi','POST',['id'=>7,'name'=>'Viewer','page'=>[['page'=>['id'=>5,'value'=>true]]]]);
+$response=(new TeamRoleController())->editTeamRoleApi($update);
+if ($response->getStatusCode() !== 302 || cache()->has('side_menu_role_7') || cache()->has('dashboard_access_7')) throw new RuntimeException('Role update failed to clear menu caches');
+if ($check()->getStatusCode() !== 200) throw new RuntimeException('Role update did not grant selected page');
+echo "Role changes refresh access immediately and clear menu caches; unselected pages remain denied.\n";
