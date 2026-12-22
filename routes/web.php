@@ -113,7 +113,7 @@ Route::post('/admin/ads-videos/edit', [AdsVideoController::class, 'editAdsVideoA
 Route::post('/admin/ads-videos/status', [AdsVideoController::class, 'videoStatusApi'])->name('videoStatusApi');
 Route::post('/admin/ads-videos/delete', [AdsVideoController::class, 'deleteVideo'])->name('deleteVideo');
 
-Route::get('get-session/{token}', [SessionController::class, 'storeSession'])->name('get-session');
+Route::post('get-session/{token}', [SessionController::class, 'storeSession'])->name('get-session');
 
 // Controller
 
