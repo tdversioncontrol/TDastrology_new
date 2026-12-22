@@ -86,6 +86,7 @@ class AstrologerController extends Controller
         }
         return view('frontend.pages.astrologer-details', [
             'getAstrologer' => $getAstrologer,
+            'isFreeAvailable' => $getAstrologer['recordList'][0]['isFreeAvailable'] ?? false,
             'getGift' => $getGift,
             'getIntakeForm' => $getIntakeForm,
             'isCallSessionavailable' => $isCallSessionavailable,
