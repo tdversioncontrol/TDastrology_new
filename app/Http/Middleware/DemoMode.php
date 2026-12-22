@@ -89,7 +89,8 @@ class DemoMode
             // These endpoints support existing-account login and the homepage's read-only intake lookup.
             $allowed = $request->isMethod('POST') && in_array($path, [
                 'api/loginAppUser', 'api/loginAppAstrologer', 'api/logout',
-                'api/chatRequest/getIntakeForm',
+                'api/chatRequest/getIntakeForm', 'api/getSystemFlag',
+                'api/validateSession', 'api/validateSessionForAstrologer',
             ], true);
         } elseif ($request->is('admin') || $request->is('admin/*')) {
             $allowed = ($isGet && in_array($name, self::ADMIN_GET, true))

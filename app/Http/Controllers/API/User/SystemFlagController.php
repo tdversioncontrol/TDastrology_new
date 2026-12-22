@@ -19,7 +19,15 @@ class SystemFlagController extends Controller
             $req['token'] = $session?->get('token');
         }
 
-        $systemFlag = SystemFlag::all();
+        // Public presentation settings only: systemflag also contains secrets.
+        // Demo callers must never receive the full configuration table.
+        $systemFlag = config('app.demo_mode')
+            ? SystemFlag::whereIn('name', [
+                'currencySymbol', 'Chatsection', 'Callsection', 'AppName', 'AdminLogo',
+                'otplessPartnerAppId', 'Gst', 'FreeKundali', 'KundaliMatching',
+                'TodayPanchang', 'Astromall', 'DailyHoroscope', 'Puja',
+            ])->get(['name', 'value'])
+            : SystemFlag::all();
 
         // ✅ Convert only image/video file paths in 'value' to full URL
         foreach ($systemFlag as $flag) {

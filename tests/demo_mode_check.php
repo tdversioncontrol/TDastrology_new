@@ -18,7 +18,7 @@ $cases = [
     [true, 'GET', '/deleteAccount', 'front.deleteAccount', 403],
     [true, 'GET', '/sendnotificationjob', null, 403],
     [true, 'POST', '/api/user/delete', null, 403],
-    [true, 'POST', '/api/getSystemFlag', null, 403],
+    [true, 'POST', '/api/getSystemFlag', null, 200],
     [true, 'GET', '/', 'front.home', 200],
     [true, 'GET', '/admin/dashboard', 'dashboard', 200],
     [true, 'GET', '/admin/tickets', 'tickets', 200],
