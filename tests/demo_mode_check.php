@@ -21,6 +21,19 @@ $cases = [
     [true, 'POST', '/api/getSystemFlag', null, 403],
     [true, 'GET', '/', 'front.home', 200],
     [true, 'GET', '/admin/dashboard', 'dashboard', 200],
+    [true, 'GET', '/admin/tickets', 'tickets', 200],
+    [true, 'GET', '/admin/course', 'CourseList-list', 200],
+    [true, 'GET', '/admin/puja-categories', 'puja-categories-list', 200],
+    [true, 'GET', '/admin/training-videos', 'getTrainingVideo', 200],
+    [true, 'GET', '/admin/admin/tds-gst/status/1/approve', 'tds-gst.status', 403],
+    [true, 'POST', '/admin/add-course', 'addCourse', 403],
+    [true, 'POST', '/admin/update-referral-settings', 'update-referral-settings', 403],
+    [true, 'GET', '/admin/customers/edit/8', 'edit-customer', 200],
+    [true, 'GET', '/admin/customers/add', 'add-customer', 200],
+    [true, 'POST', '/admin/customers', 'customers', 200],
+    [true, 'GET', '/admin/products/edit/1', 'edit-product', 200],
+    [true, 'POST', '/admin/editUserApi', 'editUserApi', 403],
+    [true, 'DELETE', '/admin/deleteUser', 'deleteUser', 403],
     [true, 'POST', '/admin/loginApi', 'loginApi', 200],
     [true, 'POST', '/verifyOTL', 'front.verifyOTL', 200],
     [true, 'POST', '/api/chatRequest/getIntakeForm', 'api.getUserIntakForm', 200],
@@ -36,6 +49,15 @@ foreach ($cases as [$enabled, $method, $uri, $name, $expected]) {
     if ($actual !== $expected) {
         fwrite(STDERR, "Failed: {$method} {$uri}, expected {$expected}, got {$actual}\n");
         exit(1);
+    }
+}
+foreach ([['GET', '/admin/customers/edit/8'], ['GET', '/admin/customers/add'], ['POST', '/admin/customers'], ['POST', '/admin/editUserApi']] as [$method, $uri]) {
+    $request = Request::create($uri, $method);
+    $route = $app['router']->getRoutes()->match($request);
+    $request->setRouteResolver(fn () => $route);
+    $expected = $uri === '/admin/editUserApi' ? 403 : 200;
+    if ($middleware->handle($request, $next)->getStatusCode() !== $expected) {
+        throw new RuntimeException("Unexpected demo guard response for {$method} {$uri}");
     }
 }
 foreach ([['GET', '/'], ['POST', '/admin/loginApi'], ['POST', '/api/chatRequest/getIntakeForm']] as [$method, $uri]) {
