@@ -1660,6 +1660,36 @@ class AstrologerController extends Controller
             $fromApp = strtolower($req->fromApp ?? 'user');
             $type = strtolower($req->type ?? 'login');
 
+            // Demo OTP requests are restricted to existing demo accounts.
+            // Registration and arbitrary-number messaging remain unavailable.
+            if (config('app.demo_mode')) {
+                $identifier = !empty($req->contactNo) ? 'contactNo' : 'email';
+                $value = $req->input($identifier);
+                $exists = false;
+                if ($type === 'login' && $fromApp === 'user') {
+                    $exists = DB::table('users')
+                        ->join('user_roles', 'users.id', '=', 'user_roles.userId')
+                        ->where('users.'.$identifier, $value)
+                        ->where('users.isDelete', false)
+                        ->where('user_roles.roleId', 3)
+                        ->exists();
+                } elseif ($type === 'login' && $fromApp === 'astrologer') {
+                    $exists = DB::table('astrologers')
+                        ->where($identifier, $value)
+                        ->where('isDelete', false)
+                        ->where('isVerified', 1)
+                        ->exists();
+                }
+                if (!$exists) {
+                    return response()->json([
+                        'error' => true,
+                        'message' => 'Only existing demo accounts can sign in.',
+                        'demo_mode' => true,
+                        'status' => 403,
+                    ], 403);
+                }
+            }
+
             // 🔹 Check for astrologer registration
             if ($fromApp === 'astrologer' && $type === 'register') {
                 if (!empty($req->contactNo)) {
