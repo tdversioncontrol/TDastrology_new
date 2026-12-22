@@ -12,7 +12,7 @@ class DemoMode
         'loginAdmin', 'login.index', 'logout', 'dashboard', 'skills', 'gifts',
         'astrologerCategories', 'report', 'horoscopeSigns', 'astroMall',
         'coupon-list', 'notifications', 'blogs', 'adsVideos', 'tnc',
-        'privacyPolicy', 'commissions', 'no.permission',
+        'privacyPolicy', 'commissions', 'no.permission', 'customers', 'banners', 'puja-list',
     ];
 
     private const WEBSITE_GET = [
@@ -56,9 +56,13 @@ class DemoMode
             return $next($request);
         }
 
-        $message = 'This action is unavailable in demo mode.';
+        $message = 'This is not allowed in the Demo Version.';
         if ($request->is('api/*') || $request->expectsJson() || $request->ajax()) {
-            return response()->json(['error' => true, 'message' => $message], 403);
+            return response()->json(['error' => true, 'message' => $message, 'demo_mode' => true], 403);
+        }
+
+        if (!$isGet && $request->is('admin/*') && $request->hasSession()) {
+            return redirect()->back()->with('demo_mode_error', $message);
         }
 
         return response($message, 403);
