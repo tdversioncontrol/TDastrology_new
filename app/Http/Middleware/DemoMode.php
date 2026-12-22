@@ -13,6 +13,13 @@ class DemoMode
         'astrologerCategories', 'report', 'horoscopeSigns', 'astroMall',
         'coupon-list', 'notifications', 'blogs', 'adsVideos', 'tnc',
         'privacyPolicy', 'commissions', 'no.permission', 'customers', 'banners', 'puja-list',
+        'add-customer', 'edit-customer', 'edit-product', 'editBlog',
+        'viewCourseChapter', 'edit-CourseChapter', 'teamRole/add', 'teamRole/edit/{id}',
+        'create.ai.astrologer', 'edit.ai.astrologer', 'create.ai.chat.bot', 'edit.ai.chat.bot',
+        'tickets', 'astrologerTickets', 'pages', 'puja-categories-list',
+        'puja-subcategories-list', 'package-list', 'puja-faq-list', 'CourseList-list',
+        'course-chapter-list', 'courseOrderList', 'kundali-prices', 'referral-settings',
+        'web-faq-list', 'getAppdesign', 'getTrainingVideo',
     ];
 
     private const WEBSITE_GET = [
@@ -46,7 +53,7 @@ class DemoMode
             ], true);
         } elseif ($request->is('admin') || $request->is('admin/*')) {
             $allowed = ($isGet && in_array($name, self::ADMIN_GET, true))
-                || ($request->isMethod('POST') && in_array($path, ['admin/login', 'admin/loginApi'], true));
+                || ($request->isMethod('POST') && in_array($path, ['admin/login', 'admin/loginApi', 'admin/customers'], true));
         } else {
             $allowed = ($isGet && in_array($name, self::WEBSITE_GET, true))
                 || ($request->isMethod('POST') && in_array($path, ['verifyOTL', 'verifyOTLAstro'], true));

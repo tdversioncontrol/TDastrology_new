@@ -14,6 +14,15 @@ return [
     |
      */
 
+    // The item ID must identify TDastrology on the license server.
+    'license_validator' => [
+        'url' => env('LICENSE_VALIDATOR_URL', 'https://license.tdcatalog.com/home/validator'),
+        'item_id' => env('LICENSE_VALIDATOR_ITEM_ID', 'tdastrology'),
+        'required' => env('LICENSE_REQUIRED', false),
+        'connect_timeout' => env('LICENSE_VALIDATOR_CONNECT_TIMEOUT', 5),
+        'timeout' => env('LICENSE_VALIDATOR_TIMEOUT', 30),
+    ],
+
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),
