@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 /** A deliberately restricted, read-only demonstration of selected pages. */
 class DemoMode
@@ -68,6 +69,15 @@ class DemoMode
     public function handle(Request $request, Closure $next)
     {
         if (!config('app.demo_mode')) {
+            return $next($request);
+        }
+
+        // Trust only the authenticated web account configured on the server.
+        $ownerId = config('app.demo_owner_user_id');
+        if (($request->is('admin') || $request->is('admin/*'))
+            && is_scalar($ownerId) && preg_match('/^[1-9][0-9]*$/D', (string) $ownerId)
+            && Auth::guard('web')->check()
+            && (string) Auth::guard('web')->id() === (string) $ownerId) {
             return $next($request);
         }
 

@@ -17,6 +17,7 @@ return [
 
     // Enable only on an isolated demo installation.
     'demo_mode' => (bool) env('DEMO_MODE', false),
+    'demo_owner_user_id' => env('DEMO_OWNER_USER_ID'),
 
     /*
      * |--------------------------------------------------------------------------
