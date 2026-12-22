@@ -408,7 +408,11 @@ dd('hello');
         }
 
         // Get system flags
-        $systemFlag = DB::table('systemflag')->get();
+        $systemFlagQuery = DB::table('systemflag');
+        if (config('app.demo_mode')) {
+            $systemFlagQuery->whereIn('name', SystemFlagController::DEMO_PUBLIC_FLAGS);
+        }
+        $systemFlag = $systemFlagQuery->get();
 
         $modifiedSystemFlag = $systemFlag->map(function ($flag) use ($user) {
             // Currency symbol adjustment
