@@ -7,6 +7,7 @@ $actions=[
  '/admin/admin/sendnotifictionmyusers', '/admin/generate-daily-horscope',
  '/admin/generate-weekly-horscope', '/admin/generate-yearly-horscope',
  '/admin/CallChatDelete', '/admin/send-user-notifications',
+ '/admin/get-session/example-token',
  '/admin/admin/tds-gst/status/1/approve',
 ];
 foreach($actions as $uri) {
