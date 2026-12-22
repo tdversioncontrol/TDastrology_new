@@ -11,6 +11,7 @@ config(['app.demo_mode' => true]);
 $middleware = new DemoMode();
 $cases = [
     ['/api/loginAppUser', 200],
+    ['/api/checkContactNoExistForUser', 200],
     ['/api/loginAppAstrologer', 200],
     ['/api/getSystemFlag', 200],
     ['/api/validateSession', 200],

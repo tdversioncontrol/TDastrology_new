@@ -91,6 +91,7 @@ class DemoMode
                 'api/loginAppUser', 'api/loginAppAstrologer', 'api/logout',
                 'api/chatRequest/getIntakeForm', 'api/getSystemFlag',
                 'api/validateSession', 'api/validateSessionForAstrologer', 'api/getProfile',
+                'api/checkContactNoExistForUser',
             ], true);
         } elseif ($request->is('admin') || $request->is('admin/*')) {
             $allowed = ($isGet && in_array($name, self::ADMIN_GET, true))
