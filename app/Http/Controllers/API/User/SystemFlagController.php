@@ -10,6 +10,11 @@ use Symfony\Component\HttpFoundation\Session\Session;
 
 class SystemFlagController extends Controller
 {
+    public const DEMO_PUBLIC_FLAGS = [
+        'currencySymbol', 'Chatsection', 'Callsection', 'AppName', 'AdminLogo',
+        'otplessPartnerAppId', 'Gst', 'FreeKundali', 'KundaliMatching',
+        'TodayPanchang', 'Astromall', 'DailyHoroscope', 'Puja',
+    ];
 
     public function getSystemFlag(Request $req)
 {
@@ -22,11 +27,7 @@ class SystemFlagController extends Controller
         // Public presentation settings only: systemflag also contains secrets.
         // Demo callers must never receive the full configuration table.
         $systemFlag = config('app.demo_mode')
-            ? SystemFlag::whereIn('name', [
-                'currencySymbol', 'Chatsection', 'Callsection', 'AppName', 'AdminLogo',
-                'otplessPartnerAppId', 'Gst', 'FreeKundali', 'KundaliMatching',
-                'TodayPanchang', 'Astromall', 'DailyHoroscope', 'Puja',
-            ])->get(['name', 'value'])
+            ? SystemFlag::whereIn('name', self::DEMO_PUBLIC_FLAGS)->get(['name', 'value'])
             : SystemFlag::all();
 
         // ✅ Convert only image/video file paths in 'value' to full URL

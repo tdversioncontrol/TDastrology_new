@@ -90,7 +90,7 @@ class DemoMode
             $allowed = $request->isMethod('POST') && in_array($path, [
                 'api/loginAppUser', 'api/loginAppAstrologer', 'api/logout',
                 'api/chatRequest/getIntakeForm', 'api/getSystemFlag',
-                'api/validateSession', 'api/validateSessionForAstrologer',
+                'api/validateSession', 'api/validateSessionForAstrologer', 'api/getProfile',
             ], true);
         } elseif ($request->is('admin') || $request->is('admin/*')) {
             $allowed = ($isGet && in_array($name, self::ADMIN_GET, true))

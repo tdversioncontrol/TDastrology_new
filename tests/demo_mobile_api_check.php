@@ -15,7 +15,7 @@ $cases = [
     ['/api/getSystemFlag', 200],
     ['/api/validateSession', 200],
     ['/api/validateSessionForAstrologer', 200],
-    ['/api/getProfile', 403],
+    ['/api/getProfile', 200],
     ['/api/user/update/1', 403],
     ['/api/user/delete', 403],
 ];
