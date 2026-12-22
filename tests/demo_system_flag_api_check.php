@@ -20,6 +20,8 @@ Schema::create('systemflag', function (Blueprint $table) {
 DB::table('systemflag')->insert([
     ['name' => 'AppName', 'value' => 'Demo App'],
     ['name' => 'AdminLogo', 'value' => 'logo.png'],
+    ['name' => 'AgoraAppId', 'value' => 'demo-public-app-id'],
+    ['name' => 'AgoraAppCertificate', 'value' => 'sensitive-certificate'],
     ['name' => 'AstrologyApiKey', 'value' => 'sensitive-test-value'],
     ['name' => 'UnknownFutureSecret', 'value' => 'another-sensitive-value'],
 ]);
@@ -31,8 +33,8 @@ if ($response->getStatusCode() !== 200) throw new RuntimeException('Settings API
 $data = $response->getData(true);
 $names = array_column($data['recordList'], 'name');
 sort($names);
-if ($names !== ['AdminLogo', 'AppName']) throw new RuntimeException('Demo settings contained unexpected fields.');
-if (str_contains($response->getContent(), 'sensitive-test-value') || str_contains($response->getContent(), 'another-sensitive-value')) throw new RuntimeException('Secret leaked.');
+if ($names !== ['AdminLogo', 'AgoraAppId', 'AppName']) throw new RuntimeException('Demo settings contained unexpected fields.');
+if (str_contains($response->getContent(), 'sensitive-test-value') || str_contains($response->getContent(), 'another-sensitive-value') || str_contains($response->getContent(), 'sensitive-certificate')) throw new RuntimeException('Secret leaked.');
 $write = Request::create('/api/user/delete', 'POST');
 if ((new DemoMode())->handle($write, fn () => response('allowed'))->getStatusCode() !== 403) throw new RuntimeException('Write API was allowed.');
 echo "Demo settings API returns public fields; secrets and write API remain blocked.\n";

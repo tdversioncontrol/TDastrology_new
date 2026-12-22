@@ -1011,6 +1011,9 @@ public function addCallRequest(Request $req)
     public function endCall(Request $req)
     {
         try {
+            if (config('app.demo_mode') && !\App\Support\DemoSessionAccess::allows('callrequest', $req->callId)) {
+                return response()->json(['error' => true, 'message' => 'Unauthorized'], 403);
+            }
             $data = $req->only(
                 'callId',
                 'totalMin'
