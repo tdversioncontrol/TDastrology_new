@@ -33,3 +33,15 @@ Laravel's scheduled horoscope, notification and cleanup jobs invoke console
 commands or controller methods directly. The TDS/GST approval route points to
 `WithdrawlController@changeStatus`, which is not present in this checkout and
 must be restored or implemented before that approval can work.
+To allow one private owner account to manage the demo installation while demo
+mode remains enabled, set `DEMO_OWNER_USER_ID` to that account's numeric `users.id`
+in the demo installation's `.env`, and run `php artisan config:clear`. Leave it
+unset to disable the exception. Use a dedicated account with a strong private
+password; never assign the shared demo account's ID. The exception applies only
+to authenticated web sessions on admin routes. Normal authentication and route
+permissions still apply. API and website requests do not inherit this exception;
+admin workflows that depend on those routes can remain blocked and require
+separate review. The visitor page allowlist remains in place; this setting does
+not make all admin pages available to demo visitors.
+
+Run `php tests/demo_owner_check.php` for the owner exception checks.
