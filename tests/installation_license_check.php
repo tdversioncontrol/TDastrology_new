@@ -2,7 +2,7 @@
 require __DIR__.'/../vendor/autoload.php';
 $app = require __DIR__.'/../bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-use App\Services\InstallationLicense;
+use App\services\InstallationLicense;
 use App\Http\Middleware\RequireInstallationLicense;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
