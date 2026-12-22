@@ -19,8 +19,18 @@ class FirestoreChatCleanup
 
     public function delete(string $projectId, string $chatId): void
     {
-        if ($projectId === '' || !ctype_digit($chatId)) {
-            throw new \InvalidArgumentException('Invalid Firestore project or chat ID.');
+        $this->deleteDocument($projectId, 'updatechat', $chatId);
+    }
+
+    public function deleteCall(string $projectId, string $callId): void
+    {
+        $this->deleteDocument($projectId, 'updatecall', $callId);
+    }
+
+    private function deleteDocument(string $projectId, string $collection, string $documentId): void
+    {
+        if ($projectId === '' || !ctype_digit($documentId)) {
+            throw new \InvalidArgumentException('Invalid Firestore project or session ID.');
         }
 
         $token = $this->tokenProvider ? call_user_func($this->tokenProvider) : $this->accessToken();
@@ -29,14 +39,14 @@ class FirestoreChatCleanup
         }
 
         $url = 'https://firestore.googleapis.com/v1/projects/' . rawurlencode($projectId)
-            . '/databases/(default)/documents/updatechat/' . rawurlencode($chatId);
+            . '/databases/(default)/documents/' . $collection . '/' . rawurlencode($documentId);
         $response = $this->client->request('DELETE', $url, [
             'headers' => ['Authorization' => 'Bearer ' . $token],
             'http_errors' => false,
         ]);
         $status = $response->getStatusCode();
         if (($status < 200 || $status >= 300) && $status !== 404) {
-            throw new \RuntimeException('Firestore chat cleanup failed with HTTP status ' . $status . '.');
+            throw new \RuntimeException('Firestore session cleanup failed with HTTP status ' . $status . '.');
         }
     }
 

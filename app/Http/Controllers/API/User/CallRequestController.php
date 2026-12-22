@@ -1010,22 +1010,43 @@ public function addCallRequest(Request $req)
 
     public function endCall(Request $req)
     {
+        $callTransactionStarted = false;
         try {
-            if (config('app.demo_mode') && !\App\Support\DemoSessionAccess::allows('callrequest', $req->callId)) {
-                return response()->json(['error' => true, 'message' => 'Unauthorized'], 403);
+            $actor = Auth::guard('api')->user();
+            if (!$actor) {
+                return response()->json(['error' => 'Unauthorized', 'status' => 401], 401);
             }
             $data = $req->only(
                 'callId',
                 'totalMin'
             );
             $validator = Validator::make($data, [
-                'callId' => 'required',
+                'callId' => 'required|integer|min:1',
                 // 'totalMin' => 'required',
             ]);
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages(), 'status' => 400], 400);
             }
 
+            DB::beginTransaction();
+            $callTransactionStarted = true;
+            $lockedCall = DB::table('callrequest')->where('id', $req->callId)->lockForUpdate()->first();
+            if (!$lockedCall) {
+                DB::rollBack();
+                $callTransactionStarted = false;
+                return response()->json(['error' => 'Call not found', 'status' => 404], 404);
+            }
+            $astrologerUserId = DB::table('astrologers')->where('id', $lockedCall->astrologerId)->value('userId');
+            if ((string) $lockedCall->userId !== (string) $actor->id && (string) $astrologerUserId !== (string) $actor->id) {
+                DB::rollBack();
+                $callTransactionStarted = false;
+                return response()->json(['error' => 'Forbidden', 'status' => 403], 403);
+            }
+            if ($lockedCall->callStatus === 'Completed') {
+                DB::commit();
+                $callTransactionStarted = false;
+                return $this->finishedCallResponse($req->callId, $lockedCall->deduction);
+            }
             $callData = DB::table('callrequest')
                 ->join('astrologers', 'astrologers.id', '=', 'callrequest.astrologerId')
                 ->join('users', 'users.id', '=', 'callrequest.userId')
@@ -1033,23 +1054,17 @@ public function addCallRequest(Request $req)
                 ->select('callrequest.*', 'users.name', 'astrologers.name as astrologerName', 'astrologers.userId as astrologerUserId')
                 ->first();
 
-            $addCallStatus = Http::withoutVerifying()->post(url('/') . '/api/addCallStatus', [
-                'token' => $req->token,
-                'status' => 'Online',
-                'astrologerId' => $callData->astrologerId
-            ])->json();
-
-            $addChatStatus = Http::withoutVerifying()->post(url('/') . '/api/addStatus', [
-                'token' => $req->token,
-                'status' => 'Online',
-                'astrologerId' => $callData->astrologerId
-            ])->json();
+            DB::table('astrologers')->where('id', $callData->astrologerId)->update([
+                'callStatus' => 'Online',
+                'callWaitTime' => null,
+                'chatStatus' => 'Online',
+                'chatWaitTime' => null,
+            ]);
 
             $id = $callData->userId;
 
             $user_country = User::where('id', $id)->where('countryCode', '=', '+91')->first(); // added by bhushan borse on 04, june 2025
             $inr_usd_conv_rate = DB::table('systemflag')->where('name', 'UsdtoInr')->select('value')->first();
-            $firebaseProjectId = DB::table('systemflag')->where('name', 'firebaseprojectId')->select('value')->first();
             $astrologercountry = Astrologer::where('id', $callData->astrologerId)->where('countryCode', '=', '+91')->first();  // added by bhushan borse on 04, june 2025
 
             $updatedAt = Carbon::parse($callData->updated_at);
@@ -1260,23 +1275,13 @@ public function addCallRequest(Request $req)
             DB::table('wallettransaction')->insert($astrologerTransaction);
             }
 
-            $apiEndpoint = "https://firestore.googleapis.com/v1/projects/" . $firebaseProjectId->value . "/databases/(default)/documents/";
-            $client = new Client();
-
-            try {
-                $response = $client->delete($apiEndpoint . "updatecall/{$req->callId}");
-            } catch (\Exception $e) {
-                return response()->json(['error' => $e->getMessage()], 500);
+            DB::commit();
+            $callTransactionStarted = false;
+            return $this->finishedCallResponse($req->callId, $deduction);
+        } catch (\Throwable $e) {
+            if ($callTransactionStarted) {
+                DB::rollBack();
             }
-
-
-
-            return response()->json([
-                'message' => 'Call Request End Successfully',
-                'status' => 200,
-                'recordList' => $deduction,
-            ], 200);
-        } catch (\Exception $e) {
             return response()->json([
                 'message' => $e->getMessage(),
                 'status' => 500,
@@ -1285,6 +1290,32 @@ public function addCallRequest(Request $req)
         }
     }
 
+    private function finishedCallResponse($callId, $deduction)
+    {
+        $cleanupFailed = false;
+        try {
+            $projectId = (string) DB::table('systemflag')->where('name', 'firebaseprojectId')->value('value');
+            (new \App\Support\FirestoreChatCleanup())->deleteCall($projectId, (string) $callId);
+        } catch (\Throwable $e) {
+            $cleanupFailed = true;
+            \Illuminate\Support\Facades\Log::error('Firestore call cleanup failed', [
+                'call_id' => $callId,
+                'error_type' => get_class($e),
+                'error' => $e instanceof \RuntimeException ? $e->getMessage() : 'Check Firebase service account and Firestore permissions.',
+            ]);
+        }
+
+        $response = [
+            'message' => 'Call Request End Successfully',
+            'status' => 200,
+            'recordList' => $deduction,
+        ];
+        if ($cleanupFailed) {
+            $response['warning'] = 'Call ended, but live call cleanup could not be completed.';
+        }
+
+        return response()->json($response, 200);
+    }
     public function rejectCallRequestFromCustomer(Request $req)
     {
         try {
