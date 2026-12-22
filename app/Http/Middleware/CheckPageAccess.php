@@ -5,7 +5,6 @@ namespace App\Http\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Route;
 use Closure;
 
 class CheckPageAccess
@@ -19,7 +18,7 @@ class CheckPageAccess
      */
     public function handle(Request $request, Closure $next)
     {
-        $routeName = Route::currentRouteName();
+        $routeName = optional($request->route())->getName();
 
         // If route has no name, we cannot check it against adminpages usually
         if (!$routeName) {
@@ -43,43 +42,15 @@ class CheckPageAccess
             return redirect()->route('login.index');
         }
 
-        // Cache team member lookup in session for performance
-        $sessionKey = 'user_' . $user->id . '_permissions';
-
-        // Get cached permissions or fetch fresh
-        $permissions = session()->get($sessionKey);
-
-        if ($permissions === null) {
-            // Check if user is a team member (restricted access)
-            $teamMember = DB::table('teammember')->where('userId', $user->id)->first();
-
-            if ($teamMember) {
-                // Fetch all accessible page IDs for this role
-                $accessiblePageIds = DB::table('rolepages')
-                    ->where('teamRoleId', $teamMember->teamRoleId)
-                    ->pluck('adminPageId')
-                    ->toArray();
-
-                $permissions = [
-                    'is_team_member' => true,
-                    'accessible_pages' => $accessiblePageIds
-                ];
-            } else {
-                // Not a team member (Super Admin)
-                $permissions = [
-                    'is_team_member' => false,
-                    'accessible_pages' => []
-                ];
-            }
-
-            // Cache in session
-            session()->put($sessionKey, $permissions);
-        }
-
-        // Check access based on cached permissions
-        if ($permissions['is_team_member']) {
-            if (!in_array($page->id, $permissions['accessible_pages'])) {
-                // If the user does NOT have access, redirect to no-permission
+        // Read the assigned role on each request so role edits and revocations
+        // apply immediately, including to users with an existing session.
+        $teamMember = DB::table('teammember')->where('userId', $user->id)->first();
+        if ($teamMember) {
+            $allowed = DB::table('rolepages')
+                ->where('teamRoleId', $teamMember->teamRoleId)
+                ->where('adminPageId', $page->id)
+                ->exists();
+            if (!$allowed) {
                 return redirect()->route('no.permission');
             }
         }

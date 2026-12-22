@@ -130,6 +130,9 @@ class TeamRoleController extends Controller
                         DB::table('rolepages')->insert($data);
                     }
                 }
+                // Menu and dashboard caches are keyed by team role.
+                cache()->forget('side_menu_role_' . $teamRole->id);
+                cache()->forget('dashboard_access_' . $teamRole->id);
                 return redirect()->route('teamRole');
             } else {
                 return redirect(LOGINPATH);
