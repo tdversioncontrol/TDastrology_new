@@ -218,7 +218,9 @@ public function deleteAppointmentApi(Request $request)
             }
 
             $userId = $user->id;
-            $id = $request->id;
+            // Accept id from body or query string (?id=X), since some clients
+            // do not send a body with DELETE requests.
+            $id = $request->input('id') ?? $request->query('id');
 
             // 🔹 Find appointment
             $appointment = DB::table('callrequest')
