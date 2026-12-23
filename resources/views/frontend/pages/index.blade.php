@@ -859,7 +859,7 @@ $(document).ready(function() {
                     <div class="owl-carousel owl-theme owl-blur owl-mobile">
                         @foreach ($liveAstrologer as $live)
                             <div class="item gif-animation-enable mb-3"
-                                style="background:url('{{ $live->profileImage ? '/' . $live->profileImage : asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}')">
+                                style="background:url('{{ $live->profileImage ? (Str::startsWith($live->profileImage, ['http://','https://']) ? $live->profileImage : '/' . $live->profileImage) : asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}')">
                                 <a @if(authcheck()) href="{{ route('front.LiveAstroDetails', ['astrologerId' => $live->astrologerId]) }}" @else data-toggle="modal" data-target="#loginSignUp" @endif"
                                     class="text-white">
                                     <div class="position-relative live-expert">
