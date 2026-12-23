@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 $dir = sys_get_temp_dir().'/td-license-test-'.bin2hex(random_bytes(6));
 mkdir($dir, 0700, true);
 $app->useStoragePath($dir);
-config(['app.url'=>'https://test.example', 'services.license_validator.required'=>true, 'services.license_validator.item_id'=>'tdastrology', 'services.license_validator.url'=>'https://example.test/validator']);
+config(['app.url'=>'https://test.example', 'services.license_validator.required'=>true, 'services.license_validator.item_id'=>'87054867', 'services.license_validator.url'=>'https://example.test/validator']);
 $license = new InstallationLicense();
 if ($license->active()) throw new RuntimeException('Missing activation accepted.');
 $guard = new RequireInstallationLicense();
@@ -19,7 +19,7 @@ if ($guard->handle(Request::create('/admin/dashboard'), $next)->getStatusCode() 
 if ($guard->handle(Request::create('/api/test'), $next)->getStatusCode() !== 403) throw new RuntimeException('API not blocked.');
 if ($guard->handle(Request::create('/install/license'), $next)->getStatusCode() !== 200) throw new RuntimeException('Activation page blocked.');
 $error = true;
-Http::fake(function () use (&$error) { return Http::response($error ? ['error'=>true, 'message'=>'Invalid key'] : ['error'=>false,'purchase_code'=>'test-code','item_id'=>'tdastrology','token'=>'test','username'=>'test'], 200); });
+Http::fake(function () use (&$error) { return Http::response($error ? ['error'=>true, 'message'=>'Invalid key'] : ['error'=>false,'purchase_code'=>'TEST-CODE','item_id'=>'87054867','token'=>'test','username'=>'test'], 200); });
 if (!$license->activate('test-code')['error'] || $license->active()) throw new RuntimeException('Invalid license accepted.');
 $error = false;
 if ($license->activate('test-code')['error'] || !$license->active()) throw new RuntimeException('Valid license rejected.');
