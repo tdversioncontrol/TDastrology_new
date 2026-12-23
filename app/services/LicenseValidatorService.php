@@ -15,6 +15,7 @@ class LicenseValidatorService
 
     public function verify(string $purchaseCode, ?string $domain = null): array
     {
+        $purchaseCode = mb_strtoupper(trim($purchaseCode));
         $url = trim((string) config('services.license_validator.url'));
         if ($url === '' || trim($purchaseCode) === '' || trim((string) config('services.license_validator.item_id')) === '') {
             throw new RuntimeException('License validation is not configured.');
@@ -41,7 +42,7 @@ class LicenseValidatorService
         if ($data['error'] === false && (
             ($data['purchase_code'] ?? null) !== $purchaseCode
             || (string) ($data['item_id'] ?? '') !== (string) config('services.license_validator.item_id')
-            || ! isset($data['token'], $data['username'])
+            || ! isset($data['token']) || ! array_key_exists('username', $data)
         )) {
             throw new RuntimeException('The license validator returned an invalid verification response.');
         }
