@@ -47,7 +47,7 @@ class HomeController extends Controller
         ->select('value')
         ->first();
 
-        $channel_name='astrowayGuruLive_'.astroauthcheck()['astrologerId'].'';
+        $channel_name='tdastrologyGuruLive_'.astroauthcheck()['astrologerId'].'';
 
         $getUserReportRequestById = Http::withoutVerifying()->post(url('/') . '/api/getUserReportRequestById', [
             'id' => $request->id,

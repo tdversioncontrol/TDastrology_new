@@ -43,7 +43,7 @@
         @if(count($productfaq)>0)
         <div id="faqs" class="section mt-4">
             <h2>Faqs</h2>
-            <div class="astroway-about  d-md-block">
+            <div class="tdastrology-about  d-md-block">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="accordion" id="faq">

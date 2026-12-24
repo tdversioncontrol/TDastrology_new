@@ -53,7 +53,7 @@
 </style>
 @section('content')
 
-<div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+<div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
     <div class="container">
         <div class="row afterLoginDisplay">
             <div class="col-md-12 d-flex align-items-center">
@@ -84,7 +84,7 @@
                         <div class="col-md-3">
                             <div class="profile-card">
                                 @php
-                                    $profileImage = !empty($astrologerFollowers['profile']) ? $astrologerFollowers['profile'] : asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/blank-profile.png');
+                                    $profileImage = !empty($astrologerFollowers['profile']) ? $astrologerFollowers['profile'] : asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/blank-profile.png');
                                 @endphp
                                 <img class="avatar" src="/{{ $profileImage }}" />&nbsp;&nbsp;
                                 <div class="profile-info">

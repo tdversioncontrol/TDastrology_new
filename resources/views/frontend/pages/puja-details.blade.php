@@ -5,7 +5,7 @@
 @endphp
 
 <main role="main" class="margin-top-header">
-    <div class="pt-1 pb-1 bg-red d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-12 d-flex align-items-center">

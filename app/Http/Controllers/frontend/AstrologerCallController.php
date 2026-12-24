@@ -32,9 +32,7 @@ class AstrologerCallController extends Controller
         $astrologerCategoryId=(int)$request->astrologerCategoryId;
         $searchTerm = $request->input('s');
 
-        $getIntakeForm = Http::withoutVerifying()->post(url('/') . '/api/chatRequest/getIntakeForm', [
-            'token' => $token,
-        ])->json();
+        $getIntakeForm = \App\Support\IntakeFormData::forUser($userId);
 
 
 

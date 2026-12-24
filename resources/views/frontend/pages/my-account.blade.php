@@ -5,7 +5,7 @@
     ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
     ->get();
 @endphp
-    <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-md-12 d-flex align-items-center">

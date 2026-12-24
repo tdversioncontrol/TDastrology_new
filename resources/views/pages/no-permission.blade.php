@@ -9,7 +9,7 @@
         <!-- BEGIN: Error Page -->
         <div class="flex flex-col lg:flex-row items-center justify-center h-screen text-center lg:text-left">
             <div class="-intro-x lg:mr-20">
-                <img alt="Access Denied" class="h-48 lg:h-80 transition-transform duration-500 hover:scale-105" src="{{ asset('public/access_denied_astroway.png') }}">
+                <img alt="Access Denied" class="h-48 lg:h-80 transition-transform duration-500 hover:scale-105" src="{{ asset('access_denied_tdastrology.png') }}">
             </div>
             <div class="mt-10 lg:mt-0">
                 <div class="intro-x text-8xl font-bold text-primary">403</div>

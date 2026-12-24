@@ -30,7 +30,7 @@
     opacity: 0.8;
 }
 
-.astroway-breadcrumbs {
+.tdastrology-breadcrumbs {
     height: 32px;
 }
 
@@ -81,29 +81,29 @@
     display: flex !important;
 }
 
-body.country-other .astroway-call-action .d-flex a {
+body.country-other .tdastrology-call-action .d-flex a {
     padding: 30px;
 }
 
 @media(min-width:768px) {
-    body.country-other .astroway-astrologers {
+    body.country-other .tdastrology-astrologers {
         margin-top: 90px;
     }
 }
 
 @media(max-width:1199px) {
-    body.country-other .astroway-call-action .d-flex a img {
+    body.country-other .tdastrology-call-action .d-flex a img {
         width: 50px;
         height: 50px;
     }
 }
 
 @media(max-width:575px) {
-    body.country-other .astroway-call-action .d-flex a {
+    body.country-other .tdastrology-call-action .d-flex a {
         padding: 8px;
     }
 
-    body.country-other .astroway-call-action p {
+    body.country-other .tdastrology-call-action p {
         font-size: 18px;
         margin-left: 10px !important;
     }
@@ -111,11 +111,11 @@ body.country-other .astroway-call-action .d-flex a {
 
 
 body.for-mobile-only>.wrapper>.header,
-body.for-mobile-only>.wrapper>.astroway-breadcrumb,
+body.for-mobile-only>.wrapper>.tdastrology-breadcrumb,
 body.for-mobile-only>.wrapper>.ds-head-body>.container,
 body.for-mobile-only>.wrapper>.ds-head-body>.astrology-services,
-body.for-mobile-only>.wrapper>.ds-head-body>.astroway-menu,
-body.for-mobile-only>.wrapper>.astroway-footer,
+body.for-mobile-only>.wrapper>.ds-head-body>.tdastrology-menu,
+body.for-mobile-only>.wrapper>.tdastrology-footer,
 body.for-mobile-only>.inmobile-bottom,
 body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.astrology-services,
 body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMobile {
@@ -422,32 +422,32 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 
 
-.astroway-menu .icon:hover>svg.chsvg,
-.astroway-menu .icon:hover>svg.chsvg circle,
-.astroway-menu .icon:hover>svg.chsvg path {
+.tdastrology-menu .icon:hover>svg.chsvg,
+.tdastrology-menu .icon:hover>svg.chsvg circle,
+.tdastrology-menu .icon:hover>svg.chsvg path {
     fill: #ffffff00;
     stroke: #fff;
 }
 
 @media(max-width:1480px) {
-    .astroway-menu .icon svg {
+    .tdastrology-menu .icon svg {
         width: 50px;
         height: 50px;
     }
 
-    .astroway-menu .icon {
+    .tdastrology-menu .icon {
         width: 70px;
         height: 70px;
     }
 
-    .astroway-menu {
+    .tdastrology-menu {
         padding-top: 10px !important;
         padding-bottom: 10px !important;
     }
 }
 
 @media(max-width:575px) {
-    .astroway-menu {
+    .tdastrology-menu {
         max-height: 115px;
     }
 }
@@ -497,26 +497,26 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 @media (max-width: 1480px) {
-    .astroway-menu {
+    .tdastrology-menu {
         padding-top: 0px !important;
         padding-bottom: 0px !important;
     }
 
 }
 
-/*.astroway-menu .icon:hover > svg.chsvg circle {
+/*.tdastrology-menu .icon:hover > svg.chsvg circle {
         fill: #ffffff00;
     }*/
 
-.astroway-banner .banner {
+.tdastrology-banner .banner {
     max-height: 340.52px;
 }
 
-.astroway-banner {
+.tdastrology-banner {
     height: 475px;
 }
 
-.astroway-banner .item {
+.tdastrology-banner .item {
     margin-top: 10px;
 }
 
@@ -892,7 +892,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         width: 40%;
     }
 
-    .astroway-banner,
+    .tdastrology-banner,
     .free-chat-banner {
         height: auto;
         background-position: right;
@@ -1200,7 +1200,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         display: block;
     }
 
-    .astroway-banner .container {
+    .tdastrology-banner .container {
         padding-left: 0 !important;
         padding-right: 0 !important;
     }
@@ -1383,7 +1383,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         font-size: 18px;
     }
 
-    .astroway-banner,
+    .tdastrology-banner,
     .free-chat-banner {
         padding-left: 0;
     }
@@ -1457,7 +1457,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     }
 
     .rs-10-banner,
-    .astroway-banner .banner {
+    .tdastrology-banner .banner {
         height: 197px;
     }
 
@@ -1565,7 +1565,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         width: 48%;
     }
 
-    .astroway-banner .container {
+    .tdastrology-banner .container {
         padding-left: 0 !important;
         padding-right: 0 !important;
     }
@@ -1742,7 +1742,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     }
 
     .rs-10-banner,
-    .astroway-banner .banner,
+    .tdastrology-banner .banner,
     .free-chat-banner .banner-image {
         height: 165px;
     }
@@ -1811,7 +1811,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     }
 }
 
-.astroway-banner .owl-theme .owl-nav.disabled+.owl-dots {
+.tdastrology-banner .owl-theme .owl-nav.disabled+.owl-dots {
     height: 26px;
 }
 
@@ -2189,8 +2189,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 @media(max-width:767px) {
 
-    /** changed for rashami video, to show the call/chat button, remove below css .astroway-call-action*/
-    .astroway-call-action {
+    /** changed for rashami video, to show the call/chat button, remove below css .tdastrology-call-action*/
+    .tdastrology-call-action {
         display: none !important;
     }
 
@@ -2484,7 +2484,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     }
 }
 
-.astroway-live-astrologers .item {
+.tdastrology-live-astrologers .item {
     box-shadow: 0 3px 6px #f3a45c24;
     border: 1px solid #f3a45c;
     border-radius: 14px;
@@ -2495,31 +2495,31 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     background-size: cover !important;
 }
 
-.astroway-live-astrologers .bg-yellow {
+.tdastrology-live-astrologers .bg-yellow {
     background: #ffb431 !important;
 }
 
-.astroway-live-astrologers .item .live-expert {
+.tdastrology-live-astrologers .item .live-expert {
     width: 200px;
     height: 300px;
 }
 
-.astroway-live-astrologers .owl-carousel.owl-blur {
+.tdastrology-live-astrologers .owl-carousel.owl-blur {
     display: flex;
     overflow-x: hidden
 }
 
-/* .astroway-live-astrologers .owl-carousel.owl-blur .item {
+/* .tdastrology-live-astrologers .owl-carousel.owl-blur .item {
         min-width: 200px;
         text-align: center;
         filter: blur(7px)
     } */
 
-.astroway-live-astrologers .top-part {
+.tdastrology-live-astrologers .top-part {
     right: 10px;
 }
 
-.astroway-live-astrologers .bottom-part {
+.tdastrology-live-astrologers .bottom-part {
     left: 0;
     bottom: 0;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.2), #000);
@@ -2527,7 +2527,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     border-bottom-right-radius: 15px
 }
 
-.astroway-live-astrologers .profile-pic {
+.tdastrology-live-astrologers .profile-pic {
     width: 42px;
     min-width: 42px;
     max-width: 42px;
@@ -2535,7 +2535,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     border-radius: 100%;
 }
 
-.astroway-live-astrologers .profile-pic img {
+.tdastrology-live-astrologers .profile-pic img {
     width: 38px !important;
     min-width: 38px !important;
     max-width: 38px !important;
@@ -2543,8 +2543,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     border-radius: 100%;
 }
 
-.astroway-live-astrologers .owl-nav .owl-next,
-.astroway-live-astrologers .owl-nav .owl-prev {
+.tdastrology-live-astrologers .owl-nav .owl-next,
+.tdastrology-live-astrologers .owl-nav .owl-prev {
     width: 35px;
     height: 35px;
     border: 1px solid #c4103f !important;
@@ -2555,7 +2555,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     position: absolute;
 }
 
-.astroway-live-astrologers .owl-nav {
+.tdastrology-live-astrologers .owl-nav {
     position: absolute;
     top: 50%;
     display: flex;
@@ -2566,12 +2566,12 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     color: #c4103f;
 }
 
-.astroway-live-astrologers .owl-nav button span {
+.tdastrology-live-astrologers .owl-nav button span {
     display: none;
 }
 
-.astroway-live-astrologers .owl-nav button.owl-prev::after,
-.astroway-live-astrologers .owl-nav button.owl-next::after {
+.tdastrology-live-astrologers .owl-nav button.owl-prev::after,
+.tdastrology-live-astrologers .owl-nav button.owl-next::after {
     content: "\f053";
     font-family: FontAwesome;
     font-size: 20px;
@@ -2581,55 +2581,55 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     top: 2px;
 }
 
-.astroway-live-astrologers .owl-theme .owl-nav [class*=owl-]:hover {
+.tdastrology-live-astrologers .owl-theme .owl-nav [class*=owl-]:hover {
     background: 0;
     color: inherit;
 }
 
-.astroway-live-astrologers .owl-nav .owl-next:focus,
-.astroway-live-astrologers .owl-nav .owl-prev:focus-visible,
-.astroway-live-astrologers .owl-nav .owl-prev:focus,
-.astroway-live-astrologers .owl-nav .owl-next:focus-visible {
+.tdastrology-live-astrologers .owl-nav .owl-next:focus,
+.tdastrology-live-astrologers .owl-nav .owl-prev:focus-visible,
+.tdastrology-live-astrologers .owl-nav .owl-prev:focus,
+.tdastrology-live-astrologers .owl-nav .owl-next:focus-visible {
     outline: 0;
 }
 
-.astroway-live-astrologers .owl-nav button.owl-next::after {
+.tdastrology-live-astrologers .owl-nav button.owl-next::after {
     content: "\f054";
 }
 
-.astroway-live-astrologers .owl-nav .owl-next {
+.tdastrology-live-astrologers .owl-nav .owl-next {
     right: -50px;
 }
 
-.astroway-live-astrologers .owl-nav .owl-prev {
+.tdastrology-live-astrologers .owl-nav .owl-prev {
     left: -50px;
 }
 
-.astroway-live-astrologers .view-more {
+.tdastrology-live-astrologers .view-more {
     width: 198px;
 }
 
-.astroway-live-astrologers .top-part .fa-circle {
+.tdastrology-live-astrologers .top-part .fa-circle {
     font-size: 7px !important;
     -webkit-animation: blink-animation 1s steps(5, start) infinite;
 }
 
 @media (min-width: 768px) {
-    .astroway-live-astrologers .owl-dots {
+    .tdastrology-live-astrologers .owl-dots {
         display: none;
     }
 }
 
 @media (max-width: 767px) {
 
-    .astroway-live-astrologers .item,
-    .astroway-live-astrologers .item .live-expert {
+    .tdastrology-live-astrologers .item,
+    .tdastrology-live-astrologers .item .live-expert {
         width: 140px;
         min-width: 140px;
         height: 180px;
     }
 
-    .astroway-live-astrologers .owl-carousel.owl-mobile {
+    .tdastrology-live-astrologers .owl-carousel.owl-mobile {
         display: flex;
         overflow-x: scroll;
         scrollbar-width: none;
@@ -2637,24 +2637,24 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 @media(max-width:575px) {
-    .astroway-live-astrologers p {
+    .tdastrology-live-astrologers p {
         font-size: 14px;
     }
 }
 
 @media(max-width:400px) {
-    .astroway-live-astrologers p {
+    .tdastrology-live-astrologers p {
         font-size: 12px;
         line-height: 18px;
     }
 
-    .astroway-live-astrologers .bottom-part {
+    .tdastrology-live-astrologers .bottom-part {
         padding-left: 0 !important;
         padding-right: 0 !important;
     }
 }
 
-.astroway-puja a {
+.tdastrology-puja a {
     border: 1px solid transparent;
     border-radius: 5px;
     transition: 0.45s;
@@ -2663,18 +2663,18 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 
 
-.astroway-puja img {
+.tdastrology-puja img {
     max-height: 190px;
 }
 
-/*.astroway-puja a:hover{
+/*.tdastrology-puja a:hover{
     border: 1px solid #c4103f;
 }
-.astroway-puja a:visited {
+.tdastrology-puja a:visited {
     border: 1px solid transparent !important;
 }*/
 
-.astroway-puja .puja-items-list .item {
+.tdastrology-puja .puja-items-list .item {
     box-shadow: 0px 3px 6px #c4103f33;
     border: 1px solid #c4103f33;
     border-radius: 14px;
@@ -2684,11 +2684,11 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 }
 
-.astroway-puja .puja-items-list .item a {
+.tdastrology-puja .puja-items-list .item a {
     display: contents;
 }
 
-.astroway-puja .puja-items-list .item .puja-button {
+.tdastrology-puja .puja-items-list .item .puja-button {
     width: 144px;
     height: 37px;
     box-shadow: 0px 3px 6px #c4103f33;
@@ -2697,7 +2697,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     margin-bottom: 15px;
 }
 
-.astroway-puja .browse-puja-btn {
+.tdastrology-puja .browse-puja-btn {
     width: 232px;
     height: 40px;
     box-shadow: 0px 3px 6px #c4103f33;
@@ -2705,8 +2705,8 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     border-radius: 33px;
 }
 
-.astroway-puja .owl-nav button.owl-prev::after,
-.astroway-puja .owl-nav button.owl-next::after {
+.tdastrology-puja .owl-nav button.owl-prev::after,
+.tdastrology-puja .owl-nav button.owl-next::after {
     font-family: FontAwesome;
     font-size: 18px;
     position: absolute;
@@ -2716,25 +2716,25 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     color: #c4103f;
 }
 
-.astroway-puja .owl-nav [class*=owl-]:hover,
-.astroway-puja .owl-nav [class*=owl-]:focus,
-.astroway-puja .owl-nav [class*=owl-]:focus-visible {
+.tdastrology-puja .owl-nav [class*=owl-]:hover,
+.tdastrology-puja .owl-nav [class*=owl-]:focus,
+.tdastrology-puja .owl-nav [class*=owl-]:focus-visible {
     background: 0;
     color: inherit;
     outline: none;
 }
 
 
-.astroway-puja .owl-nav button.owl-next::after {
+.tdastrology-puja .owl-nav button.owl-next::after {
     content: "\f054";
 }
 
-.astroway-puja .owl-nav button.owl-prev::after {
+.tdastrology-puja .owl-nav button.owl-prev::after {
     content: "\f053";
 }
 
-.astroway-puja .owl-nav .owl-next,
-.astroway-puja .owl-nav .owl-prev {
+.tdastrology-puja .owl-nav .owl-next,
+.tdastrology-puja .owl-nav .owl-prev {
     width: 30px;
     height: 30px;
     border: 1px solid #c4103f !important;
@@ -2746,11 +2746,11 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     right: -50px;
 }
 
-.astroway-puja .owl-nav .owl-next {
+.tdastrology-puja .owl-nav .owl-next {
     top: 40%;
 }
 
-.astroway-puja .owl-nav .owl-prev {
+.tdastrology-puja .owl-nav .owl-prev {
     top: 50%;
 }
 
@@ -2771,17 +2771,17 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         display: none;
     }
 
-    .astroway-puja a {
+    .tdastrology-puja a {
         width: 30%;
     }
 
-    .astroway-puja .owl-carousel {
+    .tdastrology-puja .owl-carousel {
         display: flex;
         overflow-x: scroll;
         scrollbar-width: none;
     }
 
-    .astroway-puja .item {
+    .tdastrology-puja .item {
         margin: 10px;
     }
 
@@ -2793,44 +2793,44 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 
 
-    .astroway-puja a {
+    .tdastrology-puja a {
         margin: 10px auto;
     }
 
-    .astroway-puja a:hover {
+    .tdastrology-puja a:hover {
         border: 1px solid transparent !important;
     }
 
-    .astroway-puja a:visited {
+    .tdastrology-puja a:visited {
         border: 1px solid transparent !important;
     }
 
 }
 
 @media(max-width:575px) {
-    .astroway-puja a {
+    .tdastrology-puja a {
         margin: 0 auto;
     }
 
-    .astroway-puja h1.page-heading,
+    .tdastrology-puja h1.page-heading,
     h2.heading {
         font-size: 20px !important;
     }
 
 
-    .astroway-puja a {
+    .tdastrology-puja a {
         height: 70px;
         margin-bottom: 10px;
     }
 
-    .astroway-puja .publisher img {
+    .tdastrology-puja .publisher img {
         max-height: 50px;
     }
 }
 
 @media(max-width:450px) {
 
-    .astroway-puja a {
+    .tdastrology-puja a {
         height: 70px;
         margin-bottom: 10px;
     }
@@ -2998,13 +2998,13 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 @media (min-width: 900px) and (max-width: 1199px) {
-    .astroway-customer-stories .item {
+    .tdastrology-customer-stories .item {
         height: 380px;
     }
 }
 
 /*-------------------------according stop owl carosel responsive width----------------------------*/
-.astroway-publishers a {
+.tdastrology-publishers a {
 
     border: 1px solid transparent;
     border-radius: 5px;
@@ -3012,7 +3012,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     margin: 10px;
 }
 
-.astroway-publishers .publisher {
+.tdastrology-publishers .publisher {
     background: #fff;
     display: flex;
     align-items: center;
@@ -3025,21 +3025,21 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
     border: 1px solid #f3a45c;
 }
 
-.astroway-publishers img {
+.tdastrology-publishers img {
     max-height: 90px;
 }
 
-/*.astroway-publishers a:hover{
+/*.tdastrology-publishers a:hover{
     border: 1px solid #c4103f;
 }
-.astroway-publishers a:visited {
+.tdastrology-publishers a:visited {
     border: 1px solid transparent !important;
 }*/
-/*.astroway-publishers a:hover .publisher{
+/*.tdastrology-publishers a:hover .publisher{
      box-shadow: 0px 5px 12px #f8d3dc;
 }*/
 @media(max-width:1199px) {
-    .astroway-publishers .publisher {
+    .tdastrology-publishers .publisher {
         padding: 10px;
         width: 165px;
         height: 100px;
@@ -3047,11 +3047,11 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 @media(max-width:991px) {
-    .astroway-publishers a {
+    .tdastrology-publishers a {
         width: 30%;
     }
 
-    .astroway-publishers .publisher {
+    .tdastrology-publishers .publisher {
         padding: 10px;
         width: 100%;
         height: 120px;
@@ -3060,15 +3060,15 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 
 @media(max-width:767px) {
 
-    .astroway-publishers a {
+    .tdastrology-publishers a {
         margin: 10px auto;
     }
 
-    .astroway-publishers a:hover {
+    .tdastrology-publishers a:hover {
         border: 1px solid transparent !important;
     }
 
-    .astroway-publishers a:visited {
+    .tdastrology-publishers a:visited {
         border: 1px solid transparent !important;
     }
 
@@ -3076,7 +3076,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         justify-content: space-between !important;
     }
 
-    .astroway-publishers .publisher {
+    .tdastrology-publishers .publisher {
         padding: 10px;
         width: 100%;
         height: 100px;
@@ -3084,7 +3084,7 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
 }
 
 @media(max-width:575px) {
-    .astroway-publishers a {
+    .tdastrology-publishers a {
         margin: 0 auto;
     }
 
@@ -3092,19 +3092,19 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         justify-content: space-between !important;
     }
 
-    .astroway-publishers a {
+    .tdastrology-publishers a {
         height: 70px;
         margin-bottom: 10px;
     }
 
-    .astroway-publishers .publisher {
+    .tdastrology-publishers .publisher {
         width: 100%;
         height: 100%;
         margin: 0 auto;
         margin-bottom: 10px;
     }
 
-    .astroway-publishers .publisher img {
+    .tdastrology-publishers .publisher img {
         max-height: 50px;
     }
 }
@@ -3114,19 +3114,19 @@ body.for-mobile-only>.wrapper>.ds-head-body>.ds-head-populararticle>.hideDivInMo
         justify-content: space-between !important;
     }
 
-    .astroway-publishers a {
+    .tdastrology-publishers a {
         height: 70px;
         margin-bottom: 10px;
     }
 
-    .astroway-publishers .publisher {
+    .tdastrology-publishers .publisher {
         width: 100%;
         height: 100%;
         margin: 0 auto;
         margin-bottom: 10px;
     }
 
-    .astroway-publishers .publisher img {
+    .tdastrology-publishers .publisher img {
         max-height: 50px;
     }
 }
@@ -4874,7 +4874,7 @@ body.country-other .login-footer-section .login-via-otp {
 
 
 
-.astroway-astrologers .item {
+.tdastrology-astrologers .item {
     background: #fff !important;
 }
 
@@ -5501,44 +5501,44 @@ loadGiftItems a:active,
     padding: 5px;
 }
 
-.astroway-menu .icon:hover>svg.chsvg,
-.astroway-menu .icon:hover>svg.chsvg circle,
-.astroway-menu .icon:hover>svg.chsvg path {
+.tdastrology-menu .icon:hover>svg.chsvg,
+.tdastrology-menu .icon:hover>svg.chsvg circle,
+.tdastrology-menu .icon:hover>svg.chsvg path {
     fill: #ffffff00;
     stroke: #fff;
 }
 
-/*.astroway-menu .icon:hover > svg.chsvg circle {
+/*.tdastrology-menu .icon:hover > svg.chsvg circle {
             fill: #ffffff00;
         }*/
-.astroway-menu .icon img {
+.tdastrology-menu .icon img {
     max-width: 70px;
 }
 
-.astroway-menu li {
+.tdastrology-menu li {
     margin-right: 0px !important;
 }
 
-.astroway-menu li:hover .icon.border-0.bg-pink,
-.astroway-menu .icon.border-0.bg-pink:focus,
-.astroway-menu li.active .icon.border-0.bg-pink,
-.astroway-menu li.aries .icon.border-0.bg-pink {
+.tdastrology-menu li:hover .icon.border-0.bg-pink,
+.tdastrology-menu .icon.border-0.bg-pink:focus,
+.tdastrology-menu li.active .icon.border-0.bg-pink,
+.tdastrology-menu li.aries .icon.border-0.bg-pink {
     border: 1px solid #c4103f !important;
     background-color: #fff !important;
 
 }
 
-.astroway-menu li.aries a {
+.tdastrology-menu li.aries a {
     color: #c4103f;
     text-decoration: none;
 }
 
-.astroway-menu li {
+.tdastrology-menu li {
     min-width: 70px;
 }
 
 @media(max-width:720px) {
-    .astroway-menu .icon img {
+    .tdastrology-menu .icon img {
         max-width: 50px;
     }
 }
@@ -5829,7 +5829,7 @@ hr {
 .banner-container {
     width: 100%;
     min-height: 292px;
-    background: url('/public/frontend/astrowaycdn/astroway/blog_bg.jpg') 0 0/cover no-repeat;
+    background: url('/public/frontend/tdastrologycdn/tdastrology/blog_bg.jpg') 0 0/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -6437,7 +6437,7 @@ a.post-title.h3 {
     background: #FFFFFF;
 }
 
-.astroway-astrologers {
+.tdastrology-astrologers {
     margin-top: 0px;
 }
 
@@ -6545,7 +6545,7 @@ a.post-title.h3 {
     border-bottom-right-radius: 15px;
 }
 
-#dashaspeaksplanpoup .astroway-offer-text {
+#dashaspeaksplanpoup .tdastrology-offer-text {
     font-size: 20px;
     font-weight: 600;
     margin-top: 25px;
@@ -6556,7 +6556,7 @@ a.post-title.h3 {
     margin-top: 0;
 }
 
-#dashaspeaksplanpoup .astroway-astro-plan-calc-right .btn {
+#dashaspeaksplanpoup .tdastrology-astro-plan-calc-right .btn {
     width: 100%;
     height: 60px;
     display: flex;
@@ -6571,15 +6571,15 @@ a.post-title.h3 {
 }
 
 
-#dashaspeaksplanpoup .astroway-astro-plan-calc-left p:first-child,
-#payment-form .astroway-astro-plan-calc-left p:first-child {
+#dashaspeaksplanpoup .tdastrology-astro-plan-calc-left p:first-child,
+#payment-form .tdastrology-astro-plan-calc-left p:first-child {
     padding: 8px 0;
     margin-bottom: 0;
     font-weight: 600;
     font-size: 18px;
 }
 
-#dashaspeaksplanpoup .astroway-astro-plan-calc-left .off-dis {
+#dashaspeaksplanpoup .tdastrology-astro-plan-calc-left .off-dis {
     background: #c4103f;
     margin-bottom: 0;
     color: #fff;
@@ -6588,7 +6588,7 @@ a.post-title.h3 {
     border-bottom: none;
 }
 
-#dashaspeaksplanpoup .astroway-offer-text .offer-tag {
+#dashaspeaksplanpoup .tdastrology-offer-text .offer-tag {
     background: #c4103f;
     margin-right: 30px;
     white-space: nowrap;
@@ -6598,7 +6598,7 @@ a.post-title.h3 {
     position: relative;
 }
 
-/*#dashaspeaksplanpoup .astroway-offer-text .offer-tag::before {
+/*#dashaspeaksplanpoup .tdastrology-offer-text .offer-tag::before {
             content: "";
             width: 20px;
             height: 20px;
@@ -6611,7 +6611,7 @@ a.post-title.h3 {
             z-index: 1;
         }
 
-        #dashaspeaksplanpoup .astroway-offer-text .offer-tag::after {
+        #dashaspeaksplanpoup .tdastrology-offer-text .offer-tag::after {
             content: "";
             width: 20px;
             height: 20px;
@@ -6949,24 +6949,24 @@ a.post-title.h3 {
     border: 2px solid #c4103f;
 }
 
-.astroway-astro-plan-calc-left {
+.tdastrology-astro-plan-calc-left {
     margin-bottom: 15px;
     box-shadow: 0px 0px 16px #0000001a;
     padding: 3px 15px;
     border-radius: 8px;
 }
 
-#dashaspeaksplanpoup .astroway-astro-plan-calc-right {
+#dashaspeaksplanpoup .tdastrology-astro-plan-calc-right {
     width: 70%;
     margin: 0 auto;
 }
 
-.astroway-payment-options-list-container h4 {
+.tdastrology-payment-options-list-container h4 {
     font-size: 18px;
     padding-bottom: 10px;
 }
 
-.astroway-payment-options-list {
+.tdastrology-payment-options-list {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -6977,13 +6977,13 @@ a.post-title.h3 {
     border-radius: 8px;
 }
 
-.astroway-payment-option-list {
+.tdastrology-payment-option-list {
     display: flex;
     align-items: center;
     font-weight: 600;
 }
 
-.astroway-payment-options-list img {
+.tdastrology-payment-options-list img {
     max-width: 100%;
 }
 
@@ -7020,7 +7020,7 @@ span.payment-options-icon {
     height: 67px;
 }
 
-.astroway-coupon-applied {
+.tdastrology-coupon-applied {
     color: #FFF;
     background: #56b14d;
     font-size: 10px;
@@ -7042,7 +7042,7 @@ span.payment-options-icon {
     height: auto;
 }
 
-.astroway-coupon-form button {
+.tdastrology-coupon-form button {
     font-size: 13px;
     width: 120px;
     height: 30px;
@@ -7057,7 +7057,7 @@ span.payment-options-icon {
     white-space: nowrap;
 }
 
-.astroway-coupon-form input {
+.tdastrology-coupon-form input {
     width: 200px;
     height: 30px;
     border: 1px solid #D6D6D6;
@@ -7067,20 +7067,20 @@ span.payment-options-icon {
     padding: 0 10px;
 }
 
-.astroway-coupon-form input:focus {
+.tdastrology-coupon-form input:focus {
     border: 1px solid #D6D6D6;
     outline: none;
 }
 
-.astroway-coupon-form .coupon-label {
+.tdastrology-coupon-form .coupon-label {
     font-size: 14px;
 }
 
-#astroway-apply-coupon {
+#tdastrology-apply-coupon {
     display: none;
 }
 
-/* .astroway-footer .footer {
+/* .tdastrology-footer .footer {
         display: none !important;
     } */
 
@@ -7148,23 +7148,23 @@ span.payment-options-icon {
         padding: 10px 0;
     }
 
-    .astroway-coupon-form input {
+    .tdastrology-coupon-form input {
         width: 150px;
         font-size: 12px;
         padding: 0 5px;
     }
 
-    .astroway-coupon-form button {
+    .tdastrology-coupon-form button {
         font-size: 12px;
         width: 80px;
     }
 
-    .astroway-coupon-form .coupon-label {
+    .tdastrology-coupon-form .coupon-label {
         font-size: 12px;
         white-space: nowrap;
     }
 
-    .astroway-coupon-form input::-webkit-input-placeholder {
+    .tdastrology-coupon-form input::-webkit-input-placeholder {
         font-size: 12px;
         line-height: 3;
     }
@@ -7198,7 +7198,7 @@ span.payment-options-icon {
         line-height: 36px;
     }
 
-    #dashaspeaksplanpoup .astroway-offer-text {
+    #dashaspeaksplanpoup .tdastrology-offer-text {
         font-size: 18px;
     }
 
@@ -7211,27 +7211,27 @@ span.payment-options-icon {
         padding: 12px 0;
     }
 
-    #dashaspeaksplanpoup .astroway-astro-plan-calc-right {
+    #dashaspeaksplanpoup .tdastrology-astro-plan-calc-right {
         margin-top: 20px;
     }
 
-    .astroway-coupon-form input {
+    .tdastrology-coupon-form input {
         width: 200px;
         font-size: 16px;
         padding: 0 5px;
     }
 
-    .astroway-coupon-form button {
+    .tdastrology-coupon-form button {
         font-size: 13px;
         width: 200px;
     }
 
-    .astroway-coupon-form .coupon-label {
+    .tdastrology-coupon-form .coupon-label {
         font-size: 16px;
         white-space: nowrap;
     }
 
-    .astroway-coupon-form input::-webkit-input-placeholder {
+    .tdastrology-coupon-form input::-webkit-input-placeholder {
         font-size: 15px;
         line-height: 3;
     }
@@ -7308,11 +7308,11 @@ span.payment-options-icon {
         padding: 0;
     }
 
-    .astroway-coupon-form input {
+    .tdastrology-coupon-form input {
         width: 60%;
     }
 
-    #dashaspeaksplanpoup .astroway-astro-plan-calc-right.btnfixed {
+    #dashaspeaksplanpoup .tdastrology-astro-plan-calc-right.btnfixed {
         position: fixed;
         bottom: 0;
         width: 100%;
@@ -7321,40 +7321,40 @@ span.payment-options-icon {
         z-index: 10;
     }
 
-    #dashaspeaksplanpoup .astroway-astro-plan-calc-right .btn {
+    #dashaspeaksplanpoup .tdastrology-astro-plan-calc-right .btn {
         margin-bottom: 5px;
         margin-top: 7px;
         height: 50px;
         display: block;
     }
 
-    #dashaspeaksplanpoup .astroway-astro-plan-calc-right-mob-container {
+    #dashaspeaksplanpoup .tdastrology-astro-plan-calc-right-mob-container {
         max-width: 300px;
         margin: 0 auto;
     }
 
-    .astroway-payment-options-list {
+    .tdastrology-payment-options-list {
         margin-bottom: 10px;
     }
 
-    #astroway-coupon-section {
+    #tdastrology-coupon-section {
         display: none;
     }
 
-    #astroway-apply-coupon {
+    #tdastrology-apply-coupon {
         display: block;
     }
 
-    .astroway-coupon-apply-button {
+    .tdastrology-coupon-apply-button {
         width: 35%;
     }
 
 
-    .astroway-coupon-form button {
+    .tdastrology-coupon-form button {
         width: 100%;
     }
 
-    .astroway-coupon-form .coupon-label {
+    .tdastrology-coupon-form .coupon-label {
         display: block;
         margin-bottom: 5px;
         width: 100%;
@@ -7444,7 +7444,7 @@ span.payment-options-icon {
         padding-left: 5px;
     }
 
-    #dashaspeaksplanpoup .astroway-offer-text .offer-tag {
+    #dashaspeaksplanpoup .tdastrology-offer-text .offer-tag {
         margin-right: 25px;
         padding: 8px 18px;
     }
@@ -7476,7 +7476,7 @@ span.payment-options-icon {
     }
 
     #dashaspeaksplanpoup #plan-item .pprice button,
-    #dashaspeaksplanpoup .astroway-astro-plan-calc-right .btn {
+    #dashaspeaksplanpoup .tdastrology-astro-plan-calc-right .btn {
         font-size: 14px;
         font-weight: bold;
     }
@@ -7488,11 +7488,11 @@ span.payment-options-icon {
             left: -20px;
             font-size: 10px;
         }*/
-    #dashaspeaksplanpoup .astroway-offer-text {
+    #dashaspeaksplanpoup .tdastrology-offer-text {
         display: block !important;
     }
 
-    #dashaspeaksplanpoup .astroway-offer-text .offer-tag {
+    #dashaspeaksplanpoup .tdastrology-offer-text .offer-tag {
         text-align: center;
     }
 
@@ -7502,7 +7502,7 @@ span.payment-options-icon {
     }
 
     #dashaspeaksplanpoup .bg-pink.pt-2.mt-4,
-    #dashaspeaksplanpoup .astroway-offer-text {
+    #dashaspeaksplanpoup .tdastrology-offer-text {
         margin-top: 10px !important;
     }
 
@@ -7553,15 +7553,15 @@ span.payment-options-icon {
     }
 
     #dashaspeaksplanpoup #plan-item .pprice button,
-    #dashaspeaksplanpoup .astroway-astro-plan-calc-right .btn {
+    #dashaspeaksplanpoup .tdastrology-astro-plan-calc-right .btn {
         font-size: 11px;
     }
 
-    .astroway-payment-options-list-container h4 {
+    .tdastrology-payment-options-list-container h4 {
         font-size: 14px;
     }
 
-    .astroway-payment-options-list {
+    .tdastrology-payment-options-list {
         margin-bottom: 10px;
         font-size: 12px;
         height: 45px;
@@ -7571,7 +7571,7 @@ span.payment-options-icon {
         font-size: 13px;
     }
 
-    .astroway-calc-section p {
+    .tdastrology-calc-section p {
         font-size: 14px !important;
     }
 
@@ -7595,11 +7595,11 @@ span.payment-options-icon {
         padding-left: 10px;
     }
 
-    .astroway-coupon-form button {
+    .tdastrology-coupon-form button {
         width: 100px;
     }
 
-    .astroway-coupon-form input::-webkit-input-placeholder {
+    .tdastrology-coupon-form input::-webkit-input-placeholder {
         font-size: 12px;
         line-height: 18px;
     }
@@ -7915,11 +7915,11 @@ div#invokeCheckoutPopupResponseModal::after {
     }
 }
 
-.astroway-payment-options-list {
+.tdastrology-payment-options-list {
     cursor: pointer;
 }
 
-.astroway-payment-options-list.active {
+.tdastrology-payment-options-list.active {
     box-shadow: 0px 0px 4px #c4103f6b;
 }
 
@@ -9660,7 +9660,7 @@ width: 342px !important;
 }
 
 /* Breadcrumb bar in the logo navy, main buttons in crimson */
-.astroway-breadcrumb.bg-red {
+.tdastrology-breadcrumb.bg-red {
     background: #1f1d2e !important;
 }
 

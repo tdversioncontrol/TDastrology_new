@@ -1,6 +1,6 @@
 @extends('frontend.astrologers.layout.master')
 @section('content')
-    <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-md-12 d-flex align-items-center">
@@ -22,7 +22,7 @@
 
 
 
-    <div class="astroway-menu pt-3 bg-pink">
+    <div class="tdastrology-menu pt-3 bg-pink">
         <div class="container">
             <div class="row">
                 <div class="col-sm-12">
@@ -383,7 +383,7 @@
                             class="looks-image ilook2 text-center position-relative align-items-center mr-md-3 mr-lg-4  w-100 justify-content-center">
                             <div class="looks-img-box position-relative">
                                 <img
-                                    src="{{ asset('public/frontend/astrowaycdn/astroway/web/content/images/ads/success-future.png') }}">
+                                    src="{{ asset('frontend/tdastrologycdn/tdastrology/web/content/images/ads/success-future.png') }}">
                             </div>
                         </div>
                         <span class="looks-circle size-2 tops position-absolute"></span>

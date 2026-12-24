@@ -7,7 +7,7 @@ $token = $session->get('token');
 @php
     $call_method = $callrequest->call_method ?? 'agora';
 @endphp
-<!-- <link rel="stylesheet" href="{{ asset('public/frontend/agora/index.css') }}"> -->
+<!-- <link rel="stylesheet" href="{{ asset('frontend/agora/index.css') }}"> -->
 <style>
     @media only screen and (max-width: 767px) {
 
@@ -176,7 +176,7 @@ $call_type = request()->query('call_type');
 @endphp
 @endif
 
-<div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+<div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
     <div class="container">
         <div class="row afterLoginDisplay">
             <div class="col-md-12 d-flex align-items-center">
@@ -363,7 +363,7 @@ $call_type = request()->query('call_type');
 // =============================================
 // Add this BEFORE the existing scripts in user blade file
 
-<script src="{{ asset('public/frontend/agora/AgoraRTC_N-4.20.2.js') }}"></script>
+<script src="{{ asset('frontend/agora/AgoraRTC_N-4.20.2.js') }}"></script>
 
 <script>
     // Global variables - declared once at top level
@@ -576,8 +576,8 @@ $call_type = request()->query('call_type');
 {{-- ===================== CALL SCRIPTS ===================== --}}
 @if($call_method == 'agora')
     {{-- ===================== AGORA SCRIPTS ===================== --}}
-    <!-- <script src="{{ asset('public/frontend/agora/AgoraRTC_N-4.20.2.js') }}"></script>
-    <script src="{{ asset('public/frontend/agora/index.js') }}"></script> -->
+    <!-- <script src="{{ asset('frontend/agora/AgoraRTC_N-4.20.2.js') }}"></script>
+    <script src="{{ asset('frontend/agora/index.js') }}"></script> -->
     <script>
             var callEndedAgora = false;
 

@@ -500,14 +500,14 @@
 
                         {{-- "Header Logo" from admin already includes the name and tagline; without it, the square logo and text show --}}
                         @if (optional($headerLogo)->value)
-                            <img src="{{ asset($headerLogo->value) }}" alt="{{ $appName->value }}" class="td-header-logo">
+                            <img src="{{ asset(preg_replace('~^/?public/~', '', $headerLogo->value)) }}" alt="{{ $appName->value }}" class="td-header-logo">
                         @else
-                            <img src="{{ asset($logo->value) }}" alt="{{ $appName->value }}" class="img-fluid" width="50"
+                            <img src="{{ asset(preg_replace('~^/?public/~', '', $logo->value)) }}" alt="{{ $appName->value }}" class="img-fluid" width="50"
                                 height="50">
 
-                            <div class="astroway-logo-ntext ml-2">
-                                <span class="astroway-logo-text notranslate text-nowrap">{{ $appName->value }}</span>
-                                <span class="astroway-logo-subtext notranslate">Consult Online {{ $professionTitle }}s</span>
+                            <div class="tdastrology-logo-ntext ml-2">
+                                <span class="tdastrology-logo-text notranslate text-nowrap">{{ $appName->value }}</span>
+                                <span class="tdastrology-logo-subtext notranslate">Consult Online {{ $professionTitle }}s</span>
                             </div>
                         @endif
 
@@ -517,10 +517,10 @@
 
             <div class="btn-groups d-none d-lg-flex mr-md-3">
                 <a href="{{ route('front.talkList') }}" id="callPg" class="btn btn-chat-astro other-country"><img
-                        src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/call.svg') }}"
+                        src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/call.svg') }}"
                         alt="call"> Talk To {{ $professionTitle }}</a>
                 <a href="{{ route('front.chatList') }}" id="chatPg" class="btn btn-chat-astro"><img
-                        src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/chat.svg') }}"
+                        src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/chat.svg') }}"
                         alt="chat"> Chat With {{ $professionTitle }}</a>
             </div>
 
@@ -539,7 +539,7 @@
                                 @if (authcheck()['profile'])
                                     <img src="{{ asset(authcheck()['profile']) }}" alt="User" class="img-fluid rounded" style="height: 50px;width:50px">
                                 @else
-                                    <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img.png') }}"
+                                    <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img.png') }}"
                                         alt="" class="psychic-img img-fluid" >
                                 @endif
 
@@ -555,7 +555,7 @@
                                             <img src="{{ asset(authcheck()['profile']) }}" alt="User"
                                                 class="img-fluid rounded" >
                                         @else
-                                            <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
+                                            <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
                                                 alt="User" class="img-fluid">
                                         @endif
 
@@ -791,7 +791,7 @@
                         <a class="nav-link dropdown-toggle font-weight-semi-bold nav-link-mobile" href="#"
                             id="matchingDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
                             aria-expanded="false">
-                            <img src="{{ asset($freekundali->value) }}" alt="" height="20" width="20">
+                            <img src="{{ asset(preg_replace('~^/?public/~', '', $freekundali->value)) }}" alt="" height="20" width="20">
                             Kundali
                         </a>
                         <div class="dropdown-menu" aria-labelledby="matchingDropdown">
@@ -802,47 +802,47 @@
 
                     <li class="nav-item">
                         <a class="nav-link font-weight-semi-bold nav-link-mobile"
-                            href="{{ route('front.getPanchang') }}"><img src="{{ asset($panchang->value) }}"
+                            href="{{ route('front.getPanchang') }}"><img src="{{ asset(preg_replace('~^/?public/~', '', $panchang->value)) }}"
                                 alt="" height="20" width="20"> Panchang</a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link font-weight-semi-bold nav-link-mobile"
-                            href="{{ route('front.pujaCategory') }}"><img src="{{ asset($puja->value) }}" alt=""
+                            href="{{ route('front.pujaCategory') }}"><img src="{{ asset(preg_replace('~^/?public/~', '', $puja->value)) }}" alt=""
                                 height="20" width="20"> Puja</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link font-weight-semi-bold nav-link-mobile"
                             href="{{ route('front.reportList') }}"><img
-                                src="{{ asset('public/frontend/homeimage/menu-icons/reports.png') }}" alt=""
+                                src="{{ asset('frontend/homeimage/menu-icons/reports.png') }}" alt=""
                                 height="20" width="20"> Reports</a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link font-weight-semi-bold nav-link-mobile"
-                            href="{{ route('front.horoScope') }}"><img src="{{ asset($daily_horoscope->value) }}"
+                            href="{{ route('front.horoScope') }}"><img src="{{ asset(preg_replace('~^/?public/~', '', $daily_horoscope->value)) }}"
                                 alt="" height="20" width="20"> Horoscope</a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link font-weight-semi-bold nav-link-mobile"
-                            href="{{ route('front.getproducts') }}"><img src="{{ asset($shop->value) }}" alt=""
+                            href="{{ route('front.getproducts') }}"><img src="{{ asset(preg_replace('~^/?public/~', '', $shop->value)) }}" alt=""
                                 height="20" width="20"> Shop</a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link font-weight-semi-bold nav-link-mobile"
-                            href="{{ route('front.getBlog') }}"><img src="{{ asset($blog->value) }}" alt=""
+                            href="{{ route('front.getBlog') }}"><img src="{{ asset(preg_replace('~^/?public/~', '', $blog->value)) }}" alt=""
                                 height="20" width="20">Blog</a>
                     </li>
 
                     <li class="nav-item d-lg-none mb-2 mt-2 text-center">
                         <a href="{{ route('front.talkList') }}" id="callPg"
                             class="btn btn-chat other-country"><img
-                                src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/call.svg') }}"
+                                src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/call.svg') }}"
                                 alt="call"> Talk To {{ $professionTitle }}</a>
                         <a href="{{ route('front.chatList') }}" id="chatPg" class="btn btn-chat"><img
-                                src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/chat.svg') }}"
+                                src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/chat.svg') }}"
                                 alt="chat"> Chat With {{ $professionTitle }}</a>
                     </li>
                 </ul>
@@ -1074,8 +1074,8 @@
                                 </div>
                                 <div class="text-center">
                                     <p>Download Our App For Better Experience</p>
-                                    <a href="{{$playstore->value}}" class="mt-2"><img src="{{asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/google-play.png')}}" alt="google-play" class="mt-2 img-fluid" width="183" height="54" loading="lazy"></a>
-                                    <a href="{{$appstore->value}}"><img src="{{asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/app-store.png')}}" alt="google-play" class="img-fluid mt-2" width="183" height="54" loading="lazy"></a>
+                                    <a href="{{$playstore->value}}" class="mt-2"><img src="{{asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/google-play.png')}}" alt="google-play" class="mt-2 img-fluid" width="183" height="54" loading="lazy"></a>
+                                    <a href="{{$appstore->value}}"><img src="{{asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/app-store.png')}}" alt="google-play" class="img-fluid mt-2" width="183" height="54" loading="lazy"></a>
                                   </div>
                             </div>
                         </div>
@@ -1445,7 +1445,7 @@ function editMobileNumber() {
 
                             // Check if the notification is new
                             if (notification.id > lastProcessedId) {
-                                playSound("{{ asset('public/sound/livechat-129007.mp3') }}");
+                                playSound("{{ asset('sound/livechat-129007.mp3') }}");
                                 localStorage.setItem('lastProcessedId', notification.id);
                                 lastProcessedId = notification.id;
                             }

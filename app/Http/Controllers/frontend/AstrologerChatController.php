@@ -37,9 +37,7 @@ class AstrologerChatController extends Controller
 
         $getAstrologerCategory = AstrologerCategory::where('isActive', 1)->get();
 
-        $getIntakeForm = Http::withoutVerifying()->post(url('/') . '/api/chatRequest/getIntakeForm', [
-            'token' => $token,
-        ])->json();
+        $getIntakeForm = \App\Support\IntakeFormData::forUser($userId);
 
 
         // Check if user is eligible for free chat
