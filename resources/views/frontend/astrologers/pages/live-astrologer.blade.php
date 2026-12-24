@@ -487,8 +487,7 @@
                         @if (astroauthcheck())
                             var accountName = "{{ astroauthcheck()['name'] }}";
                             @if(astroauthcheck()['profile'])
-                            var imageUrl = "{{ url('/') }}" +
-                                "/{{ astroauthcheck()['profile'] }}";
+                            var imageUrl = @json(asset(astroauthcheck()['profile']));
                             @else{
                                 var imageUrl = "{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
                             }

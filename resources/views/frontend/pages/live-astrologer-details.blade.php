@@ -572,8 +572,7 @@
                         @if (authcheck())
                             var accountName = "{{ authcheck()['name']?:'User' }}";
                             @if(authcheck()['profile'])
-                            var imageUrl = "{{ url('/') }}" +
-                                "/{{ authcheck()['profile'] }}";
+                            var imageUrl = @json(asset(authcheck()['profile']));
                             @else{
                                 var imageUrl = "{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
                             }
