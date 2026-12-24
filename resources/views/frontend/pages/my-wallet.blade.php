@@ -7,7 +7,7 @@
 </style>
 @section('content')
 
-    <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-md-12 d-flex align-items-center">
@@ -41,7 +41,7 @@
                         <div class="d-flex align-items-center">
                             <div class="row flex-nowrap align-items-center">
                                 <div class="col-auto pr-0">
-                                    <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/Payment.svg') }}"
+                                    <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/Payment.svg') }}"
                                         alt="Wallet">
                                 </div>
                                 <div class="col-auto pr-0">

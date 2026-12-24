@@ -25,7 +25,7 @@
 </style>
 
 <main role="main" class="margin-top-header">
-    <div class="pt-1 pb-1 bg-red d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-12 d-flex align-items-center">
@@ -100,7 +100,7 @@
 
                 <div class="footer mt-5 text-center">
                     <!-- Image above the text -->
-                    <img src="{{ asset('public/frontend/homeimage/360.png') }}" alt="Completion Image" class="mb-3" style="max-width: 150px;">
+                    <img src="{{ asset('frontend/homeimage/360.png') }}" alt="Completion Image" class="mb-3" style="max-width: 150px;">
                     <div class="message font-30 text-success font-weight-bold">Puja has been finished !</div>
                 </div>
             </div>

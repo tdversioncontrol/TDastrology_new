@@ -279,9 +279,9 @@
                         <div class="d-flex align-items-center ml-2">
                             <img src="{{ asset($logo->value) }}" alt="{{ $appName->value }}" class="img-fluid" width="50"
                                 height="50">
-                            <div class="astroway-logo-ntext ml-2">
-                                <span class="astroway-logo-text notranslate">{{ $appName->value }}</span>
-                                {{-- <span class="astroway-logo-subtext notranslate">Consult Online {{ $professionTitle }}s Anytime</span> --}}
+                            <div class="tdastrology-logo-ntext ml-2">
+                                <span class="tdastrology-logo-text notranslate">{{ $appName->value }}</span>
+                                {{-- <span class="tdastrology-logo-subtext notranslate">Consult Online {{ $professionTitle }}s Anytime</span> --}}
                             </div>
                         </div>
                     </a>
@@ -368,7 +368,7 @@
                                 <img src="{{ asset($user->profileImage) }}" alt="User"
                                     class="img-fluid rounded" style="height: 50px;width:50px">
                                 @else
-                                <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img.png') }}"
+                                <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img.png') }}"
                                     alt="" class="psychic-img img-fluid rounded">
                                 @endif
 
@@ -390,7 +390,7 @@
                                             <img src="{{ asset($user->profileImage) }}" alt="User"
                                                 class="img-fluid astrostory rounded-circle">
                                             @else
-                                            <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
+                                            <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
                                                 alt="User" class="img-fluid astrostory rounded-circle">
                                             @endif
                                             <i class="fa-solid fa-circle-plus position-absolute"
@@ -403,7 +403,7 @@
                                             <img src="{{ asset($user->profile) }}" alt="User"
                                                 class="img-fluid rounded">
                                             @else
-                                            <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
+                                            <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
                                                 alt="User" class="img-fluid rounded">
                                             @endif
                                             <i class="fa-solid fa-circle-plus position-absolute"
@@ -1144,7 +1144,7 @@ setInterval(function () {
 
                 // Check if the notification is new and play sound
                 if (notification.id > lastProcessedId ) {
-                    playSound("{{ asset('public/sound/livechat-129007.mp3') }}");
+                    playSound("{{ asset('sound/livechat-129007.mp3') }}");
                     lastProcessedId = notification.id; // Update the lastProcessedId
                     localStorage.setItem('lastProcessedId', lastProcessedId); // Save to localStorage
                 }
@@ -1244,7 +1244,7 @@ setInterval(function () {
 
                 if (!astrologerProfile) {
                     astrologerProfile =
-                        'public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png';
+                        'public/frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png';
                 }
                 // Make an AJAX request to get the stories
                 $.ajax({

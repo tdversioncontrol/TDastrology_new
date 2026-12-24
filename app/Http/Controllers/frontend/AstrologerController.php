@@ -36,9 +36,7 @@ class AstrologerController extends Controller
 
 
 
-        $getIntakeForm = Http::withoutVerifying()->post(url('/') . '/api/chatRequest/getIntakeForm', [
-            'token' => $token,
-        ])->json();
+        $getIntakeForm = \App\Support\IntakeFormData::forUser($userId);
 
         $getfollower = DB::table('astrologer_followers')
                 ->where('userId', '=', $userId)

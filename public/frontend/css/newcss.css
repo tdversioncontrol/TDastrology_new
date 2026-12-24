@@ -32,12 +32,12 @@
     margin-left: 10px;
 }
 
-.astroway-logo-text {
+.tdastrology-logo-text {
     font-weight: bold;
     color: orange;
 }
 
-.astroway-logo-subtext {
+.tdastrology-logo-subtext {
     font-size: 0.8rem;
     color: #666;
 }
@@ -52,7 +52,7 @@
 }
 
 @media (max-width: 576px) {
-    .astroway-logo-ntext {
+    .tdastrology-logo-ntext {
         display: block;
     }
 
@@ -619,7 +619,7 @@
     background: linear-gradient(90deg, #fff3e2 0%, #fde8ed 100%);
 }
 
-.astroway-astrologers .item{
+.tdastrology-astrologers .item{
     border: 1px solid #212529 !important;
 }
 .bg-gray{

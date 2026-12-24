@@ -148,13 +148,13 @@
             @if($getAstrologer['recordList'][0]['profileImage'])
                 var astroprofile = "{{ asset($getAstrologer['recordList'][0]['profileImage']) }}";
             @else
-                var astroprofile = "{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
+                var astroprofile = "{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
             @endif
 
             @if(authcheck()['profile'])
             var userprofile="{{ asset(authcheck()['profile']) }}";
             @else
-            var userprofile="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
+            var userprofile="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
             @endif
 
             if (message.isEndMessage == true) {

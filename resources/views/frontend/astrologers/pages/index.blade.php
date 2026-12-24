@@ -137,7 +137,7 @@ select option {
      use Illuminate\Support\Facades\DB;
      $getAstrologer=DB::table('astrologers')->where('id',astroauthcheck()['astrologerId'])->first();
      $assetBase = asset('');
-     $blankProfile = asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/blank-profile.png');
+     $blankProfile = asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/blank-profile.png');
 @endphp
 
 
@@ -196,7 +196,7 @@ select option {
                                     @if($request['profile'])
                                     <img src="{{ asset($request['profile']) }}" class="rounded-circle img-fluid" style="height: 70px;width:110px" alt="Avatar">
                                     @else
-                                    <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/blank-profile.png') }}" class="rounded-circle img-fluid" style="height: 100% !important;" alt="Avatar">
+                                    <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/blank-profile.png') }}" class="rounded-circle img-fluid" style="height: 100% !important;" alt="Avatar">
                                     @endif
                                 </div>
                                 <div class="d-flex flex-column">
@@ -244,7 +244,7 @@ select option {
                                     @if($request['profile'])
                                     <img src="{{ asset($request['profile']) }}" class="rounded-circle img-fluid" style="height: 70px;width:110px" alt="Avatar">
                                     @else
-                                    <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/blank-profile.png') }}" class="rounded-circle img-fluid" style="height: 100% !important;" alt="Avatar">
+                                    <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/blank-profile.png') }}" class="rounded-circle img-fluid" style="height: 100% !important;" alt="Avatar">
                                     @endif                                </div>
                                 <div class="d-flex flex-column">
                                     <span>{{$request['name']?:'User' }}</span>

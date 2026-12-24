@@ -180,7 +180,7 @@
                             @if($req->pdf_link!=null)
                             <td class="text-center">
                                 <div class="flex justify-center items-center">
-                                    <a class="flex items-center mr-3 text-success" href="{{asset('public/'.$req->pdf_link)}}" target="_blank">
+                                    <a class="flex items-center mr-3 text-success" href="{{asset(''.$req->pdf_link)}}" target="_blank">
                                         <i data-lucide="download" class="w-4 h-4 mr-1"></i>DownloadFile
                                     </a>
                                 </div>

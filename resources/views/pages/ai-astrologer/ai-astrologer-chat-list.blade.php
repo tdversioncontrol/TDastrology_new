@@ -46,7 +46,7 @@ $token = $session->get('token');
     </button>
   </div>
 
-<div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+<div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
     <div class="container">
         <div class="row afterLoginDisplay">
             <div class="col-md-12 d-flex align-items-center">
@@ -78,7 +78,7 @@ $token = $session->get('token');
                             </div>
                             {{-- <div class="d-flex align-items-center justify-content-end w-100">
                                 <a class="btn btn-chat shadow-md mr-2 mt-10 d-inline checkBalance" id="checkBalance">
-                                    <img src="http://localhost/astroway-pro-backend/public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/ai.png" width="20" height="20" alt="">
+                                    <img src="http://localhost/tdastrology-pro-backend/public/frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/ai.png" width="20" height="20" alt="">
                                     Master AI Astro Chat
                                 </a>
                             </div> --}}
@@ -141,7 +141,7 @@ $token = $session->get('token');
                                     <img src="{{ asset($astro->image) }}"width="80" height="80"
                                     style="border-radius:50%;" loading="lazy">
                                     @else
-                                    <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
+                                    <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
                                     width="80" height="80" style="border-radius:50%;">
                                     @endif
                                 </div>

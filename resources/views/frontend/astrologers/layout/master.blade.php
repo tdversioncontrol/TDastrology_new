@@ -38,14 +38,14 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/fonts/fontawesome-webfont.woff2?v=4.7.0"
         type="font/woff2" crossorigin />
 
-    <link rel="stylesheet" href="{{ asset('public/frontend/css/app.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('public/frontend/css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/app.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/app.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 
-    <link href="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/css/font/stylesheet.css') }}"
+    <link href="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/css/font/stylesheet.css') }}"
         rel="stylesheet" />
 
 
@@ -55,10 +55,10 @@
     </noscript>
 
     <link rel="stylesheet"
-        href="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/css/carousel/owl.carousel.min.css') }}">
+        href="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/css/carousel/owl.carousel.min.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/css/carousel/owl.carousel.css') }}">
-    <link href="{{ asset('public/frontend/select2/npm/select2@4.1.0-rc.0/dist/css/select2.min.css') }}"
+        href="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/css/carousel/owl.carousel.css') }}">
+    <link href="{{ asset('frontend/select2/npm/select2@4.1.0-rc.0/dist/css/select2.min.css') }}"
         rel="stylesheet" />
 
 
@@ -66,10 +66,10 @@
         integrity="sha512-OWGg8FcHstyYFwtjfkiCoYHW2hG3PDWwdtczPAPUcETobBJOVCouKig8rqED0NMLcT9GtE4jw6IT1CSrwY87uw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <script src="{{ asset('public/build/assets/jquery.min.js') }}"></script>
+    <script src="{{ asset('build/assets/jquery.min.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-    <link rel="stylesheet" href="{{ asset('public/frontend/css/newcss.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/newcss.css') }}">
 
     <link rel="preload" href="https://translate.google.com/translate_a/element.js?cb=googleTranslateInit" as="script">
 	<style>
@@ -97,23 +97,23 @@
 
 
 <script
-    src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/js/carousel/owl.carousel.min.js') }}">
+    src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/js/carousel/owl.carousel.min.js') }}">
 </script>
-<script src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/js/carousel/owl.carousel.js') }}">
+<script src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/js/carousel/owl.carousel.js') }}">
 </script>
-<script src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/js/popper.min.js') }}"></script>
+<script src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/js/popper.min.js') }}"></script>
 
 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-<script async src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/js/bootstrap.min.js') }}">
+<script async src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/js/bootstrap.min.js') }}">
 </script>
-<script async src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/js/popper.min.js') }}">
+<script async src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/js/popper.min.js') }}">
 </script>
-<script async src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/js/momentum.js') }}"></script>
-<script async src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/js/bootstrap-datepicker.min.js') }}">
+<script async src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/js/momentum.js') }}"></script>
+<script async src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/js/bootstrap-datepicker.min.js') }}">
 </script>
-<script async src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/js/js.cookie.min.js') }}"></script>
-<script async src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/bundle/js/AfterLoginJs.js') }}">
+<script async src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/js/js.cookie.min.js') }}"></script>
+<script async src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/bundle/js/AfterLoginJs.js') }}">
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.8/sweetalert2.min.js"
     integrity="sha512-FbWDiO6LEOsPMMxeEvwrJPNzc0cinzzC0cB/+I2NFlfBPFlZJ3JHSYJBtdK7PhMn0VQlCY1qxflEG+rplMwGUg=="
@@ -121,7 +121,7 @@
 
 
 
-<script src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/js/duDatepicker.js') }}"></script>
+<script src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/js/duDatepicker.js') }}"></script>
 
 
 @php
@@ -190,10 +190,10 @@ function googleTranslateInit() {
     @php
         $astrologerId = astroauthcheck()['astrologerId'];
         $assetBase = asset('');
-        $blankProfile = asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/blank-profile.png');
+        $blankProfile = asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/blank-profile.png');
     @endphp
     <!-- Global Notification Sound -->
-    <audio id="global-notification-sound" src="{{ asset('public/sound/ringtone-126505.mp3') }}" loop></audio>
+    <audio id="global-notification-sound" src="{{ asset('sound/ringtone-126505.mp3') }}" loop></audio>
 
     <script>
         $(document).ready(function() {

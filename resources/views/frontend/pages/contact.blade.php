@@ -12,7 +12,7 @@
             <div class="row pt-3 pt-md-5 justify-content-between inpage mt-4">
                 <div class="col-12 col-md-6 text-left">
                     <h2 class="font22 weight500">{!!$appName->value!!}</h2>
-                    <span class="astroway-logo-subtext">Consult Online {{ucfirst($professionTitle)}} Anytime</span>
+                    <span class="tdastrology-logo-subtext">Consult Online {{ucfirst($professionTitle)}} Anytime</span>
                     <p class="font14 mb-4">
                         {!!$siteaddress!!}
                     </p>

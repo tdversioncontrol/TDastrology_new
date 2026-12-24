@@ -398,7 +398,7 @@
             </div>
         </div>
 
-    <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-md-12 d-flex align-items-center">
@@ -438,7 +438,7 @@
                                     @if($getAstrologer['recordList'][0]['profileImage'])
                                     <img width="40" height="40" class="rounded-circle mr-1" src="{{ Str::startsWith($getAstrologer['recordList'][0]['profileImage'], ['http://','https://']) ? $getAstrologer['recordList'][0]['profileImage'] : $getAstrologer['recordList'][0]['profileImage'] }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="Astro Image" />
                                     @else
-                                    <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
+                                    <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
                                         class="rounded-circle mr-1" alt="Sharon Lessman" width="40" height="40">
                                     @endif
                                 </div>
@@ -891,13 +891,13 @@
             @if($getAstrologer['recordList'][0]['profileImage'])
                 var astroprofile = "{{ asset($getAstrologer['recordList'][0]['profileImage']) }}";
             @else
-                var astroprofile = "{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
+                var astroprofile = "{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
             @endif
 
             @if(authcheck()['profile'])
             var userprofile="{{ asset(authcheck()['profile']) }}";
             @else
-            var userprofile="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
+            var userprofile="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
             @endif
 
             if (message.isEndMessage == true) {

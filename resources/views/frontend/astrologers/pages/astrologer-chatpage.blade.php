@@ -353,7 +353,7 @@
         @endphp
     @endif
 
-    <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-md-12 d-flex align-items-center">
@@ -504,7 +504,7 @@
                                         <img src="{{ asset($getUser['recordList'][0]['profile']) }}" class="rounded-circle mr-1"
                                             alt="{{ $getUser['recordList'][0]['name'] ?? 'User' }}" width="40" height="40">
                                     @else
-                                        <img src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
+                                        <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}"
                                             class="rounded-circle mr-1" alt="User" width="40" height="40">
                                     @endif
                                 </div>
@@ -553,7 +553,7 @@
                                         @if (!astroauthcheck()) data-target="#loginSignUp" @else data-target="#gift_popup" @endif
                                         class="btn btn-raised  waves-effect waves-light ml-2  d-flex align-items-center justify-content-center"
                                         id="send_gift">
-                                        <img src="{{ asset('public/frontend/homeimage/shareproduct.png') }}"
+                                        <img src="{{ asset('frontend/homeimage/shareproduct.png') }}"
                                             style="height: 25px" alt="">
                                     </a>
                                     <div class="input-group-append">
@@ -1010,14 +1010,14 @@ function copyPujaReferralLink(pujaId, userId, astrologerId, referralLink) {
                 var astroprofile = "{{ asset(astroauthcheck()->profileImage) }}";
             @else
                 var astroprofile =
-                    "{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
+                    "{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
             @endif
 
             @if (isset($getUser['recordList'][0]['profile']) && $getUser['recordList'][0]['profile'])
                 var userprofile = "{{ asset($getUser['recordList'][0]['profile']) }}";
             @else
                 var userprofile =
-                    "{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
+                    "{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/user-img-new.png') }}";
             @endif
 
             if (message.isEndMessage == true) {

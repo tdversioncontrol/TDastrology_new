@@ -1,6 +1,6 @@
 @extends('frontend.astrologers.layout.master')
 @section('content')
-    <div class="pt-1 pb-1 bg-red d-none d-md-block astroway-breadcrumb">
+    <div class="pt-1 pb-1 bg-red d-none d-md-block tdastrology-breadcrumb">
         <div class="container">
             <div class="row afterLoginDisplay">
                 <div class="col-md-12 d-flex align-items-center">
@@ -69,19 +69,19 @@
                                                 <div class="row">
                                                     <div class="col-sm-12 pb-2 text-right">
                                                         <img
-                                                            src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/images/pay-safely.png') }}">
+                                                            src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/images/pay-safely.png') }}">
                                                     </div>
                                                 </div>
                                                 <div
-                                                    class="astroway-astro-plan-calc justify-content-between align-items-center">
+                                                    class="tdastrology-astro-plan-calc justify-content-between align-items-center">
                                                     <div class="row">
                                                         <div class="col-sm-12">
 
-                                                            <div class="astroway-astro-plan-calc-left">
+                                                            <div class="tdastrology-astro-plan-calc-left">
                                                                 <form id="prcdtopayform">
 
 
-                                                                    <div class="astroway-calc-section">
+                                                                    <div class="tdastrology-calc-section">
                                                                         <p class="font-weight-bold border-bottom">Your
                                                                             Order</p>
                                                                         <p
@@ -120,7 +120,7 @@
                                                                         <div class="p-2 align-items-center total-cashback-amount position-relative d-flex"
                                                                             id="total-cashback-amount">
                                                                             <img
-                                                                                src="{{ asset('public/frontend/astrowaycdn/dashaspeaks/web/content/astroway/images/cashback-icon.svg') }}">
+                                                                                src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/cashback-icon.svg') }}">
                                                                             <span class="ml-3">
                                                                                 <span class="d-block font-14">
                                                                                     <span id="extracashback"
@@ -144,9 +144,9 @@
                                                                         {{-- <span id="gatewayPrice"
                                                                             class="total_plan_amount_with_gst ml-2">{{$currency['value']}}{{ number_format($selectedamount['amount'] + $selectedamount['amount'] * ($gstvalue['value'] / 100), 2) }}</span> --}}
 
-                                                                        <div class="astroway-astro-plan-calc-right">
+                                                                        <div class="tdastrology-astro-plan-calc-right">
                                                                             <div
-                                                                                class="astroway-astro-plan-calc-right-mob-container mt-3">
+                                                                                class="tdastrology-astro-plan-calc-right-mob-container mt-3">
 
                                                                                 <input type="button" class="btn btn-block"  id="proceedbtn" value="Proceed To Pay {{ $currency['value'] }}{{ number_format($selectedamount['amount'] + $selectedamount['amount'] * ($gstvalue['value'] / 100), 2) }}">
 
