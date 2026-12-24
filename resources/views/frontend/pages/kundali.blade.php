@@ -555,7 +555,9 @@
 @endsection
 
 @section('scripts')
-@php($apikey = \Illuminate\Support\Facades\DB::table('systemflag')->where('name', 'googleMapApiKey')->value('value'))
+@php
+    $apikey = \Illuminate\Support\Facades\DB::table('systemflag')->where('name', 'googleMapApiKey')->value('value');
+@endphp
 @include('partials.google-places', ['fields' => [['id' => 'address', 'latitude' => 'latitude', 'longitude' => 'longitude']]])
 <script>
     var input = document.getElementById('address');
