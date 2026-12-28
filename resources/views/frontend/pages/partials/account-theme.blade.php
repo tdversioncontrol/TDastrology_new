@@ -293,4 +293,42 @@
     .wrapper.pg-front-walletRecharge #dashaspeaksplanpoup p.bg-pink.normal-offer-ribbon-outer { background: #1d1533 !important; color: #c9c3dc !important; }
     .wrapper.pg-front-walletRecharge #dashaspeaksplanpoup div.bg-pink { background: transparent !important; }
     .wrapper.pg-front-walletRecharge .payment-icons-section .container { padding-inline: 1rem; }
+
+    /* ===== kundali matching ===== */
+    .wrapper.pg-front-kundaliMatch .cat-pages .col-sm-12 > .row > div.col-12.mb-4:first-child { columns: auto; }
+    .wrapper.pg-front-kundaliMatch .col-12 > p.text-center, .wrapper.pg-front-kundaliMatch .col-12 p.pt-3.text-center, .wrapper.pg-front-kundaliMatch .col-12 > div > p.text-center, .wrapper.pg-front-kundaliMatch h2.text-center, .wrapper.pg-front-kundaliMatch h2.heading.text-center { text-align: left !important; }
+    .wrapper.pg-front-kundaliMatch .show-shadow-rounded-main form .show-shadow-rounded { border: 1px solid #e6e0ea; border-radius: 14px; box-shadow: none !important; flex: 0 0 calc(50% - .5rem); max-width: calc(50% - .5rem); margin: .75rem 0 0; }
+    .wrapper.pg-front-kundaliMatch .show-shadow-rounded-main form > .row { margin: 0; justify-content: space-between; }
+    .wrapper.pg-front-kundaliMatch .astrology-services .mb-3 .col-12 { padding-inline: 0; }
+    .wrapper.pg-front-kundaliMatch .astrology-services .looks-1 { width: 100%; max-width: none; border-radius: 18px; justify-content: space-between; }
+    @media (max-width: 767px) { .wrapper.pg-front-kundaliMatch .show-shadow-rounded-main form .show-shadow-rounded { flex-basis: 100%; max-width: 100%; } }
+
+    /* form: titled panels, one button under both */
+    .wrapper.pg-front-kundaliMatch .show-shadow-rounded-main { box-shadow: none !important; }
+    .wrapper.pg-front-kundaliMatch .show-shadow-rounded-main > h3 { display: none !important; }
+    .wrapper.pg-front-kundaliMatch #kundalimatchForm { position: relative; padding: .5rem 1.25rem 5rem !important; font-size: .9rem !important; }
+    .wrapper.pg-front-kundaliMatch #kundalimatchForm > .row, .wrapper.pg-front-kundaliMatch #kundalimatchForm .show-shadow-rounded, .wrapper.pg-front-kundaliMatch #kundalimatchForm .show-shadow-rounded .row { position: static !important; }
+    .wrapper.pg-front-kundaliMatch #kundalimatchForm .show-shadow-rounded { padding-inline: 1.25rem; }
+    .wrapper.pg-front-kundaliMatch #kundalimatchForm .col-12:has(> div > #showKundalimatchbtn) { position: absolute; left: 0; right: 0; bottom: .75rem; text-align: center !important; padding-top: 0 !important; }
+    .wrapper.pg-front-kundaliMatch #showKundalimatchbtn, .wrapper.pg-front-kundaliMatch #kundalimatchloaderbtn { min-width: 240px; }
+    @media (min-width: 768px) {
+        .wrapper.pg-front-kundaliMatch #kundalimatchForm .show-shadow-rounded::before { display: block; font-size: 1.15rem; font-weight: 700; color: #1d1533; margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid #e6e0ea; }
+        .wrapper.pg-front-kundaliMatch #kundalimatchForm .col-md-6:nth-of-type(2)::before { content: "Boy's details"; }
+        .wrapper.pg-front-kundaliMatch #kundalimatchForm .col-md-6:nth-of-type(4)::before { content: "Girl's details"; }
+    }
+
+    /* article: comfortable reading width */
+    .wrapper.pg-front-kundaliMatch .cat-pages ~ .cat-pages > .container, .wrapper.pg-front-kundaliMatch .astrology-services > .container, .wrapper.pg-front-kundaliMatch .cat-pages .col-12.mb-4:first-child, .wrapper.pg-front-kundaliMatch .cat-pages .col-12.mb-4 ~ .col-12.mb-4 { max-width: 860px !important; margin-inline: auto !important; }
+    .wrapper.pg-front-kundaliMatch .cat-pages .col-sm-12 > .row > div.col-12.mb-4:first-child { border-top: 1px solid #e6e0ea; margin-inline: auto !important; }
+    .wrapper.pg-front-kundaliMatch :is(.cat-pages, .astrology-services) h2 { font-size: 1.45rem !important; line-height: 1.3; margin: 1.5rem 0 .75rem !important; }
+    .wrapper.pg-front-kundaliMatch :is(.cat-pages, .astrology-services) :is(p, li) { font-size: 1rem; line-height: 1.75; color: #4a4460; }
+
+    /* how it works: numbered steps as a list of cards */
+    .wrapper.pg-front-kundaliMatch .astrology-services p:has(> b) { border: 1px solid #e6e0ea; border-left: 4px solid #c4103f; border-radius: 12px; padding: .8rem 1.1rem; margin-bottom: .6rem; }
+    .wrapper.pg-front-kundaliMatch .astrology-services p > b { color: #1d1533; margin-right: .25rem; }
+    /* benefits and reasons: ticked list */
+    .wrapper.pg-front-kundaliMatch .astrology-services ul { list-style: none; padding: 0; }
+    .wrapper.pg-front-kundaliMatch .astrology-services ul li { position: relative; padding: .6rem 0 .6rem 2rem; border-bottom: 1px solid #efeaf3; }
+    .wrapper.pg-front-kundaliMatch .astrology-services ul li::before { content: "\2713"; position: absolute; left: .25rem; color: #c4103f; font-weight: 700; }
+    .wrapper.pg-front-kundaliMatch .astrology-services .looks-1 { margin-block: 1rem; }
 </style>

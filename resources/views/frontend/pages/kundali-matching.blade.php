@@ -83,14 +83,14 @@
                                 <p>Match Making - Kundli Milan & Gun Milan to Check Possibilities of Marriage:<br/><br/>
 Kundli milan or kundali matching is an important consideration to make when you decide to get married. Kundli matching, also called Gun matching or Horoscope matching is the first step towards marriage when the parents decide to match the kundlis of the girl and the boy to ensure the couple is compatible. The gun milan exercise has been a part of India's culture for 1000s of years now and continues to be so.<br/>
 
-So, if you too are the lucky one who is planning to get married, and hence looking for a horoscope matching with someone you have started liking, then Myastro can help you. The Kundali milan online software on Myastro has been prepared by the top astrologers of Myastro. The software caters to the free Kundli milan needs of the individuals and gives you insights; such as the number of guns matching for the girl and the boy, what they are compatible in, what their future would be like if they get married, and so much more. The online gun milan software can save you time and the hassle of going out to look for an astrologer to get the gun milan exercise done. Also, in case you have any doubts about the free kundali milan offered by Myastro, you can always connect with the astrologers on board and get those doubts sorted for yourself.<br/></p>
+So, if you too are the lucky one who is planning to get married, and hence looking for a horoscope matching with someone you have started liking, then TD Astrology can help you. The Kundali milan online software on TD Astrology has been prepared by the top astrologers of TD Astrology. The software caters to the free Kundli milan needs of the individuals and gives you insights; such as the number of guns matching for the girl and the boy, what they are compatible in, what their future would be like if they get married, and so much more. The online gun milan software can save you time and the hassle of going out to look for an astrologer to get the gun milan exercise done. Also, in case you have any doubts about the free kundali milan offered by TD Astrology, you can always connect with the astrologers on board and get those doubts sorted for yourself.<br/></p>
                             </div>
                         </div>
                         <div class="col-12 mb-4">
                             <h2 class="text-center font-24 font-weight-bold">Enter Details to Get Free Online Kundali
                                 Matching Report For Marriage</h2>
                             <div>
-                                <p class="pt-3 text-center">Anytime Astro is a premium online horoscope-matching site that
+                                <p class="pt-3 text-center">TD Astrology is a premium online horoscope-matching site that
                                     can help you check Kundali Milan by name and date of birth. Here, the team of expert
                                     {{$professionTitle}}s analyze the compatibility of both the partners and present accurate results
                                     based upon the Ashtakoots or eight categories considered to check the var vadhu gun
