@@ -5,6 +5,12 @@
 @endsection
 
 @section('content')
+    <style>
+        body { background: #1d1533 !important; overflow-x: hidden; }
+        .error-page { color: #fff; }
+        .error-page .text-8xl { color: #f4b740; }
+        .error-page a.btn-primary { background: #c4103f !important; border: 0 !important; border-radius: 30px; color: #fff; }
+    </style>
     <div class="container">
         @php
             $logo = DB::table('systemflag')

@@ -104,7 +104,7 @@ So, if you too are the lucky one who is planning to get married, and hence looki
                         <div class="col-12 col-md-12">
                             <div class="show-shadow-rounded-main mb-3 h-100">
                                 <h3 class="font-16 text-center bg-astrologer-pink-light  py-2 font-weight-bold d-md-block d-none">
-                                    ENTER DETAILS</h3>
+                                    Enter details</h3>
                                 <form class="px-3 font-12" id="kundalimatchForm"  autocomplete="off" >
                                     <div class="row">
                                         <div class="titleDifferent d-md-none d-block">

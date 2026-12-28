@@ -52,4 +52,11 @@
         #footer section .container > .row > div:last-child a.d-block { margin: 0 !important; }
         #footer section .container > .row > div:last-child .f-icon { margin: 0 !important; }
     }
+
+    /* section headings: left aligned, one colour, as written, no underline bar */
+    .wrapper :is(h1, h2, h3, h4).heading, .wrapper :is(h1, h2, h3).cat-heading, .wrapper h1 .cat-heading, .wrapper h2.text-center, .wrapper h3.text-center, .wrapper h4.position-relative, .wrapper h2.text-decoration-underline { text-align: left !important; text-transform: none !important; text-decoration: none !important; color: #221a3a !important; padding-left: 0 !important; margin-left: 0 !important; }
+    .wrapper :is(.heading, .cat-heading) :is(.color-red, strong, span), .wrapper h3.text-center.color-red { color: #221a3a !important; }
+    .wrapper :is(.heading, .cat-heading, h2.text-center, h4.position-relative)::before, .wrapper :is(.heading, .cat-heading, h2.text-center, h4.position-relative)::after { display: none !important; }
+    .wrapper :is(h2, h4) > span[style*="height: 3px"] { display: none !important; }
+    .wrapper .looks-1 .heading-line * { color: inherit !important; }
 </style>

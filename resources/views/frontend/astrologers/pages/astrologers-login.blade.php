@@ -113,6 +113,14 @@
             /* Firefox */
         }
     </style>
+<style>
+    /* sign-in card in the site colours */
+    body { background: #f6f3f8; }
+    .login-offer-bg { background: #1d1533 !important; border-radius: 18px 18px 0 0 !important; }
+    .login-offer .bg-white.shadow-sm { border: 1px solid #e6e0ea !important; border-top: 0 !important; border-radius: 0 0 18px 18px !important; }
+    .login-offer .inputform { border-color: #e6e0ea !important; border-radius: 12px !important; }
+    .login-offer :is(.btn-chat, .btn-danger) { border-radius: 30px !important; }
+</style>
 </head>
 
 <body>
