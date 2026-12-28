@@ -185,4 +185,5 @@
         .wrapper .td-almanac__limbs { grid-template-columns: minmax(0,1fr); padding: 0; gap: .75rem; }
     }
     @media (prefers-reduced-motion: reduce) { .wrapper * { transition: none !important; } }
+    .wrapper section.backimage > h3.text-center { margin-left: auto !important; margin-right: auto !important; padding-left: 15px !important; }
 </style>
