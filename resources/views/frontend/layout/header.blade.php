@@ -485,6 +485,7 @@
         }
     }
 </style>
+@include('frontend.pages.partials.early-styles')
 <div class="header">
     <nav class="navbar navbar-expand-lg navbar-light top-navbar">
         <div class="container d-flex justify-content-between align-items-center">
