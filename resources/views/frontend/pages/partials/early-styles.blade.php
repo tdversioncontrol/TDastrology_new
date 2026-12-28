@@ -5,6 +5,7 @@
 @include('frontend.pages.partials.table-theme')
 @include('frontend.pages.partials.distinct')
 @include('frontend.pages.partials.icons')
+@include('frontend.pages.partials.account-theme')
 @if (request()->is('/'))
     @include('frontend.pages.partials.home-theme')
 @endif

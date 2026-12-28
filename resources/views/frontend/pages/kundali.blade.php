@@ -99,7 +99,7 @@
                         <div class="col-lg-8 col-12 ">
                             <div class="mb-3 shadow-pink">
                                 <div class="bg-pink color-red text-center font-weight-semi-bold py-1 px-3">
-                                    ENTER DETAILS
+                                    Enter details
                                 </div>
 
                                 <form class="px-3 font-14" method="post" id="kundliForm">
@@ -373,7 +373,7 @@
 
                     <div class="col-12">
 
-                        <h2 class="heading text-center mt-5">WHY SHOULD YOU GET YOUR JANAM KUNDALI?</h2>
+                        <h2 class="heading text-center mt-5">Why should you get your Janam Kundali?</h2>
                         <p>A Janam Kundali or Birth Chart is simply a way to get clarity about your future to make better
                             decisions and choices in life. It is a blueprint of the position of the planets and the stars in
                             the Universe at the time of your birth on the basis of which the predictions about your future
