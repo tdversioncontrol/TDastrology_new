@@ -72,7 +72,7 @@
                                 <a href="{{route('front.dailyHoroscope',['slug' => $horoscopesign['slug']])}}"
                                     title="{{$horoscopesign['name']}}" class="text-decoration-none text-dark">
                                     <div>
-                                        <img style="height: 110px;width:110px" src="{{ Str::startsWith($horoscopesign['image'], ['http://','https://']) ? $horoscopesign['image'] : '/' . $horoscopesign['image'] }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="Customer image" onclick="openImage('{{ $horoscopesign['image'] }}')" />
+                                        <span class="td-glyph notranslate" aria-hidden="true">{!! ['aries'=>'&#9800;','taurus'=>'&#9801;','gemini'=>'&#9802;','cancer'=>'&#9803;','leo'=>'&#9804;','virgo'=>'&#9805;','libra'=>'&#9806;','scorpio'=>'&#9807;','sagittarius'=>'&#9808;','capricorn'=>'&#9809;','aquarius'=>'&#9810;','pisces'=>'&#9811;'][strtolower($horoscopesign['slug'])] ?? '&#10022;' !!}&#xFE0E;</span>
                                     </div>
                                     <div class="">
                                         <p class="font-weight-bold mb-0 mt-2 color-red">{{$horoscopesign['name']}}</p>
