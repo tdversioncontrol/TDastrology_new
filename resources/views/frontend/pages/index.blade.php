@@ -1,7 +1,6 @@
 @extends('frontend.layout.master')
 
 @section('content')
-@include('frontend.pages.partials.home-theme')
 @php
 $countries = DB::table('countries')
 ->orderByRaw("CASE WHEN phonecode = 91 THEN 0 ELSE 1 END")
@@ -771,76 +770,73 @@ $(document).ready(function() {
   </style>
 
 
-  <div class="container my-5 mt-5">
-            <div class="row g-4">
-                <!-- Kundli Analysis Section -->
-                <div class="col-md-6">
-                    <div class="kundli-card shadow d-none d-md-block" data-aos="fade-right" data-aos-delay="200">
-                        <a href="{{ route('front.getkundali') }}"><img src="{{ asset('frontend/homeimage/home-analyze.png') }}" alt="Sage Icon"></a>
+  <section class="td-hero">
+        <div class="container">
+            <div class="td-hero__grid">
+                <div class="td-hero__intro">
+                    <h1>Analyze your kundli in depth, free</h1>
+                    <p>Get insight into your personality, relationships, luck and destiny from your Vedic birth chart.</p>
+                    <div class="td-hero__actions">
+                        <a class="td-btn td-btn--primary" href="{{ route('front.getkundali') }}">Analyze for free</a>
+                        <a class="td-btn" href="{{ route('front.chatList') }}">Chat with {{ ucfirst($professionTitle) }}</a>
+                        <a class="td-btn" href="{{ route('front.talkList') }}">Talk to {{ ucfirst($professionTitle) }}</a>
                     </div>
                 </div>
-            {{-- @if (isset($Tpanchangs) && count($Tpanchangs) > 0 && $Tpanchangs['status'] != 402 && $Tpanchangs['status'] != 400) --}}
-                <!-- Panchang Section -->
-                <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
-                    <div class="panchang-card">
-                        <h3 class="font-30" style="color: #fed8aa">Today's Panchang</h3>
-                        <p><strong class="font-22">{{ $Tpanchangs['response']['date'] ?? date('d-m-Y h:i a') }}</strong></p>
 
-                        <div class="row g-2">
-                            <div class="col-6 p-1">
-                                <div class="time-card">
-                                    🌅 Sunrise : {{ $Tpanchangs['response']['advanced_details']['sun_rise'] ?? '7:00:50 AM' }}
-                                </div>
-                            </div>
-                            <div class="col-6 p-1">
-                                <div class="time-card">
-                                    🌇 Sunset : {{ $Tpanchangs['response']['advanced_details']['sun_set'] ?? '6:44:15 PM'}}
-                                </div>
-                            </div>
-                            <div class="col-6 p-1">
-                                <div class="time-card">
-                                    🌙 Moonrise : {{ $Tpanchangs['response']['advanced_details']['moon_rise'] ?? '7:45:26 AM'}}
-                                </div>
-                            </div>
-                            <div class="col-6 p-1">
-                                <div class="time-card">
-                                    🌓 Moonset : {{ $Tpanchangs['response']['advanced_details']['moon_set'] ?? '8:09:49 PM'}}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-3">
-                            <?php
-                            $todaysDate = date('D M d Y');
-                            ?>
+                @if (isset($horosign) && count($horosign) > 0)
+                @php
+                    $glyphs = ['aries' => '&#9800;', 'taurus' => '&#9801;', 'gemini' => '&#9802;', 'cancer' => '&#9803;', 'leo' => '&#9804;', 'virgo' => '&#9805;', 'libra' => '&#9806;', 'scorpio' => '&#9807;', 'sagittarius' => '&#9808;', 'capricorn' => '&#9809;', 'aquarius' => '&#9810;', 'pisces' => '&#9811;'];
+                    $step = 360 / count($horosign);
+                    // point on the wheel: radius and angle in degrees, 0 = top
+                    $pt = fn ($r, $deg) => round(200 + $r * sin(deg2rad($deg)), 2) . ' ' . round(200 - $r * cos(deg2rad($deg)), 2);
+                @endphp
+                <svg class="td-zodiac notranslate" viewBox="0 0 400 400" role="group" aria-label="Daily horoscope by zodiac sign">
+                    <circle class="td-zodiac__ticks" cx="200" cy="200" r="192" pathLength="360"/>
+                    @foreach ($horosign as $sign)
+                        @php
+                            $mid = $loop->index * $step;
+                            $from = $mid - $step / 2;
+                            $to = $mid + $step / 2;
+                            [$gx, $gy] = explode(' ', $pt(157, $mid));
+                            [$nx, $ny] = explode(' ', $pt(121, $mid));
+                        @endphp
+                        <a href="{{ route('front.dailyHoroscope', ['slug' => $sign->slug]) }}" aria-label="{{ $sign->name }} daily horoscope">
+                            <path d="M{{ $pt(184, $from) }} A184 184 0 0 1 {{ $pt(184, $to) }} L{{ $pt(94, $to) }} A94 94 0 0 0 {{ $pt(94, $from) }} Z"/>
+                            <text class="td-zodiac__glyph" x="{{ $gx }}" y="{{ $gy }}">{!! $glyphs[strtolower($sign->slug)] ?? '' !!}&#xFE0E;</text>
+                            <text class="td-zodiac__name" x="{{ $nx }}" y="{{ $ny }}">{{ $sign->name }}</text>
+                        </a>
+                    @endforeach
+                    <circle class="td-zodiac__hub" cx="200" cy="200" r="86"/>
+                    <text class="td-zodiac__title" x="200" y="190">Today's horoscope</text>
+                    <text class="td-zodiac__hint" x="200" y="216">Choose your sign</text>
+                </svg>
+                @endif
 
-                            <p><strong>Month :</strong> Amanta :
-                                {{ $Tpanchangs['response']['advanced_details']['masa']['amanta_name'] ?? 'Phalguna'}}</p>
-                            <p><strong>Samvat :</strong> Vikram
-                                {{ $Tpanchangs['response']['advanced_details']['years']['vikram_samvaat'] ?? '2081'}} -
-                                {{ $Tpanchangs['response']['advanced_details']['years']['vikram_samvaat_name'] ?? 'Pingala'}}</p>
-                            <p><strong>Tithi :</strong> {{ $Tpanchangs['response']['tithi']['name'] ?? 'Dwitiya'}} till
-                                {{ $Tpanchangs['response']['tithi']['end'] ?? "$todaysDate 1:18:41 PM"}}</p>
-                            <p><strong>Nakshatra :</strong> {{ $Tpanchangs['response']['nakshatra']['name'] ?? 'PurvaBhadra'}} till
-                                {{ $Tpanchangs['response']['nakshatra']['end'] ?? "$todaysDate 11:44:39 PM"}}</p>
-                            <p><strong>Karan :</strong> {{ $Tpanchangs['response']['karana']['name'] ?? 'Balava'}} till
-                                {{ $Tpanchangs['response']['karana']['end'] ?? "$todaysDate 10:57:29 AM"}}</p>
-                            <p><strong>Yog :</strong> {{ $Tpanchangs['response']['yoga']['name'] ?? 'Sadhya' }} till
-                                {{ $Tpanchangs['response']['yoga']['end'] ?? "$todaysDate 3:58:31 PM"}}</p>
-                            <div>
-                            <a href="{{route('front.getPanchang')}}" class="detailed-link p-2 ">Detailed Panchang →</a>
-                            </div>
-                        </div>
-                    </div>
+                <div class="td-almanac">
+                    <?php $todaysDate = date('D M d Y'); ?>
+                    <header>
+                        <h2>Today's Panchang</h2>
+                        <p>{{ $Tpanchangs['response']['date'] ?? date('d-m-Y h:i a') }}</p>
+                    </header>
+                    <dl class="td-almanac__sky">
+                        <div><dt>Sunrise</dt><dd>{{ $Tpanchangs['response']['advanced_details']['sun_rise'] ?? '7:00:50 AM' }}</dd></div>
+                        <div><dt>Sunset</dt><dd>{{ $Tpanchangs['response']['advanced_details']['sun_set'] ?? '6:44:15 PM'}}</dd></div>
+                        <div><dt>Moonrise</dt><dd>{{ $Tpanchangs['response']['advanced_details']['moon_rise'] ?? '7:45:26 AM'}}</dd></div>
+                        <div><dt>Moonset</dt><dd>{{ $Tpanchangs['response']['advanced_details']['moon_set'] ?? '8:09:49 PM'}}</dd></div>
+                    </dl>
+                    <dl class="td-almanac__limbs">
+                        <div><dt>Month</dt><dd>Amanta, {{ $Tpanchangs['response']['advanced_details']['masa']['amanta_name'] ?? 'Phalguna'}}</dd></div>
+                        <div><dt>Samvat</dt><dd>Vikram {{ $Tpanchangs['response']['advanced_details']['years']['vikram_samvaat'] ?? '2081'}}, {{ $Tpanchangs['response']['advanced_details']['years']['vikram_samvaat_name'] ?? 'Pingala'}}</dd></div>
+                        <div><dt>Tithi</dt><dd>{{ $Tpanchangs['response']['tithi']['name'] ?? 'Dwitiya'}} till {{ $Tpanchangs['response']['tithi']['end'] ?? "$todaysDate 1:18:41 PM"}}</dd></div>
+                        <div><dt>Nakshatra</dt><dd>{{ $Tpanchangs['response']['nakshatra']['name'] ?? 'PurvaBhadra'}} till {{ $Tpanchangs['response']['nakshatra']['end'] ?? "$todaysDate 11:44:39 PM"}}</dd></div>
+                        <div><dt>Karan</dt><dd>{{ $Tpanchangs['response']['karana']['name'] ?? 'Balava'}} till {{ $Tpanchangs['response']['karana']['end'] ?? "$todaysDate 10:57:29 AM"}}</dd></div>
+                        <div><dt>Yog</dt><dd>{{ $Tpanchangs['response']['yoga']['name'] ?? 'Sadhya' }} till {{ $Tpanchangs['response']['yoga']['end'] ?? "$todaysDate 3:58:31 PM"}}</dd></div>
+                    </dl>
+                    <a href="{{route('front.getPanchang')}}" class="td-almanac__more">Detailed Panchang</a>
                 </div>
-                {{-- @elseif((isset($Tpanchangs) && ($Tpanchangs['status'] == 402 || $Tpanchangs['status'] = 400)))
-                <div class="col-md-6 align-content-center">
-                    <div class="alert alert-warning">
-                        <strong>Warning:</strong> {{ $Tpanchangs['response'] }}. Please renew your subscription to continue using the service.
-                    </div>
-                </div>
-            @endif --}}
             </div>
         </div>
+    </section>
 
 
 
@@ -849,7 +845,7 @@ $(document).ready(function() {
         <div class="container">
             <div class="row pb-2">
                 <div class="col-sm-12">
-                    <h2 class="text-center text-black py-3 font-28">LIVE SESSIONS</h2>
+                    <h2 class="text-center text-black py-3 font-28">Live sessions</h2>
                     <p class="text-md-center mb-1">Connect with top-rated {{ucfirst($professionTitle)}}s through live sessions for
                         instant solutions</p>
                 </div>
@@ -909,31 +905,26 @@ $(document).ready(function() {
 @if (isset($horosign) && count($horosign) > 0)
 <section class="as_padderTop80 as_padderBottom30" id="redirecthoroscope">
     <div class="container">
-        <div class="col-lg-12 col-md-12 text-center">
-            <h2 class="as_heading" data-aos="fade-up">Horoscope Prediction</h2>
-            <p class="size_number" data-aos="fade-up">It is exciting to explore the possibilities of the future. With
-                horoscope predictions, you can gain daily, weekly, or even yearly insights into how celestial movements
-                impact your life.</p>
+        <div class="td-head">
+            <div>
+                <h2 class="as_heading">Horoscope prediction</h2>
+                <p>Daily, weekly and yearly insight into how celestial movements may shape your life.</p>
+            </div>
+            <a class="td-link" href="{{ route('front.horoScope') }}">All horoscopes</a>
         </div>
-        <div class="row">
+        @php
+            $glyphs = ['aries' => '&#9800;', 'taurus' => '&#9801;', 'gemini' => '&#9802;', 'cancer' => '&#9803;', 'leo' => '&#9804;', 'virgo' => '&#9805;', 'libra' => '&#9806;', 'scorpio' => '&#9807;', 'sagittarius' => '&#9808;', 'capricorn' => '&#9809;', 'aquarius' => '&#9810;', 'pisces' => '&#9811;'];
+        @endphp
+        <ul class="td-signs">
             @foreach ($horosign as $sign)
-                <div class="col-6 col-md-3 col-lg-2 mb-3" data-aos="fade-up">
-                    <div class="daily_horoscope_box text-center" data-horoscope="1" data-rasi="daily-{{ $sign->slug }}">
-                        <a href="{{ route('front.dailyHoroscope', ['slug' => $sign->slug]) }}" class="text-decoration-none text-dark">
-                            <img
-                                class="rasiImage img-fluid mb-2"
-                                src="{{ Str::startsWith($sign->image, ['http://','https://']) ? $sign->image : '/' . $sign->image }}"
-                                onerror="this.onerror=null;this.src='/build/assets/images/person.png';"
-                                alt="{{ $sign->name }}"
-                                onclick="openImage('{{ $sign->image }}')"
-                            />
-                            <h5 class="fw-semibold">{{ $sign->name }}</h5>
-                            {{-- <p><span>(Mar 21 - Apr 19)</span></p> --}}
-                        </a>
-                    </div>
-                </div>
+                <li>
+                    <a href="{{ route('front.dailyHoroscope', ['slug' => $sign->slug]) }}">
+                        <span class="td-signs__glyph notranslate" aria-hidden="true">{!! $glyphs[strtolower($sign->slug)] ?? '' !!}&#xFE0E;</span>
+                        <span class="td-signs__name">{{ $sign->name }}</span>
+                    </a>
+                </li>
             @endforeach
-        </div>
+        </ul>
     </div>
 </section>
 @endif
@@ -976,9 +967,10 @@ $(document).ready(function() {
         <div class="container">
             <div class="row pb-2">
                 <div class="col-sm-12">
-                    <h2 class="text-center text-black py-3 font-28 heading" data-aos="fade-left">OUR {{ucfirst($professionTitle)}}S</h2>
+                    <h2 class="text-center text-black py-3 font-28 heading" data-aos="fade-left">Our {{ucfirst($professionTitle)}}s</h2>
                     <p class="text-md-center mb-1">Get in touch with the best Online {{ucfirst($professionTitle)}}s, anytime &amp;
                         anywhere!</p>
+                    <a class="td-link" href="{{ route('front.chatList') }}">See all {{ $professionTitle }}s</a>
                 </div>
             </div>
             <div class="row pt-3">
@@ -1085,7 +1077,7 @@ $(document).ready(function() {
         @endphp
         <section class="py-5 bg-white" id="calculator">
             <div class="container-fluid">
-                <h2 class="text-center text-black py-3 font-28">Astrology Videos</h2>
+                <h2 class="text-center text-black py-3 font-28">Astrology videos</h2>
 
                 <!-- Marquee Container -->
                 <div class="marquee-wrapper overflow-hidden position-relative">
@@ -1211,7 +1203,7 @@ $(document).ready(function() {
 
     @if (isset($astrotalkInNews) && count($astrotalkInNews) > 0)
         <section class=" backimage mt-4 mb-4">
-            <h3 class=" text-center pt-3 font-28">As Seen On</h3>
+            <h3 class=" text-center pt-3 font-28">As seen on</h3>
             <div class="owl-carousel owl-theme news-sections  m-auto container p-3">
                 @foreach ($astrotalkInNews as $news)
                         <div class="item">
@@ -1237,7 +1229,7 @@ $(document).ready(function() {
     <section class="py-5 bg-white">
         <div class="container ">
             <div class="d-flex justify-content-between">
-                <h2 class="text-left text-black py-2 font-28">Latest Blogs</h2>
+                <h2 class="text-left text-black py-2 font-28">Latest blogs</h2>
                 <a href="{{ route('front.getBlog') }}" class="button-blog text-right">See All Articles</a>
             </div>
             <div class="row">
@@ -1269,13 +1261,14 @@ $(document).ready(function() {
         </div>
     </section>
     @endif
-     <div class="py-5 bg-pink-light">
+     <div class="py-5 bg-pink-light td-guide">
             <div class="container">
                 <div class="row ">
                     <div class="col-sm-12">
-                        <h2 class="heading text-center">What Is Astrology?<span onclick="toggleIcon(this)" class="ml-3" data-toggle="collapse"
-                                href="#collapse-faq" role="button" aria-expanded="false"
-                                aria-controls="collapse-faq"><i class="fa fa-chevron-down color-red"></i></span></h2>
+                        <h2 class="heading">What is astrology?</h2>
+                        <button type="button" class="td-toggle" data-toggle="collapse" data-target="#collapse-faq" aria-expanded="false" aria-controls="collapse-faq">
+                            <span class="td-toggle__more">Read the guide</span><span class="td-toggle__less">Close the guide</span>
+                        </button>
                     </div>
                 </div>
                 <div class="row">
@@ -1619,7 +1612,7 @@ $(document).ready(function() {
             <div class="container">
                 <div class="row">
                     <div class="col-sm-12">
-                        <h2 class="text-md-center heading">WHY {{ ucfirst($appname) }}?</h2>
+                        <h2 class="text-md-center heading">Why {{ ucfirst($appname) }}?</h2>
                         <p class="text-md-center">One of the best online Astrology platforms to connect with
                             experienced and verified {{ucfirst($professionTitle)}}s</p>
                     </div>
@@ -1656,7 +1649,7 @@ $(document).ready(function() {
         </div>
         <div class="tdastrology-about-mobile d-md-none bg-pink py-4">
             <div class="container">
-                <h2 class="heading text-center">WHY {{ ucfirst($appname) }}?</h2>
+                <h2 class="heading text-center">Why {{ ucfirst($appname) }}?</h2>
                 <div class="row pt-4 pb-2">
                     <div class="col-4 text-center">
                         <img src="{{ asset('frontend/tdastrologycdn/dashaspeaks/web/content/tdastrology/images/about1.svg') }}"
@@ -1679,6 +1672,7 @@ $(document).ready(function() {
 
 
 
+@include('frontend.pages.partials.home-theme')
 @endsection
 
 @section('scripts')

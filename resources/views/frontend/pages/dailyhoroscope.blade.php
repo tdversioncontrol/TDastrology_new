@@ -33,7 +33,7 @@
                                     title="{{ $horoscopesign['name'] }} Daily Horoscope" class="text-decoration-none ">
                                     <div class="text-center mb-2 mb-md-0">
                                         <div class="icon border-0 bg-pink" style="width: 60px; height: 60px; margin: 0 auto; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                                            <img class="cursor-pointer" src="{{ Str::startsWith($horoscopesign['image'], ['http://','https://']) ? $horoscopesign['image'] : '/' . $horoscopesign['image'] }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscopesign['name'] }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
+                                            <span class="td-glyph notranslate" aria-hidden="true">{!! ['aries'=>'&#9800;','taurus'=>'&#9801;','gemini'=>'&#9802;','cancer'=>'&#9803;','leo'=>'&#9804;','virgo'=>'&#9805;','libra'=>'&#9806;','scorpio'=>'&#9807;','sagittarius'=>'&#9808;','capricorn'=>'&#9809;','aquarius'=>'&#9810;','pisces'=>'&#9811;'][strtolower($horoscopesign['slug'])] ?? '&#10022;' !!}&#xFE0E;</span>
                                         </div>
                                         <span class="d-block icon-desc pt-1" style="font-size: 12px;">{{ $horoscopesign['name'] }}</span>
                                     </div>
@@ -82,7 +82,7 @@
                                 </h2>
                                 <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
                                     <div class="mb-3 mb-md-0 mr-md-4">
-                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['todayHoroscope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #980b32; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
+                                        <span class="td-glyph notranslate" aria-hidden="true">{!! ['aries'=>'&#9800;','taurus'=>'&#9801;','gemini'=>'&#9802;','cancer'=>'&#9803;','leo'=>'&#9804;','virgo'=>'&#9805;','libra'=>'&#9806;','scorpio'=>'&#9807;','sagittarius'=>'&#9808;','capricorn'=>'&#9809;','aquarius'=>'&#9810;','pisces'=>'&#9811;'][strtolower(request()->route('slug'))] ?? '&#10022;' !!}&#xFE0E;</span>
                                     </div>
                                     <div class="media-body w-100 text-center text-md-left">
                                         <div class="dailyhoroscope-content mt-1">
@@ -191,7 +191,7 @@
                             </h2>
                                 <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
                                     <div class="mb-3 mb-md-0 mr-md-4">
-                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['weeklyHoroScope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #980b32; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
+                                        <span class="td-glyph notranslate" aria-hidden="true">{!! ['aries'=>'&#9800;','taurus'=>'&#9801;','gemini'=>'&#9802;','cancer'=>'&#9803;','leo'=>'&#9804;','virgo'=>'&#9805;','libra'=>'&#9806;','scorpio'=>'&#9807;','sagittarius'=>'&#9808;','capricorn'=>'&#9809;','aquarius'=>'&#9810;','pisces'=>'&#9811;'][strtolower(request()->route('slug'))] ?? '&#10022;' !!}&#xFE0E;</span>
                                     </div>
                                     <div class="media-body w-100 text-center text-md-left">
                                         <div class="dailyhoroscope-content mt-1">
@@ -301,7 +301,7 @@
                                 </h2>
                                 <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
                                     <div class="mb-3 mb-md-0 mr-md-4">
-                                        <img class="cursor-pointer" src="{{ Str::startsWith($signRcd[0]->image, ['http://','https://']) ? $signRcd[0]->image : '/' . $signRcd[0]->image }}" onerror="this.onerror=null;this.src='/build/assets/images/person.png';" alt="{{ $horoscope['vedicList']['yearlyHoroScope'][0]['zodiac'] }}" onclick="openImage('{{ $signRcd[0]->image }}')" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #980b32; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
+                                        <span class="td-glyph notranslate" aria-hidden="true">{!! ['aries'=>'&#9800;','taurus'=>'&#9801;','gemini'=>'&#9802;','cancer'=>'&#9803;','leo'=>'&#9804;','virgo'=>'&#9805;','libra'=>'&#9806;','scorpio'=>'&#9807;','sagittarius'=>'&#9808;','capricorn'=>'&#9809;','aquarius'=>'&#9810;','pisces'=>'&#9811;'][strtolower(request()->route('slug'))] ?? '&#10022;' !!}&#xFE0E;</span>
                                     </div>
                                     <div class="media-body w-100 text-center text-md-left">
                                         <div class="dailyhoroscope-content mt-1">

@@ -90,10 +90,25 @@
 @include('frontend.layout.header')
 
 <body class="english country-in Is-Offer ">
-    <div class="wrapper">
-
-        @yield('content')
-
+    @php
+        $tdRoute = \Illuminate\Support\Facades\Route::currentRouteName();
+        $tdMenu = in_array($tdRoute, ['front.getMyAccount','front.getMyWallet','front.getMyChat','front.getMyAiChat','front.getMyCall','front.getMyReport','front.myOrders','front.getMypujalist','my-appointment','front.getMyFollowing','front.getblockAstrologer','front.walletRecharge','front.myAstrologerPuja','front.aboutus','front.contact','front.privacyPolicy','front.termscondition','front.refundPolicy','front.astrologerPrivacyPolicy','front.astrologerTermsCondition']);
+    @endphp
+    <div class="wrapper pg-{{ str_replace('.', '-', (string) $tdRoute) }}">
+        @include('frontend.pages.partials.site-theme')
+        @include('frontend.pages.partials.page-shell')
+        @if ($tdMenu)
+            <div class="td-shell">
+                @include('frontend.pages.partials.side-menu')
+                <div class="td-shell__main">@yield('content')</div>
+            </div>
+        @else
+            @yield('content')
+        @endif
+        @include('frontend.pages.partials.layouts')
+        @include('frontend.pages.partials.table-theme')
+        @include('frontend.pages.partials.distinct')
+        @include('frontend.pages.partials.icons')
     </div>
 </body>
 

@@ -87,6 +87,7 @@
     <div class="wrapper">
 
         @yield('content')
+        @include('frontend.pages.partials.table-theme')
 
     </div>
 </body>
