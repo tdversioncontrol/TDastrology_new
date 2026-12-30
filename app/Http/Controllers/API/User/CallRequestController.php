@@ -871,7 +871,7 @@ public function addCallRequest(Request $req)
                 $call_type = 'video call';
             }
             if ($req->fromWeb) {
-               $req->channelName = 'AstroWayGuru_'.$callRequest->astrologerId.'_'.$req->callId;
+               $req->channelName = 'TDAstrology_'.$callRequest->astrologerId.'_'.$req->callId;
             }
             
             $astrologer = DB::Table('astrologers')
