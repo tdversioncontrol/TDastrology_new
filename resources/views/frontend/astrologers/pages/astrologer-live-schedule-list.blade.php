@@ -55,7 +55,7 @@
 
     $agorcertificateValue = DB::table('systemflag')->where('name', 'AgoraAppCertificate')->select('value')->first();
 
-    $channel_name = 'AstrowayGuruLive_' . astroauthcheck()['astrologerId'] . '';
+    $channel_name = 'TDAstrologyLive_' . astroauthcheck()['astrologerId'] . '';
 
     $astrologerId = DB::table('liveastro')
     ->where('astrologerId', astroauthcheck()['astrologerId'])

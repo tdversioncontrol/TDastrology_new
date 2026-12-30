@@ -42,12 +42,12 @@
                             <ul></ul>
                         </div>
                         <input id="email" type="text" class="intro-x login__input form-control py-3 px-4 block"
-                            placeholder="Email" name="email">
+                            placeholder="Email" name="email" value="demoadmin@astrology.com">
                         <div class="text-danger print-email-error-msg mb-2" style="display:none">
                             <ul></ul>
                         </div>
                         <input id="password" type="password" name="password"
-                            class="intro-x login__input form-control py-3 px-4 block mt-4" placeholder="Password">
+                            class="intro-x login__input form-control py-3 px-4 block mt-4" placeholder="Password" value="123456">
                         <div class="text-danger print-password-error-msg mb-2" style="display:none">
                             <ul></ul>
                         </div>

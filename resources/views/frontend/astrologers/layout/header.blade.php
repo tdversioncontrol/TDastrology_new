@@ -9,7 +9,7 @@
     $agoraAppIdValue = $systemFlags->get('AgoraAppId');
     $agorcertificateValue = $systemFlags->get('AgoraAppCertificate');
 
-    $channel_name = 'AstrowayGuruLive_' . $astrologerId;
+    $channel_name = 'TDAstrologyLive_' . $astrologerId;
 
     $OneSignalAppId = $systemFlags->get('OneSignalAppId');
     $appId = $systemFlags->get('firebaseappId');
